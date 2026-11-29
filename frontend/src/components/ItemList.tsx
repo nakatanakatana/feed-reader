@@ -232,7 +232,7 @@ export function ItemList(props: ItemListProps) {
         <span
           class={css({
             fontSize: "sm",
-            color: "gray.600",
+            color: "fg.muted",
             whiteSpace: "nowrap",
           })}
         >
@@ -359,7 +359,7 @@ export function ItemList(props: ItemListProps) {
                 for="show-read-toggle"
                 class={css({
                   fontSize: "sm",
-                  color: "gray.600",
+                  color: "fg.muted",
                   cursor: "pointer",
                   whiteSpace: "nowrap",
                 })}
@@ -381,7 +381,7 @@ export function ItemList(props: ItemListProps) {
                       for="select-all-checkbox"
                       class={css({
                         fontSize: "sm",
-                        color: "gray.600",
+                        color: "fg.muted",
                         cursor: "not-allowed",
                         whiteSpace: "nowrap",
                       })}
@@ -403,7 +403,7 @@ export function ItemList(props: ItemListProps) {
                     for="select-all-checkbox"
                     class={css({
                       fontSize: "sm",
-                      color: "gray.600",
+                      color: "fg.muted",
                       cursor: "pointer",
                       whiteSpace: "nowrap",
                     })}
@@ -466,9 +466,9 @@ export function ItemList(props: ItemListProps) {
                     top: "100%",
                     right: 0,
                     mt: "1",
-                    bg: "white",
+                    bg: "bg.surface",
                     border: "1px solid",
-                    borderColor: "gray.200",
+                    borderColor: "border.default",
                     borderRadius: "md",
                     boxShadow: "lg",
                     zIndex: 100,
@@ -490,7 +490,7 @@ export function ItemList(props: ItemListProps) {
                           px: "3",
                           py: "2",
                           fontSize: "sm",
-                          color: "gray.700",
+                          color: "fg.secondary",
                           borderRadius: "sm",
                           textAlign: "left",
                           cursor: "not-allowed",
@@ -514,11 +514,11 @@ export function ItemList(props: ItemListProps) {
                         px: "3",
                         py: "2",
                         fontSize: "sm",
-                        color: "gray.700",
+                        color: "fg.secondary",
                         borderRadius: "sm",
                         textAlign: "left",
                         cursor: "pointer",
-                        _hover: { bg: "gray.50" },
+                        _hover: { bg: "bg.subtle" },
                         _disabled: {
                           opacity: 0.5,
                           cursor: "not-allowed",
@@ -537,10 +537,10 @@ export function ItemList(props: ItemListProps) {
                       px: "3",
                       py: "2",
                       fontSize: "sm",
-                      color: "gray.700",
+                      color: "fg.secondary",
                       borderRadius: "sm",
                       cursor: "pointer",
-                      _hover: { bg: "gray.50" },
+                      _hover: { bg: "bg.subtle" },
                     })}
                   >
                     <input
@@ -564,7 +564,7 @@ export function ItemList(props: ItemListProps) {
                             px: "3",
                             py: "2",
                             fontSize: "sm",
-                            color: "gray.700",
+                            color: "fg.secondary",
                             borderRadius: "sm",
                             cursor: "not-allowed",
                             opacity: 0.5,
@@ -587,10 +587,10 @@ export function ItemList(props: ItemListProps) {
                           px: "3",
                           py: "2",
                           fontSize: "sm",
-                          color: "gray.700",
+                          color: "fg.secondary",
                           borderRadius: "sm",
                           cursor: "pointer",
-                          _hover: { bg: "gray.50" },
+                          _hover: { bg: "bg.subtle" },
                         })}
                       >
                         <input
@@ -685,7 +685,7 @@ export function ItemList(props: ItemListProps) {
             overflow: "auto",
             display: "flex",
             flexDirection: "column",
-            backgroundColor: "white",
+            backgroundColor: "bg.surface",
           })}
         >
           {listBody}

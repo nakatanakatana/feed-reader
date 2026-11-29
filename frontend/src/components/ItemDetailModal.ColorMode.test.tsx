@@ -5,6 +5,7 @@ import { render } from "@solidjs/web";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { dateToTimestamp } from "../lib/item-utils";
 import { queryClient } from "../lib/query";
+import { setThemePreference } from "../lib/theme-store";
 import { ToastProvider } from "../lib/toast";
 import { worker } from "../mocks/browser";
 import {
@@ -20,6 +21,7 @@ describe("ItemDetailModal Color Mode Support", () => {
 
   afterEach(() => {
     if (dispose) dispose();
+    setThemePreference("auto");
     document.body.innerHTML = "";
     vi.clearAllMocks();
   });
@@ -159,5 +161,41 @@ describe("ItemDetailModal Color Mode Support", () => {
     expect(hasDarkMediaQuery).toBe(true);
     expect(hasLightImgSelector).toBe(true);
     expect(hasDarkImgSelector).toBe(true);
+  });
+
+  it("toggles #gh-light-mode-only and #gh-dark-mode-only images on manual theme override", async () => {
+    setupMockData(content);
+
+    dispose = render(
+      () => (
+        <Wrapper>
+          <ItemDetailModal itemId="test-id" onClose={() => {}} />
+        </Wrapper>
+      ),
+      document.body,
+    );
+
+    await expect
+      .poll(() => document.querySelector('a[href*="#gh-light-mode-only"] img'))
+      .not.toBeNull();
+
+    const lightImg = document.querySelector<HTMLImageElement>(
+      'a[href*="#gh-light-mode-only"] img',
+    )!;
+    const darkImg = document.querySelector<HTMLImageElement>(
+      'a[href*="#gh-dark-mode-only"] img',
+    )!;
+
+    setThemePreference("dark");
+    await expect
+      .poll(() => getComputedStyle(darkImg).display)
+      .toBe("inline-block");
+    expect(getComputedStyle(lightImg).display).toBe("none");
+
+    setThemePreference("light");
+    await expect
+      .poll(() => getComputedStyle(lightImg).display)
+      .toBe("inline-block");
+    expect(getComputedStyle(darkImg).display).toBe("none");
   });
 });

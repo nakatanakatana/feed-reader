@@ -27,16 +27,16 @@ export function Badge(props: BadgeProps) {
           textAlign: "center",
           backgroundColor:
             variant() === "primary"
-              ? "blue.100"
+              ? "accent.muted"
               : variant() === "warning"
-                ? "yellow.100"
-                : "gray.100",
+                ? "warning.subtle"
+                : "bg.muted",
           color:
             variant() === "primary"
-              ? "blue.700"
+              ? "accent.fgStrong"
               : variant() === "warning"
-                ? "yellow.800"
-                : "gray.700",
+                ? "warning.fg"
+                : "fg.secondary",
         }),
         props.class,
       )}

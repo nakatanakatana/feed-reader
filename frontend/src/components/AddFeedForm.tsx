@@ -96,12 +96,12 @@ export function AddFeedForm(props: AddFeedFormProps) {
           alignItems: "flex-start",
           flexDirection: "column",
           width: "full",
-          bg: "white",
+          bg: "bg.surface",
           p: { base: "2", md: "4" },
           rounded: "md",
           shadow: "sm",
           border: "1px solid",
-          borderColor: "gray.200",
+          borderColor: "border.default",
         })}
       >
         <div
@@ -120,7 +120,9 @@ export function AddFeedForm(props: AddFeedFormProps) {
             disabled={isPending()}
             class={css({
               border: "1px solid",
-              borderColor: "gray.300",
+              borderColor: "border.strong",
+              backgroundColor: "bg.surface",
+              color: "fg.default",
               padding: "2",
               borderRadius: "md",
               flex: "1",
@@ -152,7 +154,7 @@ export function AddFeedForm(props: AddFeedFormProps) {
           <span
             class={css({
               fontSize: "sm",
-              color: "gray.600",
+              color: "fg.muted",
               whiteSpace: "nowrap",
             })}
           >
@@ -175,7 +177,7 @@ export function AddFeedForm(props: AddFeedFormProps) {
         </div>
 
         {error() && (
-          <p class={css({ color: "red.500", fontSize: "sm", width: "full" })}>
+          <p class={css({ color: "danger.fg", fontSize: "sm", width: "full" })}>
             Error: {error()?.message}
           </p>
         )}

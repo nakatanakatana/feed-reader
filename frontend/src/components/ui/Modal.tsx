@@ -83,7 +83,8 @@ export function Modal(props: ModalProps) {
 
   const panelStyle = () =>
     css({
-      backgroundColor: "white",
+      backgroundColor: "bg.surface",
+      color: "fg.default",
       borderRadius: { base: "none", itemDetailModal: "lg" },
       boxShadow: "xl",
       overflow: "hidden",
@@ -120,7 +121,7 @@ export function Modal(props: ModalProps) {
       alignItems: "center",
       justifyContent: "center",
       _backdrop: {
-        backgroundColor: "rgba(0, 0, 0, 0.5)",
+        backgroundColor: "bg.overlay",
       },
     });
   };
@@ -204,7 +205,7 @@ export function Modal(props: ModalProps) {
                   alignItems: "center",
                   padding: "4",
                   borderBottom: "1px solid",
-                  borderColor: "gray.100",
+                  borderColor: "border.subtle",
                 })}
               >
                 <div class={flex({ gap: "3", alignItems: "center", flex: 1 })}>
@@ -222,8 +223,8 @@ export function Modal(props: ModalProps) {
                     class={css({
                       padding: "2",
                       cursor: "pointer",
-                      color: "gray.500",
-                      _hover: { color: "gray.700" },
+                      color: "fg.subtle",
+                      _hover: { color: "fg.secondary" },
                     })}
                     aria-label="Close"
                   >
@@ -250,8 +251,8 @@ export function Modal(props: ModalProps) {
                   alignItems: "center",
                   padding: "4",
                   borderTop: "1px solid",
-                  borderColor: "gray.100",
-                  backgroundColor: "gray.50",
+                  borderColor: "border.subtle",
+                  backgroundColor: "bg.subtle",
                 })}
               >
                 {props.footer}

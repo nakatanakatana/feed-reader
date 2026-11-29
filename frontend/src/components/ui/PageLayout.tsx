@@ -14,7 +14,7 @@ export function PageLayout(props: PageLayoutProps) {
         height: "calc(100vh - 56px)",
         minHeight: 0,
         overflow: "hidden",
-        backgroundColor: "gray.50",
+        backgroundColor: "bg.canvas",
       })}
     >
       {props.children}

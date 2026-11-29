@@ -146,7 +146,7 @@ export function KebabMenu(props: KebabMenuProps) {
           p: "1",
           rounded: "md",
           cursor: "pointer",
-          _hover: { bg: "gray.100" },
+          _hover: { bg: "bg.hover" },
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -180,9 +180,9 @@ export function KebabMenu(props: KebabMenuProps) {
             class={css({
               position: usesFixedPosition() ? "fixed" : "absolute",
               zIndex: 2000,
-              bg: "white",
+              bg: "bg.surface",
               border: "1px solid",
-              borderColor: "gray.200",
+              borderColor: "border.default",
               rounded: "md",
               shadow: "lg",
               minWidth: "160px",
@@ -211,14 +211,14 @@ export function KebabMenu(props: KebabMenuProps) {
                       py: "2",
                       fontSize: "sm",
                       cursor: "pointer",
-                      _hover: { bg: "gray.50" },
-                      _focus: { bg: "gray.50", outline: "none" },
+                      _hover: { bg: "bg.subtle" },
+                      _focus: { bg: "bg.subtle", outline: "none" },
                     }),
                     action.variant === "danger"
                       ? css({
-                          color: "red.600",
-                          _hover: { bg: "red.50" },
-                          _focus: { bg: "red.50" },
+                          color: "danger.fg",
+                          _hover: { bg: "danger.subtle" },
+                          _focus: { bg: "danger.subtle" },
                         })
                       : "",
                   )}

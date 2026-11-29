@@ -46,12 +46,12 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
                 textAlign: "left",
                 p: "3",
                 borderBottom: "1px solid",
-                borderColor: "gray.100",
+                borderColor: "border.subtle",
               },
             })}
           >
             <thead>
-              <tr class={css({ bg: "gray.50" })}>
+              <tr class={css({ bg: "bg.subtle" })}>
                 <th
                   aria-sort={
                     props.sortField === "ruleType"
@@ -62,7 +62,7 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
                   }
                   class={css({
                     cursor: "pointer",
-                    _hover: { bg: "gray.100" },
+                    _hover: { bg: "bg.hover" },
                     whiteSpace: "nowrap",
                   })}
                 >
@@ -90,7 +90,7 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
                   }
                   class={css({
                     cursor: "pointer",
-                    _hover: { bg: "gray.100" },
+                    _hover: { bg: "bg.hover" },
                     whiteSpace: "nowrap",
                   })}
                 >
@@ -118,7 +118,7 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
                   }
                   class={css({
                     cursor: "pointer",
-                    _hover: { bg: "gray.100" },
+                    _hover: { bg: "bg.hover" },
                     whiteSpace: "nowrap",
                   })}
                 >
@@ -144,12 +144,12 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
             <tbody>
               <For each={props.rules}>
                 {(rule) => (
-                  <tr class={css({ _hover: { bg: "gray.50" } })}>
+                  <tr class={css({ _hover: { bg: "bg.subtle" } })}>
                     <td>
                       <span
                         class={css({
                           fontSize: "xs",
-                          bg: "gray.100",
+                          bg: "bg.muted",
                           px: "2",
                           py: "0.5",
                           rounded: "full",
@@ -164,8 +164,8 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
                         <code
                           class={css({
                             fontSize: "sm",
-                            color: "gray.600",
-                            bg: "gray.50",
+                            color: "fg.muted",
+                            bg: "bg.subtle",
                             px: "1",
                             rounded: "sm",
                           })}
@@ -205,13 +205,13 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
             position: "sticky",
             top: 0,
             zIndex: 9,
-            backgroundColor: "gray.50",
+            backgroundColor: "bg.subtle",
             py: "2",
           })}
         >
           <label
             for="mobile-sort"
-            class={css({ fontSize: "sm", color: "gray.600" })}
+            class={css({ fontSize: "sm", color: "fg.muted" })}
           >
             Sort by:
           </label>
@@ -237,8 +237,9 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
               py: "1.5",
               rounded: "md",
               border: "1px solid",
-              borderColor: "gray.300",
-              bg: "white",
+              borderColor: "border.strong",
+              bg: "bg.surface",
+              color: "fg.default",
               flex: 1,
             })}
           >
@@ -261,8 +262,9 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
                 py: "1.5",
                 rounded: "md",
                 border: "1px solid",
-                borderColor: "gray.300",
-                bg: "white",
+                borderColor: "border.strong",
+                bg: "bg.surface",
+                color: "fg.default",
                 cursor: "pointer",
               })}
             >
@@ -281,7 +283,7 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
                   alignItems: "center",
                   p: "3",
                   border: "1px solid",
-                  borderColor: "gray.100",
+                  borderColor: "border.subtle",
                   rounded: "md",
                 })}
               >
@@ -290,7 +292,7 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
                     <span
                       class={css({
                         fontSize: "xs",
-                        bg: "gray.100",
+                        bg: "bg.muted",
                         px: "2",
                         py: "0.5",
                         rounded: "full",
@@ -306,8 +308,8 @@ export function BlockRulesTable(props: BlockRulesTableProps) {
                     <code
                       class={css({
                         fontSize: "sm",
-                        color: "gray.600",
-                        bg: "gray.50",
+                        color: "fg.muted",
+                        bg: "bg.subtle",
                         px: "1",
                         rounded: "sm",
                       })}

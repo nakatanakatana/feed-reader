@@ -161,11 +161,11 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
           <div
             class={css({
               padding: "3",
-              backgroundColor: "red.50",
+              backgroundColor: "danger.subtle",
               borderRadius: "md",
               border: "1px solid",
-              borderColor: "red.100",
-              color: "red.800",
+              borderColor: "danger.border",
+              color: "danger.fg",
               fontSize: "sm",
             })}
           >
@@ -178,11 +178,11 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
             <div
               class={css({
                 padding: "3",
-                backgroundColor: "green.50",
+                backgroundColor: "success.subtle",
                 borderRadius: "md",
                 border: "1px solid",
-                borderColor: "green.100",
-                color: "green.800",
+                borderColor: "success.border",
+                color: "success.fg",
                 fontSize: "sm",
               })}
             >
@@ -223,7 +223,9 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
               height: "32",
               padding: "2",
               border: "1px solid",
-              borderColor: "gray.300",
+              borderColor: "border.strong",
+              bg: "bg.surface",
+              color: "fg.default",
               borderRadius: "md",
               fontSize: "sm",
               fontFamily: "mono",
@@ -258,7 +260,7 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
                 maxHeight: "64",
                 overflowY: "auto",
                 border: "1px solid",
-                borderColor: "gray.200",
+                borderColor: "border.default",
                 rounded: "md",
               })}
             >
@@ -271,7 +273,7 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
                 })}
               >
                 <thead
-                  class={css({ bg: "gray.50", position: "sticky", top: 0 })}
+                  class={css({ bg: "bg.subtle", position: "sticky", top: 0 })}
                 >
                   <tr>
                     <th
@@ -279,7 +281,7 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
                         p: "2",
                         textAlign: "left",
                         borderBottom: "1px solid",
-                        borderColor: "gray.200",
+                        borderColor: "border.default",
                         width: "25%",
                       })}
                     >
@@ -290,7 +292,7 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
                         p: "2",
                         textAlign: "left",
                         borderBottom: "1px solid",
-                        borderColor: "gray.200",
+                        borderColor: "border.default",
                         width: "30%",
                       })}
                     >
@@ -301,7 +303,7 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
                         p: "2",
                         textAlign: "left",
                         borderBottom: "1px solid",
-                        borderColor: "gray.200",
+                        borderColor: "border.default",
                         width: "20%",
                       })}
                     >
@@ -312,7 +314,7 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
                         p: "2",
                         textAlign: "left",
                         borderBottom: "1px solid",
-                        borderColor: "gray.200",
+                        borderColor: "border.default",
                         width: "25%",
                       })}
                     >
@@ -326,7 +328,7 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
                       <tr
                         class={css({
                           borderBottom: "1px solid",
-                          borderColor: "gray.100",
+                          borderColor: "border.subtle",
                         })}
                       >
                         <td class={css({ p: "2", wordBreak: "break-all" })}>
@@ -344,7 +346,7 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
                             fallback={
                               <span
                                 class={css({
-                                  color: "red.500",
+                                  color: "danger.fg",
                                   fontWeight: "bold",
                                 })}
                               >
@@ -352,7 +354,7 @@ export function BulkAddBlockRulesModal(props: BulkAddBlockRulesModalProps) {
                               </span>
                             }
                           >
-                            <span class={css({ color: "green.500" })}>
+                            <span class={css({ color: "success.fg" })}>
                               ✓ Valid
                             </span>
                           </Show>

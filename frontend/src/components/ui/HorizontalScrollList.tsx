@@ -64,11 +64,12 @@ export function HorizontalScrollList(props: HorizontalScrollListProps) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: "linear-gradient(to right, white 60%, transparent)",
+            background:
+              "linear-gradient(to right, var(--theme-bg-surface) 60%, transparent)",
             cursor: "pointer",
             border: "none",
-            color: "gray.600",
-            _hover: { color: "gray.900" },
+            color: "fg.muted",
+            _hover: { color: "fg.default" },
           })}
           onClick={() => scroll("left")}
           aria-label="Scroll left"
@@ -124,11 +125,12 @@ export function HorizontalScrollList(props: HorizontalScrollListProps) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            background: "linear-gradient(to left, white 60%, transparent)",
+            background:
+              "linear-gradient(to left, var(--theme-bg-surface) 60%, transparent)",
             cursor: "pointer",
             border: "none",
-            color: "gray.600",
-            _hover: { color: "gray.900" },
+            color: "fg.muted",
+            _hover: { color: "fg.default" },
           })}
           onClick={() => scroll("right")}
           aria-label="Scroll right"

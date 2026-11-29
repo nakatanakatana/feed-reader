@@ -82,12 +82,12 @@ export function IgnoreWindowsTable(props: IgnoreWindowsTableProps) {
                   textAlign: "left",
                   p: "3",
                   borderBottom: "1px solid",
-                  borderColor: "gray.100",
+                  borderColor: "border.subtle",
                 },
               })}
             >
               <thead>
-                <tr class={css({ bg: "gray.50" })}>
+                <tr class={css({ bg: "bg.subtle" })}>
                   <th class={css({ fontWeight: "semibold", fontSize: "sm" })}>
                     Name
                   </th>
@@ -115,17 +115,17 @@ export function IgnoreWindowsTable(props: IgnoreWindowsTableProps) {
               <tbody>
                 <For each={props.ignoreWindows}>
                   {(item) => (
-                    <tr class={css({ _hover: { bg: "gray.50" } })}>
+                    <tr class={css({ _hover: { bg: "bg.subtle" } })}>
                       <td class={css({ fontWeight: "medium" })}>{item.name}</td>
                       <td>
                         <span
                           class={css({
                             fontSize: "xs",
-                            bg: "gray.100",
+                            bg: "bg.muted",
                             px: "2",
                             py: "0.5",
                             rounded: "full",
-                            color: "gray.700",
+                            color: "fg.secondary",
                           })}
                         >
                           {formatDaysOfWeek(item.daysOfWeek)}
@@ -135,11 +135,11 @@ export function IgnoreWindowsTable(props: IgnoreWindowsTableProps) {
                         <code
                           class={css({
                             fontSize: "sm",
-                            bg: "gray.50",
+                            bg: "bg.subtle",
                             px: "1.5",
                             py: "0.5",
                             rounded: "sm",
-                            color: "gray.800",
+                            color: "fg.default",
                           })}
                         >
                           {formatTimeRange(item.startTime, item.endTime)}
@@ -147,7 +147,7 @@ export function IgnoreWindowsTable(props: IgnoreWindowsTableProps) {
                       </td>
                       <td>
                         <span
-                          class={css({ fontSize: "sm", color: "gray.600" })}
+                          class={css({ fontSize: "sm", color: "fg.muted" })}
                         >
                           {item.timezone}
                         </span>
@@ -199,9 +199,9 @@ export function IgnoreWindowsTable(props: IgnoreWindowsTableProps) {
                     gap: "2",
                     p: "3",
                     border: "1px solid",
-                    borderColor: "gray.200",
+                    borderColor: "border.default",
                     rounded: "md",
-                    bg: "white",
+                    bg: "bg.surface",
                   })}
                 >
                   <div
@@ -218,17 +218,17 @@ export function IgnoreWindowsTable(props: IgnoreWindowsTableProps) {
                         <span
                           class={css({
                             fontSize: "xs",
-                            bg: "gray.100",
+                            bg: "bg.muted",
                             px: "2",
                             py: "0.5",
                             rounded: "full",
-                            color: "gray.700",
+                            color: "fg.secondary",
                           })}
                         >
                           {formatDaysOfWeek(item.daysOfWeek)}
                         </span>
                         <span
-                          class={css({ fontSize: "xs", color: "gray.500" })}
+                          class={css({ fontSize: "xs", color: "fg.subtle" })}
                         >
                           {item.timezone}
                         </span>
@@ -237,11 +237,11 @@ export function IgnoreWindowsTable(props: IgnoreWindowsTableProps) {
                         <code
                           class={css({
                             fontSize: "xs",
-                            bg: "gray.50",
+                            bg: "bg.subtle",
                             px: "1.5",
                             py: "0.5",
                             rounded: "sm",
-                            color: "gray.800",
+                            color: "fg.default",
                           })}
                         >
                           {formatTimeRange(item.startTime, item.endTime)}
@@ -255,7 +255,7 @@ export function IgnoreWindowsTable(props: IgnoreWindowsTableProps) {
                       justifyContent: "flex-end",
                       pt: "2",
                       borderTop: "1px solid",
-                      borderColor: "gray.100",
+                      borderColor: "border.subtle",
                     })}
                   >
                     <Show when={props.onEdit}>

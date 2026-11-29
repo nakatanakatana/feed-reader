@@ -90,12 +90,12 @@ function URLRulesComponent() {
                 alignItems: "flex-end",
                 flexWrap: "wrap",
                 width: "full",
-                bg: "white",
+                bg: "bg.surface",
                 p: "4",
                 rounded: "md",
                 shadow: "sm",
                 border: "1px solid",
-                borderColor: "gray.200",
+                borderColor: "border.default",
               })}
             >
               <div class={stack({ gap: "1", flex: "1", minWidth: "200px" })}>
@@ -113,7 +113,9 @@ function URLRulesComponent() {
                   onInput={(e) => setDomain(e.currentTarget.value)}
                   class={css({
                     border: "1px solid",
-                    borderColor: "gray.300",
+                    borderColor: "border.strong",
+                    bg: "bg.surface",
+                    color: "fg.default",
                     padding: "2",
                     borderRadius: "md",
                   })}
@@ -132,10 +134,11 @@ function URLRulesComponent() {
                   onInput={(e) => setRuleType(e.currentTarget.value)}
                   class={css({
                     border: "1px solid",
-                    borderColor: "gray.300",
+                    borderColor: "border.strong",
                     padding: "2",
                     borderRadius: "md",
-                    bg: "white",
+                    bg: "bg.surface",
+                    color: "fg.default",
                   })}
                 >
                   <option value="subdomain">Subdomain</option>
@@ -157,7 +160,9 @@ function URLRulesComponent() {
                   onInput={(e) => setPattern(e.currentTarget.value)}
                   class={css({
                     border: "1px solid",
-                    borderColor: "gray.300",
+                    borderColor: "border.strong",
+                    bg: "bg.surface",
+                    color: "fg.default",
                     padding: "2",
                     borderRadius: "md",
                   })}
@@ -180,11 +185,11 @@ function URLRulesComponent() {
             flex: "1",
             minHeight: 0,
             overflowY: "auto",
-            backgroundColor: "white",
+            backgroundColor: "bg.surface",
             rounded: "md",
             shadow: "sm",
             border: "1px solid",
-            borderColor: "gray.200",
+            borderColor: "border.default",
             p: "4",
           })}
         >
@@ -198,7 +203,7 @@ function URLRulesComponent() {
                       alignItems: "center",
                       p: "3",
                       border: "1px solid",
-                      borderColor: "gray.100",
+                      borderColor: "border.subtle",
                       rounded: "md",
                     })}
                   >
@@ -210,7 +215,7 @@ function URLRulesComponent() {
                         <span
                           class={css({
                             fontSize: "xs",
-                            bg: "gray.100",
+                            bg: "bg.muted",
                             px: "2",
                             py: "0.5",
                             rounded: "full",
@@ -222,8 +227,8 @@ function URLRulesComponent() {
                       <code
                         class={css({
                           fontSize: "sm",
-                          color: "gray.600",
-                          bg: "gray.50",
+                          color: "fg.muted",
+                          bg: "bg.subtle",
                           px: "1",
                           rounded: "sm",
                         })}

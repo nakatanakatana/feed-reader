@@ -209,12 +209,12 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
           <div
             class={css({
               p: "3",
-              bg: "red.50",
-              color: "red.700",
+              bg: "danger.subtle",
+              color: "danger.fg",
               rounded: "md",
               fontSize: "sm",
               border: "1px solid",
-              borderColor: "red.200",
+              borderColor: "danger.border",
             })}
           >
             {errorMessage()}
@@ -238,10 +238,12 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
               px: "3",
               py: "2",
               border: "1px solid",
-              borderColor: "gray.300",
+              borderColor: "border.strong",
+              bg: "bg.surface",
+              color: "fg.default",
               rounded: "md",
               fontSize: "sm",
-              _focusVisible: { outlineColor: "blue.500" },
+              _focusVisible: { outlineColor: "accent.solid" },
             })}
           />
         </div>
@@ -262,7 +264,7 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
                 onClick={selectAllDays}
                 class={css({
                   fontSize: "xs",
-                  color: "blue.600",
+                  color: "accent.fg",
                   cursor: "pointer",
                   _hover: { textDecoration: "underline" },
                 })}
@@ -274,7 +276,7 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
                 onClick={selectWeekdays}
                 class={css({
                   fontSize: "xs",
-                  color: "blue.600",
+                  color: "accent.fg",
                   cursor: "pointer",
                   _hover: { textDecoration: "underline" },
                 })}
@@ -286,7 +288,7 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
                 onClick={selectWeekends}
                 class={css({
                   fontSize: "xs",
-                  color: "blue.600",
+                  color: "accent.fg",
                   cursor: "pointer",
                   _hover: { textDecoration: "underline" },
                 })}
@@ -313,9 +315,11 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
                       border: "1px solid",
                       cursor: "pointer",
                       transition: "all 0.15s ease",
-                      borderColor: isSelected() ? "blue.500" : "gray.200",
-                      bg: isSelected() ? "blue.50" : "white",
-                      color: isSelected() ? "blue.700" : "gray.700",
+                      borderColor: isSelected()
+                        ? "accent.solid"
+                        : "border.default",
+                      bg: isSelected() ? "accent.subtle" : "bg.surface",
+                      color: isSelected() ? "accent.fgStrong" : "fg.secondary",
                       fontWeight: isSelected() ? "medium" : "normal",
                     })}
                   >
@@ -326,7 +330,7 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
                       checked={isSelected()}
                       onChange={() => toggleDay(day.value)}
                       class={css({
-                        accentColor: "blue.600",
+                        accentColor: "accent.solid",
                       })}
                     />
                     <span>{day.label}</span>
@@ -370,7 +374,7 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
               }}
               class={css({
                 rounded: "sm",
-                accentColor: "blue.600",
+                accentColor: "accent.solid",
               })}
             />
             <span>All day (24 hours)</span>
@@ -401,11 +405,13 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
                 px: "3",
                 py: "2",
                 border: "1px solid",
-                borderColor: "gray.300",
+                borderColor: "border.strong",
+                bg: "bg.surface",
+                color: "fg.default",
                 rounded: "md",
                 fontSize: "sm",
-                _focusVisible: { outlineColor: "blue.500" },
-                _disabled: { bg: "gray.100", cursor: "not-allowed" },
+                _focusVisible: { outlineColor: "accent.solid" },
+                _disabled: { bg: "bg.muted", cursor: "not-allowed" },
               })}
             />
           </div>
@@ -426,11 +432,13 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
                 px: "3",
                 py: "2",
                 border: "1px solid",
-                borderColor: "gray.300",
+                borderColor: "border.strong",
+                bg: "bg.surface",
+                color: "fg.default",
                 rounded: "md",
                 fontSize: "sm",
-                _focusVisible: { outlineColor: "blue.500" },
-                _disabled: { bg: "gray.100", cursor: "not-allowed" },
+                _focusVisible: { outlineColor: "accent.solid" },
+                _disabled: { bg: "bg.muted", cursor: "not-allowed" },
               })}
             />
           </div>
@@ -451,11 +459,12 @@ export function AddIgnoreWindowModal(props: AddIgnoreWindowModalProps) {
               px: "3",
               py: "2",
               border: "1px solid",
-              borderColor: "gray.300",
+              borderColor: "border.strong",
               rounded: "md",
               fontSize: "sm",
-              bg: "white",
-              _focusVisible: { outlineColor: "blue.500" },
+              bg: "bg.surface",
+              color: "fg.default",
+              _focusVisible: { outlineColor: "accent.solid" },
             })}
           >
             <For each={availableTimezones()}>

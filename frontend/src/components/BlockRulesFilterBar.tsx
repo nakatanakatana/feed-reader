@@ -20,17 +20,17 @@ export function BlockRulesFilterBar(props: BlockRulesFilterBarProps) {
         flexWrap: "wrap",
         columnGap: "4",
         rowGap: "2",
-        backgroundColor: "gray.50",
+        backgroundColor: "bg.subtle",
         padding: "2",
         rounded: "md",
         border: "1px solid",
-        borderColor: "gray.200",
+        borderColor: "border.default",
       })}
     >
       <div class={flex({ gap: "2", alignItems: "center" })}>
         <label
           for="filter-type"
-          class={css({ fontSize: "sm", color: "gray.600" })}
+          class={css({ fontSize: "sm", color: "fg.muted" })}
         >
           Filter:
         </label>
@@ -47,8 +47,9 @@ export function BlockRulesFilterBar(props: BlockRulesFilterBarProps) {
             py: "1.5",
             rounded: "md",
             border: "1px solid",
-            borderColor: "gray.300",
-            bg: "white",
+            borderColor: "border.strong",
+            bg: "bg.surface",
+            color: "fg.default",
             minW: "8rem",
           })}
         >
@@ -63,7 +64,7 @@ export function BlockRulesFilterBar(props: BlockRulesFilterBarProps) {
       <div class={flex({ gap: "2", alignItems: "center" })}>
         <label
           for="filter-domain"
-          class={css({ fontSize: "sm", color: "gray.600" })}
+          class={css({ fontSize: "sm", color: "fg.muted" })}
         >
           Domain:
         </label>
@@ -80,8 +81,9 @@ export function BlockRulesFilterBar(props: BlockRulesFilterBarProps) {
             py: "1.5",
             rounded: "md",
             border: "1px solid",
-            borderColor: "gray.300",
-            bg: "white",
+            borderColor: "border.strong",
+            bg: "bg.surface",
+            color: "fg.default",
             minW: "10rem",
           })}
         >

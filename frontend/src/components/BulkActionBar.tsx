@@ -23,9 +23,9 @@ export function BulkActionBar(props: BulkActionBarProps) {
           left: "50%",
           transform: "translateX(-50%)",
           zIndex: 100,
-          backgroundColor: "blue.50",
+          backgroundColor: "accent.subtle",
           border: "1px solid",
-          borderColor: "blue.200",
+          borderColor: "accent.border",
           borderRadius: "lg",
           padding: "4",
           justifyContent: "space-between",
@@ -40,7 +40,7 @@ export function BulkActionBar(props: BulkActionBarProps) {
           class={css({
             fontSize: "sm",
             fontWeight: "medium",
-            color: "blue.800",
+            color: "accent.fgStrong",
             whiteSpace: "nowrap",
           })}
         >

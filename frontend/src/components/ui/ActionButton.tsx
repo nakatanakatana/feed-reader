@@ -57,27 +57,27 @@ export function ActionButton(props: ActionButtonProps) {
     switch (variant()) {
       case "primary":
         return {
-          bg: "blue.600",
-          color: "white",
-          _hover: { bg: "blue.700" },
+          bg: "accent.solid",
+          color: "fg.inverted",
+          _hover: { bg: "accent.hover" },
         };
       case "ghost":
         return {
           bg: "transparent",
-          color: "blue.600",
-          _hover: { bg: "blue.50", color: "blue.700" },
+          color: "accent.fg",
+          _hover: { bg: "accent.subtle", color: "accent.fgStrong" },
         };
       case "danger":
         return {
-          bg: "red.50",
-          color: "red.600",
-          _hover: { bg: "red.100" },
+          bg: "danger.subtle",
+          color: "danger.fg",
+          _hover: { bg: "danger.muted" },
         };
       default:
         return {
           bg: "transparent",
-          color: "gray.600",
-          _hover: { bg: "gray.50", color: "gray.700" },
+          color: "fg.muted",
+          _hover: { bg: "bg.subtle", color: "fg.secondary" },
         };
     }
   };
@@ -102,10 +102,10 @@ export function ActionButton(props: ActionButtonProps) {
             variant() === "ghost"
               ? "transparent"
               : variant() === "danger"
-                ? "red.200"
+                ? "danger.border"
                 : variant() === "primary"
-                  ? "blue.600"
-                  : "gray.300",
+                  ? "accent.solid"
+                  : "border.strong",
           transition: "all 0.2s",
           display: "inline-flex",
           alignItems: "center",

@@ -104,7 +104,7 @@ export function ManageTagsModal(props: ManageTagsModalProps) {
       }
     >
       <div class={stack({ gap: "4" })}>
-        <p class={css({ fontSize: "sm", color: "gray.500" })}>
+        <p class={css({ fontSize: "sm", color: "fg.subtle" })}>
           Select tags to add to or remove from all selected feeds.
         </p>
         <div class={stack({ gap: "2" })}>
@@ -116,7 +116,7 @@ export function ManageTagsModal(props: ManageTagsModalProps) {
               maxHeight: "60",
               overflowY: "auto",
               border: "1px solid",
-              borderColor: "gray.200",
+              borderColor: "border.default",
               rounded: "md",
             })}
           >
@@ -128,7 +128,7 @@ export function ManageTagsModal(props: ManageTagsModalProps) {
                     alignItems: "center",
                     padding: "2",
                     borderBottom: "1px solid",
-                    borderColor: "gray.100",
+                    borderColor: "border.subtle",
                     _last: { borderBottom: "none" },
                   })}
                 >

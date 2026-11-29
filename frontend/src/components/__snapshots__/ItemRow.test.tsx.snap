@@ -3,7 +3,7 @@
 exports[`ItemRow > renders item title, description and metadata 1`] = `
 <DocumentFragment>
   <div
-    class="d_flex ai_center jc_space-between bd_1px_solid bd-c_gray.100 bdr_md cursor_pointer w_full ov_hidden hover:bg-c_gray.50"
+    class="d_flex ai_center jc_space-between bd_1px_solid bd-c_border.subtle bdr_md cursor_pointer w_full ov_hidden hover:bg-c_bg.subtle"
     data-is-read="false"
     data-testid="item-row-1"
   >
@@ -15,17 +15,17 @@ exports[`ItemRow > renders item title, description and metadata 1`] = `
         type="button"
       >
         <div
-          class="fw_medium c_blue.600 td_underline hover:c_blue.800 lc_1"
+          class="fw_medium c_accent.fg td_underline hover:c_accent.fgStrong lc_1"
         >
           Test Article Title
         </div>
         <div
-          class="fs_sm c_gray.600 lc_1 mt_0.5"
+          class="fs_sm c_fg.muted lc_1 mt_0.5"
         >
           This is a test description snippet that should be displayed.
         </div>
         <div
-          class="d_flex ai_center flex-wrap_wrap gap_2 xs:gap_4 mt_1 fs_xs c_gray.500 ov-wrap_anywhere"
+          class="d_flex ai_center flex-wrap_wrap gap_2 xs:gap_4 mt_1 fs_xs c_fg.subtle ov-wrap_anywhere"
         >
           <div
             class="d_flex ai_center flex-wrap_nowrap flex-sh_0 gap_2 xs:gap_4"

@@ -3,10 +3,10 @@
 exports[`FeedList > displays a list of feeds 1`] = `
 <DocumentFragment>
   <header
-    class="px_4 py_2 d_flex ai_center bd-b-w_1px border-bottom-style_solid bd-b-c_gray.100 gap_6 fs_md bg-c_white pos_sticky top_0 z_10 ov-x_auto white-space_nowrap scr-bar-w_none [&::-webkit-scrollbar]:d_none"
+    class="px_4 py_2 d_flex ai_center bd-b-w_1px border-bottom-style_solid bd-b-c_border.subtle gap_6 fs_md bg-c_bg.surface pos_sticky top_0 z_10 ov-x_auto white-space_nowrap scr-bar-w_none [&::-webkit-scrollbar]:d_none"
   >
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/"
     >
       Home
@@ -14,7 +14,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
     <!---->
     <a
       aria-current="page"
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900 fw_semibold c_blue.700! bg-c_blue.50! bd-b-w_2px border-bottom-style_solid bd-b-c_blue.600 bdr-b_0"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default fw_semibold c_accent.fgStrong! bg-c_accent.subtle! bd-b-w_2px border-bottom-style_solid bd-b-c_accent.solid bdr-b_0"
       data-status="active"
       href="/feeds"
     >
@@ -22,36 +22,162 @@ exports[`FeedList > displays a list of feeds 1`] = `
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/tags"
     >
       Tags
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/url-rules"
     >
       URL Rules
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/block-rules"
     >
       Block Rules
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/ignore-windows"
     >
       Ignore Windows
     </a>
-    <!---->
+    <div
+      class="ml_auto flex-sh_0"
+    >
+      <div
+        aria-label="Theme"
+        class="d_inline-flex ai_center gap_0.5 p_0.5 bdr_md bg-c_bg.muted bd-w_1px border-style_solid bd-c_border.default flex-sh_0"
+        role="group"
+      >
+        <button
+          aria-label="Auto theme (currently light)"
+          aria-pressed="true"
+          class="d_inline-flex ai_center jc_center w_7 h_7 bdr_sm bd_none cursor_pointer trs_background-color_0.15s,_color_0.15s focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_1px bg-c_bg.surface c_fg.default bx-sh_xs"
+          data-theme-option="auto"
+          title="Auto theme (currently light)"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            data-icon="monitor"
+            fill="none"
+            height="15"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="15"
+          >
+            <rect
+              height="14"
+              rx="2"
+              width="20"
+              x="2"
+              y="3"
+            />
+            <line
+              x1="8"
+              x2="16"
+              y1="21"
+              y2="21"
+            />
+            <line
+              x1="12"
+              x2="12"
+              y1="17"
+              y2="21"
+            />
+          </svg>
+        </button>
+        <button
+          aria-label="Light theme"
+          aria-pressed="false"
+          class="d_inline-flex ai_center jc_center w_7 h_7 bdr_sm bd_none cursor_pointer trs_background-color_0.15s,_color_0.15s focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_1px bg-c_transparent c_fg.muted hover:c_fg.default"
+          data-theme-option="light"
+          title="Light theme"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            data-icon="sun"
+            fill="none"
+            height="15"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="15"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="4"
+            />
+            <path
+              d="M12 2v2"
+            />
+            <path
+              d="M12 20v2"
+            />
+            <path
+              d="m4.93 4.93 1.41 1.41"
+            />
+            <path
+              d="m17.66 17.66 1.41 1.41"
+            />
+            <path
+              d="M2 12h2"
+            />
+            <path
+              d="M20 12h2"
+            />
+            <path
+              d="m6.34 17.66-1.41 1.41"
+            />
+            <path
+              d="m19.07 4.93-1.41 1.41"
+            />
+          </svg>
+        </button>
+        <button
+          aria-label="Dark theme"
+          aria-pressed="false"
+          class="d_inline-flex ai_center jc_center w_7 h_7 bdr_sm bd_none cursor_pointer trs_background-color_0.15s,_color_0.15s focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_1px bg-c_transparent c_fg.muted hover:c_fg.default"
+          data-theme-option="dark"
+          title="Dark theme"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            data-icon="moon"
+            fill="none"
+            height="15"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="15"
+          >
+            <path
+              d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
   <div
-    class="d_flex flex-d_column gap_2 md:gap_6 p_2 md:p_4 h_calc(100vh_-_56px) min-h_0 ov_hidden bg-c_gray.50"
+    class="d_flex flex-d_column gap_2 md:gap_6 p_2 md:p_4 h_calc(100vh_-_56px) min-h_0 ov_hidden bg-c_bg.canvas"
   >
     <div
       class="d_flex flex-d_column gap_2 flex_1 min-h_0"
@@ -60,19 +186,19 @@ exports[`FeedList > displays a list of feeds 1`] = `
         class="d_flex flex-d_column gap_2 w_full"
       >
         <form
-          class="d_flex flex-d_column ai_flex-start gap_2 md:gap_4 w_full bg_white p_2 md:p_4 bdr_md bx-sh_sm bd_1px_solid bd-c_gray.200"
+          class="d_flex flex-d_column ai_flex-start gap_2 md:gap_4 w_full bg_bg.surface p_2 md:p_4 bdr_md bx-sh_sm bd_1px_solid bd-c_border.default"
         >
           <div
             class="d_flex flex-d_row ai_center gap_2 w_full"
           >
             <input
-              class="bd_1px_solid bd-c_gray.300 p_2 bdr_md flex_1 min-w_0 disabled:op_0.5"
+              class="bd_1px_solid bd-c_border.strong bg-c_bg.surface c_fg.default p_2 bdr_md flex_1 min-w_0 disabled:op_0.5"
               placeholder="Feed URL"
               type="text"
             />
             <button
               aria-label="Add Feed"
-              class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_blue.600 trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_sm py_2 px_4 bg_blue.600 c_white hover:bg_blue.700"
+              class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_accent.solid trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_sm py_2 px_4 bg_accent.solid c_fg.inverted hover:bg_accent.hover"
               type="submit"
             >
               <svg
@@ -112,7 +238,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
             <!---->
             <button
               aria-label="Import OPML"
-              class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_sm py_2 px_4 bg_transparent c_blue.600 hover:bg_blue.50 hover:c_blue.700"
+              class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_sm py_2 px_4 bg_transparent c_accent.fg hover:bg_accent.subtle hover:c_accent.fgStrong"
               type="button"
             >
               <svg
@@ -155,7 +281,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
             class="d_flex ai_center gap_2 w_full min-w_0"
           >
             <span
-              class="fs_sm c_gray.600 white-space_nowrap"
+              class="fs_sm c_fg.muted white-space_nowrap"
             >
               Tags:
             </span>
@@ -168,13 +294,13 @@ exports[`FeedList > displays a list of feeds 1`] = `
                 data-testid="horizontal-scroll-container"
               >
                 <button
-                  class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_transparent bd-c_gray.300 c_gray.600"
+                  class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_transparent bd-c_border.strong c_fg.muted"
                   type="button"
                 >
                   News
                 </button>
                 <button
-                  class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_transparent bd-c_gray.300 c_gray.600"
+                  class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_transparent bd-c_border.strong c_fg.muted"
                   type="button"
                 >
                   Tech
@@ -192,7 +318,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
           class="d_flex flex-d_column gap_4 flex_1 min-h_0 w_100% min-w_0"
         >
           <div
-            class="d_flex jc_space-between ai_stretch flex-d_column gap_2 pos_sticky top_0 z_2 bg-c_gray.50 pb_1 md:ai_center md:flex-d_row"
+            class="d_flex jc_space-between ai_stretch flex-d_column gap_2 pos_sticky top_0 z_2 bg-c_bg.canvas pb_1 md:ai_center md:flex-d_row"
           >
             <div
               class="d_flex gap_2 ai_center flex-wrap_nowrap jc_flex-start w_100% min-w_0 md:jc_flex-end"
@@ -208,14 +334,14 @@ exports[`FeedList > displays a list of feeds 1`] = `
                 />
               </div>
               <label
-                class="fs_sm c_gray.600"
+                class="fs_sm c_fg.muted"
                 for="sort-by"
               >
                 Sort by:
               </label>
               <select
                 aria-label="Sort by"
-                class="fs_xs px_2 py_1.5 bdr_md bd_1px_solid bd-c_gray.300 bg_white"
+                class="fs_xs px_2 py_1.5 bdr_md bd_1px_solid bd-c_border.strong bg_bg.surface c_fg.default"
                 id="sort-by"
               >
                 <option
@@ -240,13 +366,13 @@ exports[`FeedList > displays a list of feeds 1`] = `
                 </option>
               </select>
               <span
-                class="fs_sm c_gray.600 ml_2"
+                class="fs_sm c_fg.muted ml_2"
               >
                 Filter:
               </span>
               <select
                 aria-label="Filter by tag"
-                class="fs_xs px_2 py_1.5 bdr_md bd_1px_solid bd-c_gray.300 bg_white min-w_10rem"
+                class="fs_xs px_2 py_1.5 bdr_md bd_1px_solid bd-c_border.strong bg_bg.surface c_fg.default min-w_10rem"
               >
                 <option
                   value="all"
@@ -279,7 +405,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
             </div>
           </div>
           <div
-            class="d_flex flex-d_column gap_2 flex_1 min-h_0 bg-c_white"
+            class="d_flex flex-d_column gap_2 flex_1 min-h_0 bg-c_bg.surface"
           >
             <!---->
             <div
@@ -289,7 +415,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                 class="d_flex flex-d_column gap_2 w_full"
               >
                 <li
-                  class="d_flex ai_center jc_space-between p_3 bd_1px_solid bd-c_gray.100 bdr_md gap_3 cursor_pointer hover:bg-c_gray.50"
+                  class="d_flex ai_center jc_space-between p_3 bd_1px_solid bd-c_border.subtle bdr_md gap_3 cursor_pointer hover:bg-c_bg.subtle"
                 >
                   <div
                     class="d_flex ai_center gap_3 flex_1 min-w_0"
@@ -305,7 +431,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                         class="d_flex ai_center gap_2 w_full"
                       >
                         <a
-                          class="fw_medium white-space_nowrap ov_hidden tov_ellipsis min-w_0 hover:td_underline hover:c_blue.600"
+                          class="fw_medium white-space_nowrap ov_hidden tov_ellipsis min-w_0 hover:td_underline hover:c_accent.fg"
                           href="https://example.com/"
                           rel="noopener noreferrer"
                           target="_blank"
@@ -314,7 +440,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                         </a>
                         <!---->
                         <span
-                          class="fs_xs fw_bold px_2 py_0.5 bdr_full min-w_2rem ta_center bg-c_gray.100 c_gray.700 flex-sh_0"
+                          class="fs_xs fw_bold px_2 py_0.5 bdr_full min-w_2rem ta_center bg-c_bg.muted c_fg.secondary flex-sh_0"
                         >
                           Tech
                         </span>
@@ -330,12 +456,12 @@ exports[`FeedList > displays a list of feeds 1`] = `
                         class="d_flex ai_center gap_2 min-w_0"
                       >
                         <span
-                          class="fs_xs c_gray.500 white-space_nowrap ov_hidden tov_ellipsis min-w_0"
+                          class="fs_xs c_fg.subtle white-space_nowrap ov_hidden tov_ellipsis min-w_0"
                         >
                           https://example.com/feed1.xml
                         </span>
                         <button
-                          class="c_gray.400 cursor_pointer flex-sh_0 hover:c_gray.600 d_inline-flex ai_center trs_all_0.2s"
+                          class="c_fg.subtle cursor_pointer flex-sh_0 hover:c_fg.muted d_inline-flex ai_center trs_all_0.2s"
                           title="Copy URL"
                           type="button"
                         >
@@ -372,7 +498,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                         data-testid="feed-timestamps"
                       >
                         <span
-                          class="fs_xs c_gray.500"
+                          class="fs_xs c_fg.subtle"
                         >
                           Last fetched: MASKED_TIMESTAMP
                         </span>
@@ -390,7 +516,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                       >
                         <select
                           aria-label="Suspend fetching"
-                          class="fs_xs px_2 py_1.5 bdr_md bd_1px_solid bd-c_gray.300 bg_white cursor_pointer hover:bd-c_gray.400"
+                          class="fs_xs px_2 py_1.5 bdr_md bd_1px_solid bd-c_border.strong bg_bg.surface c_fg.default cursor_pointer hover:bd-c_fg.subtle"
                         >
                           <option
                             value="0"
@@ -420,7 +546,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                         </select>
                       </div>
                       <button
-                        class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_blue.600 hover:bg_blue.50 hover:c_blue.700"
+                        class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_accent.fg hover:bg_accent.subtle hover:c_accent.fgStrong"
                         type="button"
                       >
                         <!---->
@@ -429,7 +555,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                       </button>
                       <!---->
                       <button
-                        class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_red.200 trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_red.50 c_red.600 hover:bg_red.100"
+                        class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_danger.border trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_danger.subtle c_danger.fg hover:bg_danger.muted"
                         type="button"
                       >
                         <!---->
@@ -448,7 +574,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                           aria-expanded="false"
                           aria-haspopup="menu"
                           aria-label="Actions for Example Feed 1"
-                          class="p_1 bdr_md cursor_pointer hover:bg_gray.100 d_flex ai_center jc_center"
+                          class="p_1 bdr_md cursor_pointer hover:bg_bg.hover d_flex ai_center jc_center"
                           type="button"
                         >
                           <svg
@@ -487,7 +613,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                   </div>
                 </li>
                 <li
-                  class="d_flex ai_center jc_space-between p_3 bd_1px_solid bd-c_gray.100 bdr_md gap_3 cursor_pointer hover:bg-c_gray.50"
+                  class="d_flex ai_center jc_space-between p_3 bd_1px_solid bd-c_border.subtle bdr_md gap_3 cursor_pointer hover:bg-c_bg.subtle"
                 >
                   <div
                     class="d_flex ai_center gap_3 flex_1 min-w_0"
@@ -503,7 +629,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                         class="d_flex ai_center gap_2 w_full"
                       >
                         <a
-                          class="fw_medium white-space_nowrap ov_hidden tov_ellipsis min-w_0 hover:td_underline hover:c_blue.600"
+                          class="fw_medium white-space_nowrap ov_hidden tov_ellipsis min-w_0 hover:td_underline hover:c_accent.fg"
                           href="https://example.com/news"
                           rel="noopener noreferrer"
                           target="_blank"
@@ -512,7 +638,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                         </a>
                         <!---->
                         <span
-                          class="fs_xs fw_bold px_2 py_0.5 bdr_full min-w_2rem ta_center bg-c_gray.100 c_gray.700 flex-sh_0"
+                          class="fs_xs fw_bold px_2 py_0.5 bdr_full min-w_2rem ta_center bg-c_bg.muted c_fg.secondary flex-sh_0"
                         >
                           News
                         </span>
@@ -528,12 +654,12 @@ exports[`FeedList > displays a list of feeds 1`] = `
                         class="d_flex ai_center gap_2 min-w_0"
                       >
                         <span
-                          class="fs_xs c_gray.500 white-space_nowrap ov_hidden tov_ellipsis min-w_0"
+                          class="fs_xs c_fg.subtle white-space_nowrap ov_hidden tov_ellipsis min-w_0"
                         >
                           https://example.com/feed2.xml
                         </span>
                         <button
-                          class="c_gray.400 cursor_pointer flex-sh_0 hover:c_gray.600 d_inline-flex ai_center trs_all_0.2s"
+                          class="c_fg.subtle cursor_pointer flex-sh_0 hover:c_fg.muted d_inline-flex ai_center trs_all_0.2s"
                           title="Copy URL"
                           type="button"
                         >
@@ -570,7 +696,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                         data-testid="feed-timestamps"
                       >
                         <span
-                          class="fs_xs c_gray.500"
+                          class="fs_xs c_fg.subtle"
                         >
                           Last fetched: MASKED_TIMESTAMP
                         </span>
@@ -588,7 +714,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                       >
                         <select
                           aria-label="Suspend fetching"
-                          class="fs_xs px_2 py_1.5 bdr_md bd_1px_solid bd-c_gray.300 bg_white cursor_pointer hover:bd-c_gray.400"
+                          class="fs_xs px_2 py_1.5 bdr_md bd_1px_solid bd-c_border.strong bg_bg.surface c_fg.default cursor_pointer hover:bd-c_fg.subtle"
                         >
                           <option
                             value="0"
@@ -618,7 +744,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                         </select>
                       </div>
                       <button
-                        class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_blue.600 hover:bg_blue.50 hover:c_blue.700"
+                        class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_accent.fg hover:bg_accent.subtle hover:c_accent.fgStrong"
                         type="button"
                       >
                         <!---->
@@ -627,7 +753,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                       </button>
                       <!---->
                       <button
-                        class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_red.200 trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_red.50 c_red.600 hover:bg_red.100"
+                        class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_danger.border trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_danger.subtle c_danger.fg hover:bg_danger.muted"
                         type="button"
                       >
                         <!---->
@@ -646,7 +772,7 @@ exports[`FeedList > displays a list of feeds 1`] = `
                           aria-expanded="false"
                           aria-haspopup="menu"
                           aria-label="Actions for Example Feed 2"
-                          class="p_1 bdr_md cursor_pointer hover:bg_gray.100 d_flex ai_center jc_center"
+                          class="p_1 bdr_md cursor_pointer hover:bg_bg.hover d_flex ai_center jc_center"
                           type="button"
                         >
                           <svg

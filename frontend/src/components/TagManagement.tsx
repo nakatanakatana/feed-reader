@@ -88,12 +88,12 @@ export const TagManagement = () => {
         <div
           class={stack({
             gap: "3",
-            bg: "white",
+            bg: "bg.surface",
             p: "4",
             rounded: "md",
             shadow: "sm",
             border: "1px solid",
-            borderColor: "gray.200",
+            borderColor: "border.default",
           })}
         >
           <form
@@ -111,9 +111,11 @@ export const TagManagement = () => {
                 px: "3",
                 py: "2",
                 border: "1px solid",
-                borderColor: "gray.300",
+                borderColor: "border.strong",
+                bg: "bg.surface",
+                color: "fg.default",
                 rounded: "md",
-                _focusVisible: { outlineColor: "blue.500" },
+                _focusVisible: { outlineColor: "accent.solid" },
               })}
             />
             <ActionButton type="submit" variant="primary">
@@ -129,8 +131,8 @@ export const TagManagement = () => {
           gridTemplateColumns: "1fr auto auto",
           gap: "3",
           fontSize: "xs",
-          color: "gray.500",
-          backgroundColor: "gray.50",
+          color: "fg.subtle",
+          backgroundColor: "bg.subtle",
           borderRadius: "md",
           paddingY: "2",
           textTransform: "uppercase",
@@ -156,12 +158,12 @@ export const TagManagement = () => {
       <div
         class={stack({
           gap: "3",
-          bg: "white",
+          bg: "bg.surface",
           p: "4",
           rounded: "md",
           shadow: "sm",
           border: "1px solid",
-          borderColor: "gray.200",
+          borderColor: "border.default",
           flex: 1,
           minHeight: 0,
         })}
@@ -189,9 +191,9 @@ export const TagManagement = () => {
                         px: "3",
                         py: "2",
                         border: "1px solid",
-                        borderColor: "gray.100",
+                        borderColor: "border.subtle",
                         rounded: "md",
-                        _hover: { bg: "gray.50" },
+                        _hover: { bg: "bg.subtle" },
                       })}
                     >
                       <div

@@ -74,12 +74,12 @@ export function ItemRow(props: ItemRowProps) {
         justifyContent: "space-between",
         alignItems: "center",
         border: "1px solid",
-        borderColor: "gray.100",
+        borderColor: "border.subtle",
         borderRadius: "md",
         cursor: "pointer",
         width: "full",
         overflow: "hidden",
-        _hover: { backgroundColor: "gray.50" },
+        _hover: { backgroundColor: "bg.subtle" },
       })}
       data-is-read={String(props.item.isRead)}
       data-testid={`item-row-${props.item.id}`}
@@ -112,9 +112,9 @@ export function ItemRow(props: ItemRowProps) {
           <div
             class={css({
               fontWeight: "medium",
-              color: props.item.isRead ? "gray.500" : "blue.600",
+              color: props.item.isRead ? "fg.subtle" : "accent.fg",
               textDecoration: props.item.isRead ? "none" : "underline",
-              _hover: { color: "blue.800" },
+              _hover: { color: "accent.fgStrong" },
               lineClamp: 1,
             })}
           >
@@ -124,7 +124,7 @@ export function ItemRow(props: ItemRowProps) {
             <div
               class={css({
                 fontSize: "sm",
-                color: "gray.600",
+                color: "fg.muted",
                 lineClamp: 1,
                 marginTop: "0.5",
               })}
@@ -138,7 +138,7 @@ export function ItemRow(props: ItemRowProps) {
               alignItems: "center",
               marginTop: "1",
               fontSize: "xs",
-              color: "gray.500",
+              color: "fg.subtle",
               flexWrap: "wrap",
               overflowWrap: "anywhere",
             })}
@@ -231,8 +231,8 @@ export function ItemRow(props: ItemRowProps) {
               <span
                 class={css({
                   fontSize: "xs",
-                  color: "gray.400",
-                  backgroundColor: "gray.100",
+                  color: "fg.subtle",
+                  backgroundColor: "bg.muted",
                   paddingInline: "1.5",
                   borderRadius: "sm",
                 })}
