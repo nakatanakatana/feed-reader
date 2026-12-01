@@ -4,11 +4,11 @@ exports[`ItemDetailModal UI Updates > falls back to CSV parsing when JSON is mal
 <DocumentFragment>
   <dialog
     aria-label="Item details"
-    class="bg_transparent bd_none p_0 m_0 ring_none w_100vw h_100vh max-w_100vw max-h_100vh d_flex ai_center jc_center backdrop:bg-c_rgba(0,_0,_0,_0.5)"
+    class="bg_transparent bd_none p_0 m_0 ring_none w_100vw h_100vh max-w_100vw max-h_100vh d_flex ai_center jc_center backdrop:bg-c_bg.overlay"
     open=""
   >
     <div
-      class="bg-c_white bdr_none itemDetailModal:bdr_lg bx-sh_xl ov_hidden pos_relative ta_left ring_none d_flex flex-d_column w_full itemDetailModal:w_90vw h_full itemDetailModal:h_90vh max-w_full itemDetailModal:max-w_none max-h_full itemDetailModal:max-h_90vh"
+      class="bg-c_bg.surface c_fg.default bdr_none itemDetailModal:bdr_lg bx-sh_xl ov_hidden pos_relative ta_left ring_none d_flex flex-d_column w_full itemDetailModal:w_90vw h_full itemDetailModal:h_90vh max-w_full itemDetailModal:max-w_none max-h_full itemDetailModal:max-h_90vh"
       tabindex="-1"
     >
       <div
@@ -18,14 +18,14 @@ exports[`ItemDetailModal UI Updates > falls back to CSV parsing when JSON is mal
           class="pos_fixed bottom_4 right_4 z_9999 d_flex flex-d_column gap_2"
         />
         <div
-          class="d_flex ai_center jc_space-between p_2 bd-b_1px_solid bd-c_gray.100"
+          class="d_flex ai_center jc_space-between p_2 bd-b_1px_solid bd-c_border.subtle"
         >
           <h2
             class="fs_md fw_bold flex_1 min-w_0"
           >
             <!---->
             <a
-              class="c_inherit td_none d_-webkit-box ov_hidden lc_2 wb_normal line-break_auto tw_wrap hover:td_underline hover:c_blue.600"
+              class="c_inherit td_none d_-webkit-box ov_hidden lc_2 wb_normal line-break_auto tw_wrap hover:td_underline hover:c_accent.fg"
               href="https://example.com/item3"
               rel="noopener noreferrer"
               target="_blank"
@@ -44,7 +44,7 @@ exports[`ItemDetailModal UI Updates > falls back to CSV parsing when JSON is mal
                 aria-expanded="false"
                 aria-haspopup="menu"
                 aria-label="More actions"
-                class="p_1 bdr_md cursor_pointer hover:bg_gray.100 d_flex ai_center jc_center"
+                class="p_1 bdr_md cursor_pointer hover:bg_bg.hover d_flex ai_center jc_center"
                 type="button"
               >
                 <svg
@@ -91,7 +91,7 @@ exports[`ItemDetailModal UI Updates > falls back to CSV parsing when JSON is mal
           <button
             aria-label="Mark as Read"
             aria-pressed="false"
-            class="w_14 h_14 bdr_full bg_blue.600 c_white d_flex ai_center jc_center bx-sh_lg cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s hover:trf_scale(1.05) hover:bg_blue.700 active:trf_scale(0.95)"
+            class="w_14 h_14 bdr_full bg_accent.solid c_fg.inverted d_flex ai_center jc_center bx-sh_lg cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s hover:trf_scale(1.05) hover:bg_accent.hover active:trf_scale(0.95)"
             title="Mark as Read"
             type="button"
           >
@@ -127,7 +127,7 @@ exports[`ItemDetailModal UI Updates > falls back to CSV parsing when JSON is mal
           <!---->
           <!---->
           <div
-            class="d_flex ai_center flex-wrap_wrap cg_4 rg_2 fs_sm c_gray.500"
+            class="d_flex ai_center flex-wrap_wrap cg_4 rg_2 fs_sm c_fg.subtle"
             data-testid="item-metadata"
           >
             <span
@@ -228,12 +228,12 @@ exports[`ItemDetailModal UI Updates > falls back to CSV parsing when JSON is mal
               </svg>
               <!---->
               <span
-                class="px_2 py_0.5 bg_gray.100 bdr_full fs_10px c_gray.600 bd_1px_solid bd-c_gray.200"
+                class="px_2 py_0.5 bg_bg.muted bdr_full fs_10px c_fg.muted bd_1px_solid bd-c_border.default"
               >
                 Malformed
               </span>
               <span
-                class="px_2 py_0.5 bg_gray.100 bdr_full fs_10px c_gray.600 bd_1px_solid bd-c_gray.200"
+                class="px_2 py_0.5 bg_bg.muted bdr_full fs_10px c_fg.muted bd_1px_solid bd-c_border.default"
               >
                 JSON
               </span>
@@ -242,7 +242,7 @@ exports[`ItemDetailModal UI Updates > falls back to CSV parsing when JSON is mal
             <!---->
           </div>
           <div
-            class="lh_relaxed [&_a]:c_blue.600 [&_a]:td_underline [&_a]:[&:has(img)]:d_inline-block [&_a]:[&:has(img)]:max-w_full [&_a]:[&:has(img)]:va_bottom [&_p]:mb_4 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:d_flex [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:flex-wrap_wrap [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:gap_2 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:ai_center [&_img]:max-w_full [&_img]:h_auto [&_img]:my_4 [&_img]:op_0 [&_img]:trs_opacity_0.2s [&_img]:max-h_10vh [&_img]:[&[data-layout]]:op_1 [&_img]:[&[data-layout='hero']]:max-h_30vh [&_img]:[&[data-layout='icon']]:max-h_5vh [&_img]:[&[data-layout='other']]:max-h_10vh [&_pre]:ov-x_auto [&_pre]:max-w_full [&_pre]:bg-c_gray.50 [&_pre]:p_4 [&_pre]:bdr_md [&_pre]:bd_1px_solid [&_pre]:bd-c_gray.200 [&_pre]:my_4 [&_code]:ff_mono [&_code]:fs_0.9em [&_code]:bg-c_gray.100 [&_code]:p_0.2em_0.4em [&_code]:bdr_sm [&_pre_code]:bg-c_transparent [&_pre_code]:p_0 [&_pre_code]:bdr_0 [&_pre_code]:fs_sm [&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block [&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_none! [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none!"
+            class="lh_relaxed [&_a]:c_accent.fg [&_a]:td_underline [&_a]:[&:has(img)]:d_inline-block [&_a]:[&:has(img)]:max-w_full [&_a]:[&:has(img)]:va_bottom [&_p]:mb_4 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:d_flex [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:flex-wrap_wrap [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:gap_2 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:ai_center [&_img]:max-w_full [&_img]:h_auto [&_img]:my_4 [&_img]:op_0 [&_img]:trs_opacity_0.2s [&_img]:max-h_10vh [&_img]:[&[data-layout]]:op_1 [&_img]:[&[data-layout='hero']]:max-h_30vh [&_img]:[&[data-layout='icon']]:max-h_5vh [&_img]:[&[data-layout='other']]:max-h_10vh [&_pre]:ov-x_auto [&_pre]:max-w_full [&_pre]:bg-c_bg.subtle [&_pre]:p_4 [&_pre]:bdr_md [&_pre]:bd_1px_solid [&_pre]:bd-c_border.default [&_pre]:my_4 [&_code]:ff_mono [&_code]:fs_0.9em [&_code]:bg-c_bg.muted [&_code]:p_0.2em_0.4em [&_code]:bdr_sm [&_pre_code]:bg-c_transparent [&_pre_code]:p_0 [&_pre_code]:bdr_0 [&_pre_code]:fs_sm [&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block [&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_none! [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none!"
           >
             <div />
           </div>
@@ -262,11 +262,11 @@ exports[`ItemDetailModal UI Updates > renders comma-separated categories when JS
 <DocumentFragment>
   <dialog
     aria-label="Item details"
-    class="bg_transparent bd_none p_0 m_0 ring_none w_100vw h_100vh max-w_100vw max-h_100vh d_flex ai_center jc_center backdrop:bg-c_rgba(0,_0,_0,_0.5)"
+    class="bg_transparent bd_none p_0 m_0 ring_none w_100vw h_100vh max-w_100vw max-h_100vh d_flex ai_center jc_center backdrop:bg-c_bg.overlay"
     open=""
   >
     <div
-      class="bg-c_white bdr_none itemDetailModal:bdr_lg bx-sh_xl ov_hidden pos_relative ta_left ring_none d_flex flex-d_column w_full itemDetailModal:w_90vw h_full itemDetailModal:h_90vh max-w_full itemDetailModal:max-w_none max-h_full itemDetailModal:max-h_90vh"
+      class="bg-c_bg.surface c_fg.default bdr_none itemDetailModal:bdr_lg bx-sh_xl ov_hidden pos_relative ta_left ring_none d_flex flex-d_column w_full itemDetailModal:w_90vw h_full itemDetailModal:h_90vh max-w_full itemDetailModal:max-w_none max-h_full itemDetailModal:max-h_90vh"
       tabindex="-1"
     >
       <div
@@ -276,14 +276,14 @@ exports[`ItemDetailModal UI Updates > renders comma-separated categories when JS
           class="pos_fixed bottom_4 right_4 z_9999 d_flex flex-d_column gap_2"
         />
         <div
-          class="d_flex ai_center jc_space-between p_2 bd-b_1px_solid bd-c_gray.100"
+          class="d_flex ai_center jc_space-between p_2 bd-b_1px_solid bd-c_border.subtle"
         >
           <h2
             class="fs_md fw_bold flex_1 min-w_0"
           >
             <!---->
             <a
-              class="c_inherit td_none d_-webkit-box ov_hidden lc_2 wb_normal line-break_auto tw_wrap hover:td_underline hover:c_blue.600"
+              class="c_inherit td_none d_-webkit-box ov_hidden lc_2 wb_normal line-break_auto tw_wrap hover:td_underline hover:c_accent.fg"
               href="https://example.com/item2"
               rel="noopener noreferrer"
               target="_blank"
@@ -302,7 +302,7 @@ exports[`ItemDetailModal UI Updates > renders comma-separated categories when JS
                 aria-expanded="false"
                 aria-haspopup="menu"
                 aria-label="More actions"
-                class="p_1 bdr_md cursor_pointer hover:bg_gray.100 d_flex ai_center jc_center"
+                class="p_1 bdr_md cursor_pointer hover:bg_bg.hover d_flex ai_center jc_center"
                 type="button"
               >
                 <svg
@@ -349,7 +349,7 @@ exports[`ItemDetailModal UI Updates > renders comma-separated categories when JS
           <button
             aria-label="Mark as Read"
             aria-pressed="false"
-            class="w_14 h_14 bdr_full bg_blue.600 c_white d_flex ai_center jc_center bx-sh_lg cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s hover:trf_scale(1.05) hover:bg_blue.700 active:trf_scale(0.95)"
+            class="w_14 h_14 bdr_full bg_accent.solid c_fg.inverted d_flex ai_center jc_center bx-sh_lg cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s hover:trf_scale(1.05) hover:bg_accent.hover active:trf_scale(0.95)"
             title="Mark as Read"
             type="button"
           >
@@ -385,7 +385,7 @@ exports[`ItemDetailModal UI Updates > renders comma-separated categories when JS
           <!---->
           <!---->
           <div
-            class="d_flex ai_center flex-wrap_wrap cg_4 rg_2 fs_sm c_gray.500"
+            class="d_flex ai_center flex-wrap_wrap cg_4 rg_2 fs_sm c_fg.subtle"
             data-testid="item-metadata"
           >
             <span
@@ -486,12 +486,12 @@ exports[`ItemDetailModal UI Updates > renders comma-separated categories when JS
               </svg>
               <!---->
               <span
-                class="px_2 py_0.5 bg_gray.100 bdr_full fs_10px c_gray.600 bd_1px_solid bd-c_gray.200"
+                class="px_2 py_0.5 bg_bg.muted bdr_full fs_10px c_fg.muted bd_1px_solid bd-c_border.default"
               >
                 Science
               </span>
               <span
-                class="px_2 py_0.5 bg_gray.100 bdr_full fs_10px c_gray.600 bd_1px_solid bd-c_gray.200"
+                class="px_2 py_0.5 bg_bg.muted bdr_full fs_10px c_fg.muted bd_1px_solid bd-c_border.default"
               >
                 Space
               </span>
@@ -500,7 +500,7 @@ exports[`ItemDetailModal UI Updates > renders comma-separated categories when JS
             <!---->
           </div>
           <div
-            class="lh_relaxed [&_a]:c_blue.600 [&_a]:td_underline [&_a]:[&:has(img)]:d_inline-block [&_a]:[&:has(img)]:max-w_full [&_a]:[&:has(img)]:va_bottom [&_p]:mb_4 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:d_flex [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:flex-wrap_wrap [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:gap_2 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:ai_center [&_img]:max-w_full [&_img]:h_auto [&_img]:my_4 [&_img]:op_0 [&_img]:trs_opacity_0.2s [&_img]:max-h_10vh [&_img]:[&[data-layout]]:op_1 [&_img]:[&[data-layout='hero']]:max-h_30vh [&_img]:[&[data-layout='icon']]:max-h_5vh [&_img]:[&[data-layout='other']]:max-h_10vh [&_pre]:ov-x_auto [&_pre]:max-w_full [&_pre]:bg-c_gray.50 [&_pre]:p_4 [&_pre]:bdr_md [&_pre]:bd_1px_solid [&_pre]:bd-c_gray.200 [&_pre]:my_4 [&_code]:ff_mono [&_code]:fs_0.9em [&_code]:bg-c_gray.100 [&_code]:p_0.2em_0.4em [&_code]:bdr_sm [&_pre_code]:bg-c_transparent [&_pre_code]:p_0 [&_pre_code]:bdr_0 [&_pre_code]:fs_sm [&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block [&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_none! [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none!"
+            class="lh_relaxed [&_a]:c_accent.fg [&_a]:td_underline [&_a]:[&:has(img)]:d_inline-block [&_a]:[&:has(img)]:max-w_full [&_a]:[&:has(img)]:va_bottom [&_p]:mb_4 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:d_flex [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:flex-wrap_wrap [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:gap_2 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:ai_center [&_img]:max-w_full [&_img]:h_auto [&_img]:my_4 [&_img]:op_0 [&_img]:trs_opacity_0.2s [&_img]:max-h_10vh [&_img]:[&[data-layout]]:op_1 [&_img]:[&[data-layout='hero']]:max-h_30vh [&_img]:[&[data-layout='icon']]:max-h_5vh [&_img]:[&[data-layout='other']]:max-h_10vh [&_pre]:ov-x_auto [&_pre]:max-w_full [&_pre]:bg-c_bg.subtle [&_pre]:p_4 [&_pre]:bdr_md [&_pre]:bd_1px_solid [&_pre]:bd-c_border.default [&_pre]:my_4 [&_code]:ff_mono [&_code]:fs_0.9em [&_code]:bg-c_bg.muted [&_code]:p_0.2em_0.4em [&_code]:bdr_sm [&_pre_code]:bg-c_transparent [&_pre_code]:p_0 [&_pre_code]:bdr_0 [&_pre_code]:fs_sm [&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block [&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_none! [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none!"
           >
             <div />
           </div>
@@ -520,11 +520,11 @@ exports[`ItemDetailModal UI Updates > renders title as a link and displays conte
 <DocumentFragment>
   <dialog
     aria-label="Item details"
-    class="bg_transparent bd_none p_0 m_0 ring_none w_100vw h_100vh max-w_100vw max-h_100vh d_flex ai_center jc_center backdrop:bg-c_rgba(0,_0,_0,_0.5)"
+    class="bg_transparent bd_none p_0 m_0 ring_none w_100vw h_100vh max-w_100vw max-h_100vh d_flex ai_center jc_center backdrop:bg-c_bg.overlay"
     open=""
   >
     <div
-      class="bg-c_white bdr_none itemDetailModal:bdr_lg bx-sh_xl ov_hidden pos_relative ta_left ring_none d_flex flex-d_column w_full itemDetailModal:w_90vw h_full itemDetailModal:h_90vh max-w_full itemDetailModal:max-w_none max-h_full itemDetailModal:max-h_90vh"
+      class="bg-c_bg.surface c_fg.default bdr_none itemDetailModal:bdr_lg bx-sh_xl ov_hidden pos_relative ta_left ring_none d_flex flex-d_column w_full itemDetailModal:w_90vw h_full itemDetailModal:h_90vh max-w_full itemDetailModal:max-w_none max-h_full itemDetailModal:max-h_90vh"
       tabindex="-1"
     >
       <div
@@ -534,14 +534,14 @@ exports[`ItemDetailModal UI Updates > renders title as a link and displays conte
           class="pos_fixed bottom_4 right_4 z_9999 d_flex flex-d_column gap_2"
         />
         <div
-          class="d_flex ai_center jc_space-between p_2 bd-b_1px_solid bd-c_gray.100"
+          class="d_flex ai_center jc_space-between p_2 bd-b_1px_solid bd-c_border.subtle"
         >
           <h2
             class="fs_md fw_bold flex_1 min-w_0"
           >
             <!---->
             <a
-              class="c_inherit td_none d_-webkit-box ov_hidden lc_2 wb_normal line-break_auto tw_wrap hover:td_underline hover:c_blue.600"
+              class="c_inherit td_none d_-webkit-box ov_hidden lc_2 wb_normal line-break_auto tw_wrap hover:td_underline hover:c_accent.fg"
               href="https://example.com/item1"
               rel="noopener noreferrer"
               target="_blank"
@@ -560,7 +560,7 @@ exports[`ItemDetailModal UI Updates > renders title as a link and displays conte
                 aria-expanded="false"
                 aria-haspopup="menu"
                 aria-label="More actions"
-                class="p_1 bdr_md cursor_pointer hover:bg_gray.100 d_flex ai_center jc_center"
+                class="p_1 bdr_md cursor_pointer hover:bg_bg.hover d_flex ai_center jc_center"
                 type="button"
               >
                 <svg
@@ -607,7 +607,7 @@ exports[`ItemDetailModal UI Updates > renders title as a link and displays conte
           <button
             aria-label="Mark as Read"
             aria-pressed="false"
-            class="w_14 h_14 bdr_full bg_blue.600 c_white d_flex ai_center jc_center bx-sh_lg cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s hover:trf_scale(1.05) hover:bg_blue.700 active:trf_scale(0.95)"
+            class="w_14 h_14 bdr_full bg_accent.solid c_fg.inverted d_flex ai_center jc_center bx-sh_lg cursor_pointer bd_1px_solid bd-c_transparent trs_all_0.2s hover:trf_scale(1.05) hover:bg_accent.hover active:trf_scale(0.95)"
             title="Mark as Read"
             type="button"
           >
@@ -643,7 +643,7 @@ exports[`ItemDetailModal UI Updates > renders title as a link and displays conte
           <!---->
           <!---->
           <div
-            class="d_flex ai_center flex-wrap_wrap cg_4 rg_2 fs_sm c_gray.500"
+            class="d_flex ai_center flex-wrap_wrap cg_4 rg_2 fs_sm c_fg.subtle"
             data-testid="item-metadata"
           >
             <span
@@ -744,12 +744,12 @@ exports[`ItemDetailModal UI Updates > renders title as a link and displays conte
               </svg>
               <!---->
               <span
-                class="px_2 py_0.5 bg_gray.100 bdr_full fs_10px c_gray.600 bd_1px_solid bd-c_gray.200"
+                class="px_2 py_0.5 bg_bg.muted bdr_full fs_10px c_fg.muted bd_1px_solid bd-c_border.default"
               >
                 Tech
               </span>
               <span
-                class="px_2 py_0.5 bg_gray.100 bdr_full fs_10px c_gray.600 bd_1px_solid bd-c_gray.200"
+                class="px_2 py_0.5 bg_bg.muted bdr_full fs_10px c_fg.muted bd_1px_solid bd-c_border.default"
               >
                 News
               </span>
@@ -767,7 +767,7 @@ exports[`ItemDetailModal UI Updates > renders title as a link and displays conte
             />
           </div>
           <div
-            class="lh_relaxed [&_a]:c_blue.600 [&_a]:td_underline [&_a]:[&:has(img)]:d_inline-block [&_a]:[&:has(img)]:max-w_full [&_a]:[&:has(img)]:va_bottom [&_p]:mb_4 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:d_flex [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:flex-wrap_wrap [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:gap_2 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:ai_center [&_img]:max-w_full [&_img]:h_auto [&_img]:my_4 [&_img]:op_0 [&_img]:trs_opacity_0.2s [&_img]:max-h_10vh [&_img]:[&[data-layout]]:op_1 [&_img]:[&[data-layout='hero']]:max-h_30vh [&_img]:[&[data-layout='icon']]:max-h_5vh [&_img]:[&[data-layout='other']]:max-h_10vh [&_pre]:ov-x_auto [&_pre]:max-w_full [&_pre]:bg-c_gray.50 [&_pre]:p_4 [&_pre]:bdr_md [&_pre]:bd_1px_solid [&_pre]:bd-c_gray.200 [&_pre]:my_4 [&_code]:ff_mono [&_code]:fs_0.9em [&_code]:bg-c_gray.100 [&_code]:p_0.2em_0.4em [&_code]:bdr_sm [&_pre_code]:bg-c_transparent [&_pre_code]:p_0 [&_pre_code]:bdr_0 [&_pre_code]:fs_sm [&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block [&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_none! [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none!"
+            class="lh_relaxed [&_a]:c_accent.fg [&_a]:td_underline [&_a]:[&:has(img)]:d_inline-block [&_a]:[&:has(img)]:max-w_full [&_a]:[&:has(img)]:va_bottom [&_p]:mb_4 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:d_flex [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:flex-wrap_wrap [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:gap_2 [&_p:has(img_+_img),_&_p:has(a_+_a),_&_p:has(img_+_a),_&_p:has(a_+_img)]:ai_center [&_img]:max-w_full [&_img]:h_auto [&_img]:my_4 [&_img]:op_0 [&_img]:trs_opacity_0.2s [&_img]:max-h_10vh [&_img]:[&[data-layout]]:op_1 [&_img]:[&[data-layout='hero']]:max-h_30vh [&_img]:[&[data-layout='icon']]:max-h_5vh [&_img]:[&[data-layout='other']]:max-h_10vh [&_pre]:ov-x_auto [&_pre]:max-w_full [&_pre]:bg-c_bg.subtle [&_pre]:p_4 [&_pre]:bdr_md [&_pre]:bd_1px_solid [&_pre]:bd-c_border.default [&_pre]:my_4 [&_code]:ff_mono [&_code]:fs_0.9em [&_code]:bg-c_bg.muted [&_code]:p_0.2em_0.4em [&_code]:bdr_sm [&_pre_code]:bg-c_transparent [&_pre_code]:p_0 [&_pre_code]:bdr_0 [&_pre_code]:fs_sm [&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block [&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_none! [@media_(prefers-color-scheme:_dark)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-light-mode-only"],_[href*="%23gh-light-mode-only"])_img]:d_inline-block! [@media_(prefers-color-scheme:_light)]:[&_a:is([href*="#gh-dark-mode-only"],_[href*="%23gh-dark-mode-only"])_img]:d_none!"
           >
             <div>
               <p>

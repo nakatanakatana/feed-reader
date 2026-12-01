@@ -79,7 +79,7 @@ function ItemsLayout() {
           headerActions={
             <div class={flex({ gap: "2", alignItems: "center" })}>
               {lastItemsSyncedAt() && (
-                <span class={css({ fontSize: "sm", color: "gray.500" })}>
+                <span class={css({ fontSize: "sm", color: "fg.subtle" })}>
                   {lastItemsSyncedAt()?.toLocaleTimeString()}
                 </span>
               )}

@@ -3,53 +3,179 @@
 exports[`ItemList > displays a list of items 1`] = `
 <DocumentFragment>
   <header
-    class="px_4 py_2 d_flex ai_center bd-b-w_1px border-bottom-style_solid bd-b-c_gray.100 gap_6 fs_md bg-c_white pos_sticky top_0 z_10 ov-x_auto white-space_nowrap scr-bar-w_none [&::-webkit-scrollbar]:d_none"
+    class="px_4 py_2 d_flex ai_center bd-b-w_1px border-bottom-style_solid bd-b-c_border.subtle gap_6 fs_md bg-c_bg.surface pos_sticky top_0 z_10 ov-x_auto white-space_nowrap scr-bar-w_none [&::-webkit-scrollbar]:d_none"
   >
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/"
     >
       Home
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/feeds"
     >
       Feeds
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/tags"
     >
       Tags
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/url-rules"
     >
       URL Rules
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/block-rules"
     >
       Block Rules
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/ignore-windows"
     >
       Ignore Windows
     </a>
-    <!---->
+    <div
+      class="ml_auto flex-sh_0"
+    >
+      <div
+        aria-label="Theme"
+        class="d_inline-flex ai_center gap_0.5 p_0.5 bdr_md bg-c_bg.muted bd-w_1px border-style_solid bd-c_border.default flex-sh_0"
+        role="group"
+      >
+        <button
+          aria-label="Auto theme (currently light)"
+          aria-pressed="true"
+          class="d_inline-flex ai_center jc_center w_7 h_7 bdr_sm bd_none cursor_pointer trs_background-color_0.15s,_color_0.15s focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_1px bg-c_bg.surface c_fg.default bx-sh_xs"
+          data-theme-option="auto"
+          title="Auto theme (currently light)"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            data-icon="monitor"
+            fill="none"
+            height="15"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="15"
+          >
+            <rect
+              height="14"
+              rx="2"
+              width="20"
+              x="2"
+              y="3"
+            />
+            <line
+              x1="8"
+              x2="16"
+              y1="21"
+              y2="21"
+            />
+            <line
+              x1="12"
+              x2="12"
+              y1="17"
+              y2="21"
+            />
+          </svg>
+        </button>
+        <button
+          aria-label="Light theme"
+          aria-pressed="false"
+          class="d_inline-flex ai_center jc_center w_7 h_7 bdr_sm bd_none cursor_pointer trs_background-color_0.15s,_color_0.15s focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_1px bg-c_transparent c_fg.muted hover:c_fg.default"
+          data-theme-option="light"
+          title="Light theme"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            data-icon="sun"
+            fill="none"
+            height="15"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="15"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="4"
+            />
+            <path
+              d="M12 2v2"
+            />
+            <path
+              d="M12 20v2"
+            />
+            <path
+              d="m4.93 4.93 1.41 1.41"
+            />
+            <path
+              d="m17.66 17.66 1.41 1.41"
+            />
+            <path
+              d="M2 12h2"
+            />
+            <path
+              d="M20 12h2"
+            />
+            <path
+              d="m6.34 17.66-1.41 1.41"
+            />
+            <path
+              d="m19.07 4.93-1.41 1.41"
+            />
+          </svg>
+        </button>
+        <button
+          aria-label="Dark theme"
+          aria-pressed="false"
+          class="d_inline-flex ai_center jc_center w_7 h_7 bdr_sm bd_none cursor_pointer trs_background-color_0.15s,_color_0.15s focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_1px bg-c_transparent c_fg.muted hover:c_fg.default"
+          data-theme-option="dark"
+          title="Dark theme"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            data-icon="moon"
+            fill="none"
+            height="15"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="15"
+          >
+            <path
+              d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
   <div
-    class="d_flex flex-d_column gap_2 md:gap_6 p_2 md:p_4 h_calc(100vh_-_56px) min-h_0 ov_hidden bg-c_gray.50"
+    class="d_flex flex-d_column gap_2 md:gap_6 p_2 md:p_4 h_calc(100vh_-_56px) min-h_0 ov_hidden bg-c_bg.canvas"
   >
     <div
       class="flex_1 min-h_0 ov_hidden d_flex flex-d_column"
@@ -64,7 +190,7 @@ exports[`ItemList > displays a list of items 1`] = `
             class="d_flex ai_center gap_2 w_full min-w_0"
           >
             <span
-              class="fs_sm c_gray.600 white-space_nowrap"
+              class="fs_sm c_fg.muted white-space_nowrap"
             >
               Filter by Tag:
             </span>
@@ -77,12 +203,12 @@ exports[`ItemList > displays a list of items 1`] = `
                 data-testid="horizontal-scroll-container"
               >
                 <button
-                  class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_blue.600 bd-c_blue.600 c_white"
+                  class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_accent.solid bd-c_accent.solid c_fg.inverted"
                   type="button"
                 >
                   All
                   <span
-                    class="fs_xs fw_bold px_2 py_0.5 bdr_full min-w_2rem ta_center bg-c_blue.100 c_blue.700 ml_1.5 fs_10px min-w_1.5rem"
+                    class="fs_xs fw_bold px_2 py_0.5 bdr_full min-w_2rem ta_center bg-c_accent.muted c_accent.fgStrong ml_1.5 fs_10px min-w_1.5rem"
                   >
                     1
                   </span>
@@ -101,13 +227,13 @@ exports[`ItemList > displays a list of items 1`] = `
                 class="d_flex ai_center gap_2"
               >
                 <span
-                  class="fs_sm c_gray.500"
+                  class="fs_sm c_fg.subtle"
                 >
                   4:00:00 AM
                 </span>
                 <!---->
                 <button
-                  class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_gray.300 trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_gray.600 hover:bg_gray.50 hover:c_gray.700"
+                  class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_border.strong trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_fg.muted hover:bg_bg.subtle hover:c_fg.secondary"
                   type="button"
                 >
                   <!---->
@@ -125,7 +251,7 @@ exports[`ItemList > displays a list of items 1`] = `
               >
                 <button
                   aria-label="Clear read items from current view"
-                  class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_gray.300 trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_gray.600 hover:bg_gray.50 hover:c_gray.700"
+                  class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_border.strong trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_fg.muted hover:bg_bg.subtle hover:c_fg.secondary"
                   type="button"
                 >
                   <!---->
@@ -137,13 +263,13 @@ exports[`ItemList > displays a list of items 1`] = `
                   class="d_flex ai_center gap_2"
                 >
                   <label
-                    class="fs_sm c_gray.600 fw_medium"
+                    class="fs_sm c_fg.muted fw_medium"
                     for="date-filter-select"
                   >
                     Date:
                   </label>
                   <select
-                    class="p_1 px_2 fs_sm bd_1px_solid bd-c_gray.300 bdr_md bg-c_white cursor_pointer focus:ring_none focus:bd-c_blue.500 focus:bx-sh_0_0_0_1px_rgba(59,_130,_246,_0.5)"
+                    class="p_1 px_2 fs_sm bd_1px_solid bd-c_border.strong bdr_md bg-c_bg.surface c_fg.default cursor_pointer focus:ring_none focus:bd-c_accent.solid focus:bx-sh_0_0_0_1px_rgba(59,_130,_246,_0.5)"
                     id="date-filter-select"
                   >
                     <option
@@ -187,7 +313,7 @@ exports[`ItemList > displays a list of items 1`] = `
                     type="checkbox"
                   />
                   <label
-                    class="fs_sm c_gray.600 cursor_pointer white-space_nowrap"
+                    class="fs_sm c_fg.muted cursor_pointer white-space_nowrap"
                     for="show-read-toggle"
                   >
                     Show Read
@@ -202,7 +328,7 @@ exports[`ItemList > displays a list of items 1`] = `
                     type="checkbox"
                   />
                   <label
-                    class="fs_sm c_gray.600 cursor_pointer white-space_nowrap"
+                    class="fs_sm c_fg.muted cursor_pointer white-space_nowrap"
                     for="select-all-checkbox"
                   >
                     Select All
@@ -217,13 +343,13 @@ exports[`ItemList > displays a list of items 1`] = `
                   class="d_flex ai_center gap_2"
                 >
                   <label
-                    class="fs_sm c_gray.600 fw_medium"
+                    class="fs_sm c_fg.muted fw_medium"
                     for="date-filter-select"
                   >
                     Date:
                   </label>
                   <select
-                    class="p_1 px_2 fs_sm bd_1px_solid bd-c_gray.300 bdr_md bg-c_white cursor_pointer focus:ring_none focus:bd-c_blue.500 focus:bx-sh_0_0_0_1px_rgba(59,_130,_246,_0.5)"
+                    class="p_1 px_2 fs_sm bd_1px_solid bd-c_border.strong bdr_md bg-c_bg.surface c_fg.default cursor_pointer focus:ring_none focus:bd-c_accent.solid focus:bx-sh_0_0_0_1px_rgba(59,_130,_246,_0.5)"
                     id="date-filter-select"
                   >
                     <option
@@ -263,7 +389,7 @@ exports[`ItemList > displays a list of items 1`] = `
                 >
                   <button
                     aria-label="More actions"
-                    class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_gray.300 trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_gray.600 hover:bg_gray.50 hover:c_gray.700"
+                    class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_border.strong trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_fg.muted hover:bg_bg.subtle hover:c_fg.secondary"
                     type="button"
                   >
                     <svg
@@ -308,7 +434,7 @@ exports[`ItemList > displays a list of items 1`] = `
         </div>
         <!---->
         <div
-          class="flex_1 min-h_0 ov_auto d_flex flex-d_column bg-c_white"
+          class="flex_1 min-h_0 ov_auto d_flex flex-d_column bg-c_bg.surface"
         >
           <div
             class="d_flex flex-d_column gap_4 p_0 pb_0"
@@ -317,7 +443,7 @@ exports[`ItemList > displays a list of items 1`] = `
               class="d_flex flex-d_column gap_2 p_0"
             >
               <div
-                class="d_flex ai_center jc_space-between bd_1px_solid bd-c_gray.100 bdr_md cursor_pointer w_full ov_hidden hover:bg-c_gray.50"
+                class="d_flex ai_center jc_space-between bd_1px_solid bd-c_border.subtle bdr_md cursor_pointer w_full ov_hidden hover:bg-c_bg.subtle"
                 data-is-read="false"
                 data-testid="item-row-1"
               >
@@ -337,12 +463,12 @@ exports[`ItemList > displays a list of items 1`] = `
                     type="button"
                   >
                     <div
-                      class="fw_medium c_blue.600 td_underline hover:c_blue.800 lc_1"
+                      class="fw_medium c_accent.fg td_underline hover:c_accent.fgStrong lc_1"
                     >
                       Item 1
                     </div>
                     <div
-                      class="d_flex ai_center flex-wrap_wrap gap_2 xs:gap_4 mt_1 fs_xs c_gray.500 ov-wrap_anywhere"
+                      class="d_flex ai_center flex-wrap_wrap gap_2 xs:gap_4 mt_1 fs_xs c_fg.subtle ov-wrap_anywhere"
                     >
                       <div
                         class="d_flex ai_center flex-wrap_nowrap flex-sh_0 gap_2 xs:gap_4"
@@ -447,7 +573,7 @@ exports[`ItemList > displays a list of items 1`] = `
                 </div>
               </div>
               <div
-                class="d_flex ai_center jc_space-between bd_1px_solid bd-c_gray.100 bdr_md cursor_pointer w_full ov_hidden hover:bg-c_gray.50"
+                class="d_flex ai_center jc_space-between bd_1px_solid bd-c_border.subtle bdr_md cursor_pointer w_full ov_hidden hover:bg-c_bg.subtle"
                 data-is-read="true"
                 data-testid="item-row-2"
               >
@@ -467,12 +593,12 @@ exports[`ItemList > displays a list of items 1`] = `
                     type="button"
                   >
                     <div
-                      class="fw_medium c_gray.500 td_none hover:c_blue.800 lc_1"
+                      class="fw_medium c_fg.subtle td_none hover:c_accent.fgStrong lc_1"
                     >
                       Item 2
                     </div>
                     <div
-                      class="d_flex ai_center flex-wrap_wrap gap_2 xs:gap_4 mt_1 fs_xs c_gray.500 ov-wrap_anywhere"
+                      class="d_flex ai_center flex-wrap_wrap gap_2 xs:gap_4 mt_1 fs_xs c_fg.subtle ov-wrap_anywhere"
                     >
                       <div
                         class="d_flex ai_center flex-wrap_nowrap flex-sh_0 gap_2 xs:gap_4"
@@ -572,7 +698,7 @@ exports[`ItemList > displays a list of items 1`] = `
                         </span>
                       </div>
                       <span
-                        class="fs_xs c_gray.400 bg-c_gray.100 px_1.5 bdr_sm"
+                        class="fs_xs c_fg.subtle bg-c_bg.muted px_1.5 bdr_sm"
                       >
                         Read
                       </span>
@@ -596,53 +722,179 @@ exports[`ItemList > displays a list of items 1`] = `
 exports[`ItemList > renders empty state when no items 1`] = `
 <DocumentFragment>
   <header
-    class="px_4 py_2 d_flex ai_center bd-b-w_1px border-bottom-style_solid bd-b-c_gray.100 gap_6 fs_md bg-c_white pos_sticky top_0 z_10 ov-x_auto white-space_nowrap scr-bar-w_none [&::-webkit-scrollbar]:d_none"
+    class="px_4 py_2 d_flex ai_center bd-b-w_1px border-bottom-style_solid bd-b-c_border.subtle gap_6 fs_md bg-c_bg.surface pos_sticky top_0 z_10 ov-x_auto white-space_nowrap scr-bar-w_none [&::-webkit-scrollbar]:d_none"
   >
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/"
     >
       Home
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/feeds"
     >
       Feeds
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/tags"
     >
       Tags
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/url-rules"
     >
       URL Rules
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/block-rules"
     >
       Block Rules
     </a>
     <!---->
     <a
-      class="pos_relative px_3 py_1.5 bdr_md c_gray.500 trs_all_0.2s fw_medium fs_sm hover:bg-c_gray.50 hover:c_gray.900"
+      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
       href="/ignore-windows"
     >
       Ignore Windows
     </a>
-    <!---->
+    <div
+      class="ml_auto flex-sh_0"
+    >
+      <div
+        aria-label="Theme"
+        class="d_inline-flex ai_center gap_0.5 p_0.5 bdr_md bg-c_bg.muted bd-w_1px border-style_solid bd-c_border.default flex-sh_0"
+        role="group"
+      >
+        <button
+          aria-label="Auto theme (currently light)"
+          aria-pressed="true"
+          class="d_inline-flex ai_center jc_center w_7 h_7 bdr_sm bd_none cursor_pointer trs_background-color_0.15s,_color_0.15s focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_1px bg-c_bg.surface c_fg.default bx-sh_xs"
+          data-theme-option="auto"
+          title="Auto theme (currently light)"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            data-icon="monitor"
+            fill="none"
+            height="15"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="15"
+          >
+            <rect
+              height="14"
+              rx="2"
+              width="20"
+              x="2"
+              y="3"
+            />
+            <line
+              x1="8"
+              x2="16"
+              y1="21"
+              y2="21"
+            />
+            <line
+              x1="12"
+              x2="12"
+              y1="17"
+              y2="21"
+            />
+          </svg>
+        </button>
+        <button
+          aria-label="Light theme"
+          aria-pressed="false"
+          class="d_inline-flex ai_center jc_center w_7 h_7 bdr_sm bd_none cursor_pointer trs_background-color_0.15s,_color_0.15s focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_1px bg-c_transparent c_fg.muted hover:c_fg.default"
+          data-theme-option="light"
+          title="Light theme"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            data-icon="sun"
+            fill="none"
+            height="15"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="15"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="4"
+            />
+            <path
+              d="M12 2v2"
+            />
+            <path
+              d="M12 20v2"
+            />
+            <path
+              d="m4.93 4.93 1.41 1.41"
+            />
+            <path
+              d="m17.66 17.66 1.41 1.41"
+            />
+            <path
+              d="M2 12h2"
+            />
+            <path
+              d="M20 12h2"
+            />
+            <path
+              d="m6.34 17.66-1.41 1.41"
+            />
+            <path
+              d="m19.07 4.93-1.41 1.41"
+            />
+          </svg>
+        </button>
+        <button
+          aria-label="Dark theme"
+          aria-pressed="false"
+          class="d_inline-flex ai_center jc_center w_7 h_7 bdr_sm bd_none cursor_pointer trs_background-color_0.15s,_color_0.15s focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_1px bg-c_transparent c_fg.muted hover:c_fg.default"
+          data-theme-option="dark"
+          title="Dark theme"
+          type="button"
+        >
+          <svg
+            aria-hidden="true"
+            data-icon="moon"
+            fill="none"
+            height="15"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="15"
+          >
+            <path
+              d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
   </header>
   <div
-    class="d_flex flex-d_column gap_2 md:gap_6 p_2 md:p_4 h_calc(100vh_-_56px) min-h_0 ov_hidden bg-c_gray.50"
+    class="d_flex flex-d_column gap_2 md:gap_6 p_2 md:p_4 h_calc(100vh_-_56px) min-h_0 ov_hidden bg-c_bg.canvas"
   >
     <div
       class="flex_1 min-h_0 ov_hidden d_flex flex-d_column"
@@ -657,7 +909,7 @@ exports[`ItemList > renders empty state when no items 1`] = `
             class="d_flex ai_center gap_2 w_full min-w_0"
           >
             <span
-              class="fs_sm c_gray.600 white-space_nowrap"
+              class="fs_sm c_fg.muted white-space_nowrap"
             >
               Filter by Tag:
             </span>
@@ -670,7 +922,7 @@ exports[`ItemList > renders empty state when no items 1`] = `
                 data-testid="horizontal-scroll-container"
               >
                 <button
-                  class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_blue.600 bd-c_blue.600 c_white"
+                  class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_accent.solid bd-c_accent.solid c_fg.inverted"
                   type="button"
                 >
                   All
@@ -689,13 +941,13 @@ exports[`ItemList > renders empty state when no items 1`] = `
                 class="d_flex ai_center gap_2"
               >
                 <span
-                  class="fs_sm c_gray.500"
+                  class="fs_sm c_fg.subtle"
                 >
                   4:00:00 AM
                 </span>
                 <!---->
                 <button
-                  class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_gray.300 trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_gray.600 hover:bg_gray.50 hover:c_gray.700"
+                  class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_border.strong trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_fg.muted hover:bg_bg.subtle hover:c_fg.secondary"
                   type="button"
                 >
                   <!---->
@@ -713,7 +965,7 @@ exports[`ItemList > renders empty state when no items 1`] = `
               >
                 <button
                   aria-label="Clear read items from current view"
-                  class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_gray.300 trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_gray.600 hover:bg_gray.50 hover:c_gray.700"
+                  class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_border.strong trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_fg.muted hover:bg_bg.subtle hover:c_fg.secondary"
                   disabled=""
                   type="button"
                 >
@@ -726,13 +978,13 @@ exports[`ItemList > renders empty state when no items 1`] = `
                   class="d_flex ai_center gap_2"
                 >
                   <label
-                    class="fs_sm c_gray.600 fw_medium"
+                    class="fs_sm c_fg.muted fw_medium"
                     for="date-filter-select"
                   >
                     Date:
                   </label>
                   <select
-                    class="p_1 px_2 fs_sm bd_1px_solid bd-c_gray.300 bdr_md bg-c_white cursor_pointer focus:ring_none focus:bd-c_blue.500 focus:bx-sh_0_0_0_1px_rgba(59,_130,_246,_0.5)"
+                    class="p_1 px_2 fs_sm bd_1px_solid bd-c_border.strong bdr_md bg-c_bg.surface c_fg.default cursor_pointer focus:ring_none focus:bd-c_accent.solid focus:bx-sh_0_0_0_1px_rgba(59,_130,_246,_0.5)"
                     id="date-filter-select"
                   >
                     <option
@@ -776,7 +1028,7 @@ exports[`ItemList > renders empty state when no items 1`] = `
                     type="checkbox"
                   />
                   <label
-                    class="fs_sm c_gray.600 cursor_pointer white-space_nowrap"
+                    class="fs_sm c_fg.muted cursor_pointer white-space_nowrap"
                     for="show-read-toggle"
                   >
                     Show Read
@@ -791,7 +1043,7 @@ exports[`ItemList > renders empty state when no items 1`] = `
                     type="checkbox"
                   />
                   <label
-                    class="fs_sm c_gray.600 cursor_pointer white-space_nowrap"
+                    class="fs_sm c_fg.muted cursor_pointer white-space_nowrap"
                     for="select-all-checkbox"
                   >
                     Select All
@@ -806,13 +1058,13 @@ exports[`ItemList > renders empty state when no items 1`] = `
                   class="d_flex ai_center gap_2"
                 >
                   <label
-                    class="fs_sm c_gray.600 fw_medium"
+                    class="fs_sm c_fg.muted fw_medium"
                     for="date-filter-select"
                   >
                     Date:
                   </label>
                   <select
-                    class="p_1 px_2 fs_sm bd_1px_solid bd-c_gray.300 bdr_md bg-c_white cursor_pointer focus:ring_none focus:bd-c_blue.500 focus:bx-sh_0_0_0_1px_rgba(59,_130,_246,_0.5)"
+                    class="p_1 px_2 fs_sm bd_1px_solid bd-c_border.strong bdr_md bg-c_bg.surface c_fg.default cursor_pointer focus:ring_none focus:bd-c_accent.solid focus:bx-sh_0_0_0_1px_rgba(59,_130,_246,_0.5)"
                     id="date-filter-select"
                   >
                     <option
@@ -852,7 +1104,7 @@ exports[`ItemList > renders empty state when no items 1`] = `
                 >
                   <button
                     aria-label="More actions"
-                    class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_gray.300 trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_gray.600 hover:bg_gray.50 hover:c_gray.700"
+                    class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_border.strong trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_xs py_1.5 px_3 bg_transparent c_fg.muted hover:bg_bg.subtle hover:c_fg.secondary"
                     type="button"
                   >
                     <svg
@@ -897,7 +1149,7 @@ exports[`ItemList > renders empty state when no items 1`] = `
         </div>
         <!---->
         <div
-          class="flex_1 min-h_0 ov_auto d_flex flex-d_column bg-c_white"
+          class="flex_1 min-h_0 ov_auto d_flex flex-d_column bg-c_bg.surface"
         >
           <div
             class="d_flex flex-d_column gap_4 p_0 pb_0"
@@ -906,7 +1158,7 @@ exports[`ItemList > renders empty state when no items 1`] = `
               class="d_flex flex-d_column gap_2 p_0"
             />
             <div
-              class="d_flex ai_center jc_center bd_1px_dashed bd-c_gray.200 bdr_md p_6 ta_center c_gray.600"
+              class="d_flex ai_center jc_center bd_1px_dashed bd-c_border.default bdr_md p_6 ta_center c_fg.muted"
             >
               <div
                 class="d_flex flex-d_column ai_center gap_2"

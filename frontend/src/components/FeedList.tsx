@@ -265,7 +265,7 @@ export function FeedList() {
           position: "sticky",
           top: 0,
           zIndex: 2,
-          backgroundColor: "gray.50",
+          backgroundColor: "bg.canvas",
           paddingBottom: "1",
           md: {
             alignItems: "center",
@@ -316,7 +316,7 @@ export function FeedList() {
           </div>
           <label
             for="sort-by"
-            class={css({ fontSize: "sm", color: "gray.600" })}
+            class={css({ fontSize: "sm", color: "fg.muted" })}
           >
             Sort by:
           </label>
@@ -344,8 +344,9 @@ export function FeedList() {
               py: "1.5",
               rounded: "md",
               border: "1px solid",
-              borderColor: "gray.300",
-              bg: "white",
+              borderColor: "border.strong",
+              bg: "bg.surface",
+              color: "fg.default",
             })}
           >
             <option value="title_asc">Title (A-Z)</option>
@@ -353,7 +354,7 @@ export function FeedList() {
             <option value="last_fetched">Last Fetched</option>
             <option value="next_fetch">Next Fetch</option>
           </select>
-          <span class={css({ fontSize: "sm", color: "gray.600", ml: "2" })}>
+          <span class={css({ fontSize: "sm", color: "fg.muted", ml: "2" })}>
             Filter:
           </span>
           <select
@@ -383,8 +384,9 @@ export function FeedList() {
               py: "1.5",
               rounded: "md",
               border: "1px solid",
-              borderColor: "gray.300",
-              bg: "white",
+              borderColor: "border.strong",
+              bg: "bg.surface",
+              color: "fg.default",
               minW: "10rem",
             })}
           >
@@ -414,11 +416,11 @@ export function FeedList() {
           gap: "2",
           flex: "1",
           minHeight: 0,
-          backgroundColor: "white",
+          backgroundColor: "bg.surface",
         })}
       >
         <Show when={deleteError()}>
-          <p class={css({ color: "red.500" })}>
+          <p class={css({ color: "danger.fg" })}>
             Delete Error: {deleteError()?.message}
           </p>
         </Show>
@@ -455,11 +457,11 @@ export function FeedList() {
                       alignItems: "center",
                       padding: "3",
                       border: "1px solid",
-                      borderColor: "gray.100",
+                      borderColor: "border.subtle",
                       borderRadius: "md",
                       gap: "3",
                       cursor: isReadOnly() ? "default" : "pointer",
-                      _hover: { backgroundColor: "gray.50" },
+                      _hover: { backgroundColor: "bg.subtle" },
                     })}
                   >
                     <div
@@ -503,7 +505,7 @@ export function FeedList() {
                               minWidth: 0,
                               _hover: {
                                 textDecoration: "underline",
-                                color: "blue.600",
+                                color: "accent.fg",
                               },
                             })}
                           >
@@ -556,8 +558,8 @@ export function FeedList() {
                                   width: "4",
                                   height: "4",
                                   border: "2px solid",
-                                  borderColor: "blue.200",
-                                  borderTopColor: "blue.600",
+                                  borderColor: "accent.border",
+                                  borderTopColor: "accent.solid",
                                   borderRadius: "full",
                                   animation: "spin 1s linear infinite",
                                 })}
@@ -567,7 +569,7 @@ export function FeedList() {
                             <Show when={fetchingState.error(feed.id)}>
                               <div
                                 class={css({
-                                  color: "red.500",
+                                  color: "danger.fg",
                                   cursor: "help",
                                   display: "flex",
                                   alignItems: "center",
@@ -604,7 +606,7 @@ export function FeedList() {
                           <span
                             class={css({
                               fontSize: "xs",
-                              color: "gray.500",
+                              color: "fg.subtle",
                               whiteSpace: "nowrap",
                               overflow: "hidden",
                               textOverflow: "ellipsis",
@@ -621,20 +623,20 @@ export function FeedList() {
                               const btn = e.currentTarget;
                               const originalHTML = btn.innerHTML;
                               btn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check"><polyline points="20 6 9 17 4 12"/></svg>`;
-                              btn.classList.add(css({ color: "green.600!" }));
+                              btn.classList.add(css({ color: "success.fg!" }));
                               setTimeout(() => {
                                 btn.innerHTML = originalHTML;
                                 btn.classList.remove(
-                                  css({ color: "green.600!" }),
+                                  css({ color: "success.fg!" }),
                                 );
                               }, 2000);
                             }}
                             title="Copy URL"
                             class={css({
-                              color: "gray.400",
+                              color: "fg.subtle",
                               cursor: "pointer",
                               flexShrink: 0,
-                              _hover: { color: "gray.600" },
+                              _hover: { color: "fg.muted" },
                               display: "inline-flex",
                               alignItems: "center",
                               transition: "all 0.2s",
@@ -673,7 +675,7 @@ export function FeedList() {
                           data-testid="feed-timestamps"
                         >
                           <span
-                            class={css({ fontSize: "xs", color: "gray.500" })}
+                            class={css({ fontSize: "xs", color: "fg.subtle" })}
                           >
                             Last fetched:{" "}
                             {feed.lastFetchedAt
@@ -688,7 +690,7 @@ export function FeedList() {
                                 <span
                                   class={css({
                                     fontSize: "xs",
-                                    color: "orange.600",
+                                    color: "warning.fg",
                                     fontWeight: "medium",
                                   })}
                                 >
@@ -736,10 +738,11 @@ export function FeedList() {
                                 py: "1.5",
                                 rounded: "md",
                                 border: "1px solid",
-                                borderColor: "gray.300",
-                                bg: "white",
+                                borderColor: "border.strong",
+                                bg: "bg.surface",
+                                color: "fg.default",
                                 cursor: "pointer",
-                                _hover: { borderColor: "gray.400" },
+                                _hover: { borderColor: "fg.subtle" },
                               })}
                             >
                               <option value="0">Suspend...</option>
@@ -871,8 +874,9 @@ export function FeedList() {
                 py: "1.5",
                 rounded: "md",
                 border: "1px solid",
-                borderColor: "gray.300",
-                bg: "white",
+                borderColor: "border.strong",
+                bg: "bg.surface",
+                color: "fg.default",
                 cursor: "pointer",
               })}
             >

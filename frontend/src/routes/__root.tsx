@@ -4,6 +4,7 @@ import { createMemo, Loading } from "solid-js";
 import { css } from "../../styled-system/css";
 import { DynamicFavicon } from "../components/DynamicFavicon";
 import { PwaBadge } from "../components/PwaBadge";
+import { ThemeToggle } from "../components/ThemeToggle";
 import { LoadingState } from "../components/ui/LoadingState";
 import {
   feedTagsQueryOptions,
@@ -46,10 +47,10 @@ function RootComponent() {
     alignItems: "center",
     borderBottomWidth: "1px",
     borderBottomStyle: "solid",
-    borderBottomColor: "gray.100",
+    borderBottomColor: "border.subtle",
     gap: "6",
     fontSize: "md",
-    backgroundColor: "white",
+    backgroundColor: "bg.surface",
     position: "sticky",
     top: 0,
     zIndex: 10,
@@ -66,24 +67,29 @@ function RootComponent() {
     paddingX: "3",
     paddingY: "1.5",
     borderRadius: "md",
-    color: "gray.500",
+    color: "fg.subtle",
     transition: "all 0.2s",
     fontWeight: "medium",
     fontSize: "sm",
     _hover: {
-      backgroundColor: "gray.50",
-      color: "gray.900",
+      backgroundColor: "bg.subtle",
+      color: "fg.default",
     },
   });
 
   const activeLinkStyle = css({
     fontWeight: "semibold",
-    color: "blue.700 !important",
-    backgroundColor: "blue.50 !important",
+    color: "accent.fgStrong !important",
+    backgroundColor: "accent.subtle !important",
     borderBottomWidth: "2px",
     borderBottomStyle: "solid",
-    borderBottomColor: "blue.600",
+    borderBottomColor: "accent.solid",
     borderBottomRadius: "0",
+  });
+
+  const themeToggleWrapperStyle = css({
+    marginLeft: "auto",
+    flexShrink: 0,
   });
 
   return (
@@ -148,6 +154,9 @@ function RootComponent() {
         >
           Ignore Windows
         </Link>
+        <div class={themeToggleWrapperStyle}>
+          <ThemeToggle />
+        </div>
       </header>
       <Loading fallback={<LoadingState label="Loading page..." />}>
         <Outlet />

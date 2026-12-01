@@ -13,17 +13,17 @@ export function EmptyState(props: EmptyStateProps) {
     <div
       class={center({
         border: "1px dashed",
-        borderColor: "gray.200",
+        borderColor: "border.default",
         borderRadius: "md",
         padding: "6",
         textAlign: "center",
-        color: "gray.600",
+        color: "fg.muted",
       })}
     >
       <div class={stack({ gap: "2", alignItems: "center" })}>
         <div class={css({ fontWeight: "medium" })}>{props.title}</div>
         {props.description ? (
-          <div class={css({ fontSize: "sm", color: "gray.500" })}>
+          <div class={css({ fontSize: "sm", color: "fg.subtle" })}>
             {props.description}
           </div>
         ) : null}

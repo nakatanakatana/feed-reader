@@ -186,12 +186,12 @@ function BlockRulesComponent() {
                 alignItems: "flex-end",
                 flexWrap: "wrap",
                 width: "full",
-                bg: "white",
+                bg: "bg.surface",
                 p: "4",
                 rounded: "md",
                 shadow: "sm",
                 border: "1px solid",
-                borderColor: "gray.200",
+                borderColor: "border.default",
               })}
             >
               <div class={stack({ gap: "1" })}>
@@ -207,10 +207,11 @@ function BlockRulesComponent() {
                   onInput={(e) => setRuleType(e.currentTarget.value)}
                   class={css({
                     border: "1px solid",
-                    borderColor: "gray.300",
+                    borderColor: "border.strong",
                     padding: "2",
                     borderRadius: "md",
-                    bg: "white",
+                    bg: "bg.surface",
+                    color: "fg.default",
                   })}
                 >
                   <option value="user">User</option>
@@ -234,7 +235,9 @@ function BlockRulesComponent() {
                   onInput={(e) => setValue(e.currentTarget.value)}
                   class={css({
                     border: "1px solid",
-                    borderColor: "gray.300",
+                    borderColor: "border.strong",
+                    bg: "bg.surface",
+                    color: "fg.default",
                     padding: "2",
                     borderRadius: "md",
                   })}
@@ -255,7 +258,9 @@ function BlockRulesComponent() {
                   onInput={(e) => setDomain(e.currentTarget.value)}
                   class={css({
                     border: "1px solid",
-                    borderColor: "gray.300",
+                    borderColor: "border.strong",
+                    bg: "bg.surface",
+                    color: "fg.default",
                     padding: "2",
                     borderRadius: "md",
                   })}
@@ -297,11 +302,11 @@ function BlockRulesComponent() {
             flex: "1",
             minHeight: 0,
             overflowY: "auto",
-            backgroundColor: "white",
+            backgroundColor: "bg.surface",
             rounded: "md",
             shadow: "sm",
             border: "1px solid",
-            borderColor: "gray.200",
+            borderColor: "border.default",
           })}
         >
           <Loading

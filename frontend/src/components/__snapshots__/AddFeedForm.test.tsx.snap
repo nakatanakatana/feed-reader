@@ -6,19 +6,19 @@ exports[`AddFeedForm > creates a new feed 1`] = `
     class="d_flex flex-d_column gap_2 w_full"
   >
     <form
-      class="d_flex flex-d_column ai_flex-start gap_2 md:gap_4 w_full bg_white p_2 md:p_4 bdr_md bx-sh_sm bd_1px_solid bd-c_gray.200"
+      class="d_flex flex-d_column ai_flex-start gap_2 md:gap_4 w_full bg_bg.surface p_2 md:p_4 bdr_md bx-sh_sm bd_1px_solid bd-c_border.default"
     >
       <div
         class="d_flex flex-d_row ai_center gap_2 w_full"
       >
         <input
-          class="bd_1px_solid bd-c_gray.300 p_2 bdr_md flex_1 min-w_0 disabled:op_0.5"
+          class="bd_1px_solid bd-c_border.strong bg-c_bg.surface c_fg.default p_2 bdr_md flex_1 min-w_0 disabled:op_0.5"
           placeholder="Feed URL"
           type="text"
         />
         <button
           aria-label="Add Feed"
-          class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_blue.600 trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_sm py_2 px_4 bg_blue.600 c_white hover:bg_blue.700"
+          class="bdr_md fw_medium cursor_pointer bd_1px_solid bd-c_accent.solid trs_all_0.2s d_inline-flex ai_center jc_center gap_2 disabled:op_0.5 disabled:cursor_not-allowed fs_sm py_2 px_4 bg_accent.solid c_fg.inverted hover:bg_accent.hover"
           type="submit"
         >
           <svg
@@ -62,7 +62,7 @@ exports[`AddFeedForm > creates a new feed 1`] = `
         class="d_flex ai_center gap_2 w_full min-w_0"
       >
         <span
-          class="fs_sm c_gray.600 white-space_nowrap"
+          class="fs_sm c_fg.muted white-space_nowrap"
         >
           Tags:
         </span>
@@ -75,13 +75,13 @@ exports[`AddFeedForm > creates a new feed 1`] = `
             data-testid="horizontal-scroll-container"
           >
             <button
-              class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_transparent bd-c_gray.300 c_gray.600"
+              class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_transparent bd-c_border.strong c_fg.muted"
               type="button"
             >
               News
             </button>
             <button
-              class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_transparent bd-c_gray.300 c_gray.600"
+              class="px_3 py_1 min-h_8 bdr_full fs_xs cursor_pointer bd_1px_solid d_inline-flex ai_center gap_1.5 trs_all_0.2s bg_transparent bd-c_border.strong c_fg.muted"
               type="button"
             >
               Tech

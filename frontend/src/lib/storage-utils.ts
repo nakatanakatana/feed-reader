@@ -5,6 +5,7 @@
 export const STORAGE_KEYS = {
   FEED_SORT_BY: "feed-reader:settings:feed-sort-by",
   FEED_TAG_FILTER: "feed-reader:settings:feed-tag-filter",
+  THEME: "feed-reader:settings:theme",
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

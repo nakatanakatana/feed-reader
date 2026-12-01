@@ -14,7 +14,7 @@ export function DateFilterSelector(props: DateFilterSelectorProps) {
         for="date-filter-select"
         class={css({
           fontSize: "sm",
-          color: "gray.600",
+          color: "fg.muted",
           fontWeight: "medium",
         })}
       >
@@ -37,13 +37,14 @@ export function DateFilterSelector(props: DateFilterSelectorProps) {
           paddingInline: "2",
           fontSize: "sm",
           border: "1px solid",
-          borderColor: "gray.300",
+          borderColor: "border.strong",
           borderRadius: "md",
-          backgroundColor: "white",
+          backgroundColor: "bg.surface",
+          color: "fg.default",
           cursor: "pointer",
           _focus: {
             outline: "none",
-            borderColor: "blue.500",
+            borderColor: "accent.solid",
             boxShadow: "0 0 0 1px rgba(59, 130, 246, 0.5)",
           },
         })}

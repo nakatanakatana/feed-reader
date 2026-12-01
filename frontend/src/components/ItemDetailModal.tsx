@@ -634,7 +634,7 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
             alignItems: "center",
             padding: "2",
             borderBottom: "1px solid",
-            borderColor: "gray.100",
+            borderColor: "border.subtle",
           })}
         >
           <h2
@@ -666,7 +666,7 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                       textWrap: "wrap",
                       _hover: {
                         textDecoration: "underline",
-                        color: "blue.600",
+                        color: "accent.fg",
                       },
                     })}
                   >
@@ -721,8 +721,8 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                 width: "14",
                 height: "14",
                 borderRadius: "full",
-                bg: prioritizedItem()?.isRead ? "white" : "blue.600",
-                color: prioritizedItem()?.isRead ? "blue.600" : "white",
+                bg: prioritizedItem()?.isRead ? "bg.surface" : "accent.solid",
+                color: prioritizedItem()?.isRead ? "accent.fg" : "fg.inverted",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -730,12 +730,14 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                 cursor: "pointer",
                 border: "1px solid",
                 borderColor: prioritizedItem()?.isRead
-                  ? "blue.600"
+                  ? "accent.solid"
                   : "transparent",
                 transition: "all 0.2s",
                 _hover: {
                   transform: "scale(1.05)",
-                  bg: prioritizedItem()?.isRead ? "blue.50" : "blue.700",
+                  bg: prioritizedItem()?.isRead
+                    ? "accent.subtle"
+                    : "accent.hover",
                 },
                 _active: {
                   transform: "scale(0.95)",
@@ -865,7 +867,7 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
               <div
                 class={css({
                   fontSize: "4xl",
-                  color: "gray.300",
+                  color: "fg.subtle",
                 })}
                 aria-hidden="true"
               >
@@ -876,13 +878,13 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                   class={css({
                     fontSize: "xl",
                     fontWeight: "bold",
-                    color: "gray.700",
+                    color: "fg.secondary",
                     mb: "2",
                   })}
                 >
                   You've reached the end of the list!
                 </h3>
-                <p class={css({ color: "gray.500" })}>
+                <p class={css({ color: "fg.subtle" })}>
                   You've caught up with all the items in this view.
                 </p>
               </div>
@@ -894,7 +896,7 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
               class={css({
                 textAlign: "center",
                 padding: "10",
-                color: "gray.500",
+                color: "fg.subtle",
               })}
             >
               Loading content...
@@ -918,7 +920,7 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                       columnGap: "4",
                       rowGap: "2",
                       fontSize: "sm",
-                      color: "gray.500",
+                      color: "fg.subtle",
                       flexWrap: "wrap",
                       alignItems: "center",
                     })}
@@ -969,10 +971,10 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                               class={css({
                                 px: "1.5",
                                 py: "0.5",
-                                bg: "gray.100",
+                                bg: "bg.muted",
                                 rounded: "full",
                                 fontSize: "10px",
-                                color: "gray.600",
+                                color: "fg.muted",
                                 lineHeight: "1",
                               })}
                               title={feedTitles().join(", ")}
@@ -1034,12 +1036,12 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                               class={css({
                                 px: "2",
                                 py: "0.5",
-                                bg: "gray.100",
+                                bg: "bg.muted",
                                 rounded: "full",
                                 fontSize: "10px",
-                                color: "gray.600",
+                                color: "fg.muted",
                                 border: "1px solid",
-                                borderColor: "gray.200",
+                                borderColor: "border.default",
                               })}
                             >
                               {cat}
@@ -1076,7 +1078,7 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                     class={css({
                       lineHeight: "relaxed",
                       "& a": {
-                        color: "blue.600",
+                        color: "accent.fg",
                         textDecoration: "underline",
                         "&:has(img)": {
                           display: "inline-block",
@@ -1109,17 +1111,17 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                       "& pre": {
                         overflowX: "auto",
                         maxWidth: "full",
-                        backgroundColor: "gray.50",
+                        backgroundColor: "bg.subtle",
                         padding: "4",
                         borderRadius: "md",
                         border: "1px solid",
-                        borderColor: "gray.200",
+                        borderColor: "border.default",
                         my: "4",
                       },
                       "& code": {
                         fontFamily: "mono",
                         fontSize: "0.9em",
-                        backgroundColor: "gray.100",
+                        backgroundColor: "bg.muted",
                         padding: "0.2em 0.4em",
                         borderRadius: "sm",
                       },

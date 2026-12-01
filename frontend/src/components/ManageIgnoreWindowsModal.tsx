@@ -128,7 +128,7 @@ export function ManageIgnoreWindowsModal(props: ManageIgnoreWindowsModalProps) {
       }
     >
       <div class={stack({ gap: "4" })}>
-        <p class={css({ fontSize: "sm", color: "gray.500" })}>
+        <p class={css({ fontSize: "sm", color: "fg.subtle" })}>
           Select ignore windows to attach to or detach from the selected{" "}
           {props.targetType === "feed" ? "feeds" : "tags"}.
         </p>
@@ -152,7 +152,7 @@ export function ManageIgnoreWindowsModal(props: ManageIgnoreWindowsModalProps) {
                 maxHeight: "60",
                 overflowY: "auto",
                 border: "1px solid",
-                borderColor: "gray.200",
+                borderColor: "border.default",
                 rounded: "md",
               })}
             >
@@ -165,7 +165,7 @@ export function ManageIgnoreWindowsModal(props: ManageIgnoreWindowsModalProps) {
                       alignItems: "center",
                       padding: "3",
                       borderBottom: "1px solid",
-                      borderColor: "gray.100",
+                      borderColor: "border.subtle",
                       _last: { borderBottom: "none" },
                     })}
                   >
@@ -179,17 +179,17 @@ export function ManageIgnoreWindowsModal(props: ManageIgnoreWindowsModalProps) {
                         <span
                           class={css({
                             fontSize: "xs",
-                            bg: "gray.100",
+                            bg: "bg.muted",
                             px: "1.5",
                             py: "0.5",
                             rounded: "full",
-                            color: "gray.600",
+                            color: "fg.muted",
                           })}
                         >
                           {formatDaysOfWeek(window.daysOfWeek)}
                         </span>
                         <span
-                          class={css({ fontSize: "xs", color: "gray.500" })}
+                          class={css({ fontSize: "xs", color: "fg.subtle" })}
                         >
                           {formatTimeRange(window.startTime, window.endTime)} (
                           {window.timezone})

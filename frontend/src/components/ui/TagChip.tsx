@@ -27,11 +27,15 @@ export function TagChip(props: TagChipProps) {
           gap: "1.5",
           transition: "all 0.2s",
           ...(props.selected
-            ? { bg: "blue.600", borderColor: "blue.600", color: "white" }
+            ? {
+                bg: "accent.solid",
+                borderColor: "accent.solid",
+                color: "fg.inverted",
+              }
             : {
                 bg: "transparent",
-                borderColor: "gray.300",
-                color: "gray.600",
+                borderColor: "border.strong",
+                color: "fg.muted",
               }),
         }),
         props.class,

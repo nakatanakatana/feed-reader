@@ -14,13 +14,13 @@ export function LoadingState(props: LoadingStateProps) {
             width: "8",
             height: "8",
             border: "4px solid",
-            borderColor: "blue.100",
-            borderTopColor: "blue.600",
+            borderColor: "accent.muted",
+            borderTopColor: "accent.solid",
             borderRadius: "full",
             animation: "spin 1s linear infinite",
           })}
         />
-        <div class={css({ color: "gray.600", fontSize: "sm" })}>
+        <div class={css({ color: "fg.muted", fontSize: "sm" })}>
           {props.label}
         </div>
       </div>

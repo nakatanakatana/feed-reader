@@ -88,19 +88,19 @@ function IgnoreWindowsComponent() {
             alignItems: "center",
             flexWrap: "wrap",
             gap: "3",
-            bg: "white",
+            bg: "bg.surface",
             p: "4",
             rounded: "md",
             shadow: "sm",
             border: "1px solid",
-            borderColor: "gray.200",
+            borderColor: "border.default",
           })}
         >
           <div class={stack({ gap: "0.5" })}>
             <h1 class={css({ fontSize: "lg", fontWeight: "bold" })}>
               Ignore Windows
             </h1>
-            <p class={css({ fontSize: "sm", color: "gray.500" })}>
+            <p class={css({ fontSize: "sm", color: "fg.subtle" })}>
               Configure blackout schedules during which automatic feed fetching
               will be skipped.
             </p>
@@ -122,11 +122,11 @@ function IgnoreWindowsComponent() {
             flex: "1",
             minHeight: 0,
             overflowY: "auto",
-            backgroundColor: "white",
+            backgroundColor: "bg.surface",
             rounded: "md",
             shadow: "sm",
             border: "1px solid",
-            borderColor: "gray.200",
+            borderColor: "border.default",
             p: "4",
           })}
         >

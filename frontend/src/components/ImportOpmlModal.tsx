@@ -88,7 +88,7 @@ export function ImportOpmlModal(props: ImportOpmlModalProps) {
       ariaLabel="Import OPML"
     >
       <Show when={!result() && !isPending()}>
-        <p class={css({ color: "gray.600", fontSize: "sm" })}>
+        <p class={css({ color: "fg.muted", fontSize: "sm" })}>
           Select an .opml or .xml file to import your feed subscriptions.
         </p>
         <input
@@ -99,7 +99,7 @@ export function ImportOpmlModal(props: ImportOpmlModalProps) {
             width: "full",
             padding: "2",
             border: "1px dashed",
-            borderColor: "gray.300",
+            borderColor: "border.strong",
             borderRadius: "md",
             cursor: "pointer",
           })}
@@ -111,7 +111,7 @@ export function ImportOpmlModal(props: ImportOpmlModalProps) {
       </Show>
 
       <Show when={error()}>
-        <p class={css({ color: "red.500", fontSize: "sm" })}>
+        <p class={css({ color: "danger.fg", fontSize: "sm" })}>
           Error: {error()}
         </p>
       </Show>
@@ -122,16 +122,16 @@ export function ImportOpmlModal(props: ImportOpmlModalProps) {
             <div
               class={css({
                 padding: "3",
-                backgroundColor: "blue.50",
+                backgroundColor: "accent.subtle",
                 borderRadius: "md",
                 border: "1px solid",
-                borderColor: "blue.100",
+                borderColor: "accent.border",
               })}
             >
               <p
                 class={css({
                   fontWeight: "bold",
-                  color: "blue.800",
+                  color: "accent.fgStrong",
                   marginBottom: "2",
                 })}
               >
@@ -141,7 +141,7 @@ export function ImportOpmlModal(props: ImportOpmlModalProps) {
                 class={flex({
                   gap: "4",
                   fontSize: "sm",
-                  color: "blue.700",
+                  color: "accent.fgStrong",
                   flexWrap: "wrap",
                 })}
               >
@@ -158,7 +158,7 @@ export function ImportOpmlModal(props: ImportOpmlModalProps) {
                   class={css({
                     fontSize: "sm",
                     fontWeight: "bold",
-                    color: "red.600",
+                    color: "danger.fg",
                   })}
                 >
                   Failed Items
@@ -177,16 +177,16 @@ export function ImportOpmlModal(props: ImportOpmlModalProps) {
                         class={css({
                           padding: "3",
                           border: "1px solid",
-                          borderColor: "red.100",
+                          borderColor: "danger.border",
                           borderRadius: "md",
-                          backgroundColor: "red.50",
+                          backgroundColor: "danger.subtle",
                         })}
                       >
                         <p
                           class={css({
                             fontSize: "xs",
                             fontWeight: "medium",
-                            color: "red.800",
+                            color: "danger.fg",
                             wordBreak: "break-all",
                           })}
                         >
@@ -195,7 +195,7 @@ export function ImportOpmlModal(props: ImportOpmlModalProps) {
                         <p
                           class={css({
                             fontSize: "xs",
-                            color: "red.600",
+                            color: "danger.fg",
                             marginTop: "1",
                           })}
                         >
