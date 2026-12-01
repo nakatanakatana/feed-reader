@@ -5,7 +5,7 @@ permissions:
 
 env:
   # renovate: datasource=github-releases depName=moznion/cccc
-  CCCC_VERSION: v1.10.1
+  CCCC_VERSION: v1.10.2
 
 on:
   pull_request:
