@@ -93,7 +93,7 @@ func main() {
 	})
 
 	// 4. Initialize Fetcher components
-	fetcher := NewGofeedFetcher(s)
+	fetcher := NewGofeedFetcher(s, writeQueue)
 	fetchService := NewFetcherService(s, fetcher, pool, writeQueue, logger, cfg.FetchInterval)
 
 	opmlImporter := NewOPMLImporter(s, fetcher, logger, nil)

@@ -274,3 +274,24 @@ func (j *CreateFeedJob) Execute(ctx context.Context, q *store.Queries) error {
 	_, err := q.CreateFeed(ctx, j.Params)
 	return err
 }
+
+// UpsertFeedFetcherJob represents a job to upsert feed fetcher cache metadata.
+type UpsertFeedFetcherJob struct {
+	Params store.UpsertFeedFetcherParams
+}
+
+// Execute performs the upsert feed fetcher operation.
+func (j *UpsertFeedFetcherJob) Execute(ctx context.Context, q *store.Queries) error {
+	_, err := q.UpsertFeedFetcher(ctx, j.Params)
+	return err
+}
+
+// DeleteFeedFetcherJob represents a job to delete feed fetcher cache metadata.
+type DeleteFeedFetcherJob struct {
+	FeedID string
+}
+
+// Execute performs the delete feed fetcher operation.
+func (j *DeleteFeedFetcherJob) Execute(ctx context.Context, q *store.Queries) error {
+	return q.DeleteFeedFetcher(ctx, j.FeedID)
+}

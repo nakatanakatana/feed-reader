@@ -21,12 +21,15 @@ type FeedFetcher = httpapi.FeedFetcher
 
 // GofeedFetcher is the implementation of FeedFetcher using the gofeed library.
 type GofeedFetcher struct {
-	client *http.Client
-	store  *store.Store
+	client     *http.Client
+	store      *store.Store
+	writeQueue *WriteQueueService
 }
 
 // NewGofeedFetcher creates a new GofeedFetcher.
-func NewGofeedFetcher(s *store.Store) *GofeedFetcher {
+// When writeQueue is non-nil, feed_fetcher cache writes are enqueued through it
+// to serialize SQLite writes with the rest of the background pipeline.
+func NewGofeedFetcher(s *store.Store, writeQueue *WriteQueueService) *GofeedFetcher {
 	retryClient := retryablehttp.NewClient()
 	retryClient.RetryMax = 3
 	retryClient.RetryWaitMin = 1 * time.Second
@@ -40,8 +43,9 @@ func NewGofeedFetcher(s *store.Store) *GofeedFetcher {
 	})
 
 	return &GofeedFetcher{
-		client: client,
-		store:  s,
+		client:     client,
+		store:      s,
+		writeQueue: writeQueue,
 	}
 }
 
@@ -94,7 +98,7 @@ func (f *GofeedFetcher) Fetch(ctx context.Context, feedID string, url string) (*
 	resp, err := f.client.Do(req)
 	if err != nil {
 		if feedID != "" {
-			_ = f.store.DeleteFeedFetcher(ctx, feedID)
+			f.deleteFeedFetcher(ctx, feedID)
 		}
 		return nil, err
 	}
@@ -106,7 +110,7 @@ func (f *GofeedFetcher) Fetch(ctx context.Context, feedID string, url string) (*
 
 	if resp.StatusCode >= 500 {
 		if feedID != "" {
-			_ = f.store.DeleteFeedFetcher(ctx, feedID)
+			f.deleteFeedFetcher(ctx, feedID)
 		}
 		return nil, fmt.Errorf("server error: %d", resp.StatusCode)
 	}
@@ -115,28 +119,28 @@ func (f *GofeedFetcher) Fetch(ctx context.Context, feedID string, url string) (*
 		return nil, fmt.Errorf("unexpected status code: %d", resp.StatusCode)
 	}
 
-	// Update cache info
-	if feedID != "" {
-		newEtag := resp.Header.Get("ETag")
-		newLastModified := resp.Header.Get("Last-Modified")
-		if newEtag != "" || newLastModified != "" {
-			arg := store.UpsertFeedFetcherParams{
-				FeedID: feedID,
-			}
-			if newEtag != "" {
-				arg.Etag = &newEtag
-			}
-			if newLastModified != "" {
-				arg.LastModified = &newLastModified
-			}
-			_, _ = f.store.UpsertFeedFetcher(ctx, arg)
-		}
-	}
+	newEtag := resp.Header.Get("ETag")
+	newLastModified := resp.Header.Get("Last-Modified")
 
 	fp := gofeed.NewParser()
 	feed, err := fp.Parse(resp.Body)
 	if err != nil {
 		return nil, err
+	}
+
+	// Update cache info after parsing succeeds so broken responses are not cached
+	// and SQLite writes never block while holding an open HTTP response body.
+	if feedID != "" && (newEtag != "" || newLastModified != "") {
+		arg := store.UpsertFeedFetcherParams{
+			FeedID: feedID,
+		}
+		if newEtag != "" {
+			arg.Etag = &newEtag
+		}
+		if newLastModified != "" {
+			arg.LastModified = &newLastModified
+		}
+		f.upsertFeedFetcher(ctx, arg)
 	}
 
 	for _, item := range feed.Items {
@@ -155,4 +159,20 @@ func (f *GofeedFetcher) Fetch(ctx context.Context, feedID string, url string) (*
 	}
 
 	return feed, nil
+}
+
+func (f *GofeedFetcher) upsertFeedFetcher(ctx context.Context, arg store.UpsertFeedFetcherParams) {
+	if f.writeQueue != nil {
+		f.writeQueue.Submit(&UpsertFeedFetcherJob{Params: arg})
+		return
+	}
+	_, _ = f.store.UpsertFeedFetcher(ctx, arg)
+}
+
+func (f *GofeedFetcher) deleteFeedFetcher(ctx context.Context, feedID string) {
+	if f.writeQueue != nil {
+		f.writeQueue.Submit(&DeleteFeedFetcherJob{FeedID: feedID})
+		return
+	}
+	_ = f.store.DeleteFeedFetcher(ctx, feedID)
 }
