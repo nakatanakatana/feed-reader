@@ -129,7 +129,7 @@ func TestGofeedFetcher_OTelPropagatesW3CTraceparentAndBaggage(t *testing.T) {
 	assert.NilError(t, err)
 	parentCtx = baggage.ContextWithBaggage(parentCtx, b)
 
-	fetcher := NewGofeedFetcher(s)
+	fetcher := NewGofeedFetcher(s, nil)
 	feed, err := fetcher.Fetch(parentCtx, "", srv.URL)
 	assert.NilError(t, err)
 	assert.Equal(t, feed.Title, "Trace Feed")

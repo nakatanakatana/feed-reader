@@ -46,6 +46,9 @@ func OpenDBContext(ctx context.Context, dsn string) (*sql.DB, error) {
 		"_pragma=foreign_keys(1)",
 		"_pragma=busy_timeout(5000)",
 	}
+	if !strings.Contains(dsn, "_txlock=") {
+		pragmas = append(pragmas, "_txlock=immediate")
+	}
 	if !inMemory {
 		pragmas = append(pragmas, "_pragma=journal_mode(WAL)")
 	}

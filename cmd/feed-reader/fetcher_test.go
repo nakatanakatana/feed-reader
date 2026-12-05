@@ -4,10 +4,13 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/mmcdole/gofeed"
 	"github.com/nakatanakatana/feed-reader/internal/primarydb"
@@ -89,7 +92,7 @@ func TestGofeedFetcher_Fetch(t *testing.T) {
 			}))
 			defer server.Close()
 
-			f := NewGofeedFetcher(s)
+			f := NewGofeedFetcher(s, nil)
 			feed, err := f.Fetch(context.Background(), "", server.URL)
 			if tt.wantErr {
 				assert.Assert(t, err != nil, "expected error")
@@ -119,7 +122,7 @@ func TestGofeedFetcher_ConditionalFetch(t *testing.T) {
 	})
 	assert.NilError(t, err)
 
-	f := NewGofeedFetcher(s)
+	f := NewGofeedFetcher(s, nil)
 
 	t.Run("Sends headers and handles 304", func(t *testing.T) {
 		etag := "etag1"
@@ -195,7 +198,7 @@ func TestGofeedFetcher_UserAgent(t *testing.T) {
 	assert.NilError(t, err)
 	s := store.NewStore(db)
 
-	f := NewGofeedFetcher(s)
+	f := NewGofeedFetcher(s, nil)
 
 	uaChan := make(chan string, 1)
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -215,4 +218,93 @@ func TestGofeedFetcher_UserAgent(t *testing.T) {
 		t.Fatal("User-Agent not received")
 	}
 	assert.Equal(t, receivedUA, UserAgent)
+}
+
+func TestGofeedFetcher_UsesWriteQueueForCacheWrites(t *testing.T) {
+	db, err := primarydb.OpenDB(":memory:")
+	assert.NilError(t, err)
+	defer func() { _ = db.Close() }()
+	_, err = db.Exec(schema.Schema)
+	assert.NilError(t, err)
+	s := store.NewStore(db)
+
+	feedID := "queued-feed"
+	_, err = s.CreateFeed(t.Context(), store.CreateFeedParams{
+		ID:  feedID,
+		Url: "http://example.com/queued",
+	})
+	assert.NilError(t, err)
+
+	t.Run("enqueues UpsertFeedFetcher on 200 OK instead of writing directly", func(t *testing.T) {
+		wq := NewWriteQueueService(s, WriteQueueConfig{
+			MaxBatchSize:  50,
+			FlushInterval: time.Hour,
+		}, slog.Default())
+		var wg sync.WaitGroup
+		wg.Go(func() {
+			wq.Start(t.Context())
+		})
+
+		f := NewGofeedFetcher(s, wq)
+
+		newEtag := "queued-etag"
+		newLastMod := "Wed, 21 Oct 2015 07:28:00 GMT"
+		feedContent := `<?xml version="1.0" encoding="UTF-8" ?><rss version="2.0"><channel><title>Queued</title></channel></rss>`
+
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.Header().Set("ETag", newEtag)
+			w.Header().Set("Last-Modified", newLastMod)
+			w.Header().Set("Content-Type", "application/xml")
+			_, _ = fmt.Fprint(w, feedContent)
+		}))
+		defer server.Close()
+
+		_, err := f.Fetch(t.Context(), feedID, server.URL)
+		assert.NilError(t, err)
+
+		// Before the queue flushes, the row should not have been written directly.
+		_, err = s.GetFeedFetcher(t.Context(), feedID)
+		assert.ErrorIs(t, err, sql.ErrNoRows)
+
+		// Stopping the queue flushes pending jobs.
+		wq.Stop()
+		wg.Wait()
+
+		cache, err := s.GetFeedFetcher(t.Context(), feedID)
+		assert.NilError(t, err)
+		assert.Equal(t, *cache.Etag, newEtag)
+		assert.Equal(t, *cache.LastModified, newLastMod)
+	})
+
+	t.Run("enqueues DeleteFeedFetcher on 5xx instead of writing directly", func(t *testing.T) {
+		wq := NewWriteQueueService(s, WriteQueueConfig{
+			MaxBatchSize:  50,
+			FlushInterval: time.Hour,
+		}, slog.Default())
+		var wg sync.WaitGroup
+		wg.Go(func() {
+			wq.Start(t.Context())
+		})
+
+		f := NewGofeedFetcher(s, wq)
+
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusInternalServerError)
+		}))
+		defer server.Close()
+
+		_, err := f.Fetch(t.Context(), feedID, server.URL)
+		assert.Assert(t, err != nil)
+
+		// Before the queue flushes, the row should still exist.
+		_, err = s.GetFeedFetcher(t.Context(), feedID)
+		assert.NilError(t, err)
+
+		// Stopping the queue flushes the delete job.
+		wq.Stop()
+		wg.Wait()
+
+		_, err = s.GetFeedFetcher(t.Context(), feedID)
+		assert.ErrorIs(t, err, sql.ErrNoRows)
+	})
 }

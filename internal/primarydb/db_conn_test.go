@@ -149,3 +149,42 @@ func TestOpenDBForeignKeyCheckRecoversOrphanedRecord(t *testing.T) {
 	assert.Assert(t, strings.Contains(logText, "missing-parent"))
 	assert.Assert(t, !strings.Contains(logText, "secret-payload"))
 }
+
+func TestOpenDBUsesImmediateTransactions(t *testing.T) {
+	tmpDir := t.TempDir()
+	dbPath := filepath.Join(tmpDir, "test_txlock.db")
+
+	db, err := primarydb.OpenDB(dbPath)
+	assert.NilError(t, err)
+	defer func() { _ = db.Close() }()
+
+	_, err = db.Exec(`CREATE TABLE items_lock_test (id TEXT PRIMARY KEY)`)
+	assert.NilError(t, err)
+
+	ctx := t.Context()
+
+	// Start a read-write transaction and perform a SELECT first.
+	// With BEGIN IMMEDIATE, the write lock is already acquired before the SELECT.
+	// With BEGIN DEFERRED, a concurrent writer can commit here and cause
+	// SQLITE_BUSY_SNAPSHOT (517) when tx1 upgrades to a write.
+	tx1, err := db.BeginTx(ctx, nil)
+	assert.NilError(t, err)
+	defer func() { _ = tx1.Rollback() }()
+
+	var count int
+	err = tx1.QueryRowContext(ctx, `SELECT count(*) FROM items_lock_test`).Scan(&count)
+	assert.NilError(t, err)
+
+	// Attempt an immediate concurrent write on a separate connection with a tiny busy_timeout.
+	otherDB, err := sql.Open("sqlite", dbPath+"?_pragma=busy_timeout(1)&_pragma=journal_mode(WAL)")
+	assert.NilError(t, err)
+	defer func() { _ = otherDB.Close() }()
+
+	_, otherErr := otherDB.ExecContext(ctx, `INSERT INTO items_lock_test (id) VALUES ('from-other')`)
+	assert.Assert(t, otherErr != nil, "expected concurrent write to be blocked while BEGIN IMMEDIATE tx is open")
+
+	// tx1 should still be able to write and commit cleanly without SQLITE_BUSY_SNAPSHOT.
+	_, err = tx1.ExecContext(ctx, `INSERT INTO items_lock_test (id) VALUES ('from-tx1')`)
+	assert.NilError(t, err)
+	assert.NilError(t, tx1.Commit())
+}

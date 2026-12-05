@@ -69,10 +69,10 @@ func hasBusyCode(err error) (found bool) {
 	out := m.Type().Out(0)
 	switch out.Kind() {
 	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64:
-		code := m.Call(nil)[0].Int()
+		code := m.Call(nil)[0].Int() & 0xff
 		return code == sqliteBusy || code == sqliteLocked
 	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-		code := m.Call(nil)[0].Uint()
+		code := m.Call(nil)[0].Uint() & 0xff
 		return code == sqliteBusy || code == sqliteLocked
 	default:
 		return false

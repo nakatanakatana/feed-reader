@@ -10,9 +10,13 @@ import (
 )
 
 const (
-	sqliteBusy       = 5
-	sqliteLocked     = 6
-	sqliteConstraint = 19
+	sqliteBusy             = 5
+	sqliteLocked           = 6
+	sqliteConstraint       = 19
+	sqliteBusyRecovery     = 261  // SQLITE_BUSY | (1 << 8)
+	sqliteBusySnapshot     = 517  // SQLITE_BUSY | (2 << 8)
+	sqliteLockedShared     = 262  // SQLITE_LOCKED | (1 << 8)
+	sqliteConstraintUnique = 2067 // SQLITE_CONSTRAINT | (8 << 8)
 )
 
 type mockSqliteError struct {
@@ -119,6 +123,31 @@ func TestIsBusyError(t *testing.T) {
 		{
 			name:     "wrapped non-busy error",
 			err:      &wrappedError{inner: mockSqliteError{code: sqliteConstraint}, msg: "constraint"},
+			expected: false,
+		},
+		{
+			name:     "extended SQLITE_BUSY_SNAPSHOT (517)",
+			err:      mockSqliteError{code: sqliteBusySnapshot},
+			expected: true,
+		},
+		{
+			name:     "extended SQLITE_BUSY_RECOVERY (261)",
+			err:      mockSqliteError{code: sqliteBusyRecovery},
+			expected: true,
+		},
+		{
+			name:     "extended SQLITE_LOCKED_SHAREDCACHE (262)",
+			err:      mockSqliteError{code: sqliteLockedShared},
+			expected: true,
+		},
+		{
+			name:     "wrapped extended SQLITE_BUSY_SNAPSHOT (517)",
+			err:      &wrappedError{inner: mockSqliteError{code: sqliteBusySnapshot}, msg: "failed to create/update item"},
+			expected: true,
+		},
+		{
+			name:     "extended non-busy SQLITE_CONSTRAINT_UNIQUE (2067)",
+			err:      mockSqliteError{code: sqliteConstraintUnique},
 			expected: false,
 		},
 	}

@@ -42,6 +42,8 @@ func setupTestStore(t *testing.T) *store.Store {
 func TestWriteQueueJobInterface(t *testing.T) {
 	var _ WriteQueueJob = (*SaveItemsJob)(nil)
 	var _ WriteQueueJob = (*UpdateFeedJob)(nil)
+	var _ WriteQueueJob = (*UpsertFeedFetcherJob)(nil)
+	var _ WriteQueueJob = (*DeleteFeedFetcherJob)(nil)
 }
 
 func TestNewWriteQueueService(t *testing.T) {
@@ -181,5 +183,48 @@ func TestSaveItemsJobCleansTrackingParametersBeforeDeduplication(t *testing.T) {
 	}
 	if items[0].Url != "https://example.com/article?id=123" {
 		t.Errorf("stored URL = %q, want cleaned URL", items[0].Url)
+	}
+}
+
+func TestFeedFetcherJobs(t *testing.T) {
+	st := setupTestStore(t)
+	ctx := t.Context()
+
+	feed, err := st.CreateFeed(ctx, store.CreateFeedParams{ID: "f-cache", Url: "https://example.com/cache.xml"})
+	if err != nil {
+		t.Fatalf("failed to create feed: %v", err)
+	}
+
+	etag := "etag-v1"
+	lastModified := "Wed, 21 Oct 2015 07:28:00 GMT"
+	upsertJob := &UpsertFeedFetcherJob{
+		Params: store.UpsertFeedFetcherParams{
+			FeedID:       feed.ID,
+			Etag:         &etag,
+			LastModified: &lastModified,
+		},
+	}
+	if err := upsertJob.Execute(ctx, st.Queries); err != nil {
+		t.Fatalf("UpsertFeedFetcherJob.Execute failed: %v", err)
+	}
+
+	got, err := st.GetFeedFetcher(ctx, feed.ID)
+	if err != nil {
+		t.Fatalf("GetFeedFetcher failed: %v", err)
+	}
+	if got.Etag == nil || *got.Etag != etag {
+		t.Fatalf("etag = %v, want %q", got.Etag, etag)
+	}
+	if got.LastModified == nil || *got.LastModified != lastModified {
+		t.Fatalf("last_modified = %v, want %q", got.LastModified, lastModified)
+	}
+
+	deleteJob := &DeleteFeedFetcherJob{FeedID: feed.ID}
+	if err := deleteJob.Execute(ctx, st.Queries); err != nil {
+		t.Fatalf("DeleteFeedFetcherJob.Execute failed: %v", err)
+	}
+
+	if _, err := st.GetFeedFetcher(ctx, feed.ID); err == nil {
+		t.Fatalf("expected feed_fetcher row to be deleted")
 	}
 }
