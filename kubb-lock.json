@@ -1,0 +1,281 @@
+{
+  "lockfileVersion": 1,
+  "inputs": {
+    "frontend/src/lib/api": {
+      "hash": "0d146242c85dbc7ff185cf9fc729a104e905068253eadc262b5cf7c59310ab52",
+      "sources": [
+        "api/openapi.yaml"
+      ]
+    }
+  },
+  "files": {
+    "frontend/src/lib/api/.kubb/client.ts": {
+      "source": "b37eb58923e2034634c7dd35ad0fc924e9fd02bbdde712ec3ac32276767e5a52",
+      "output": "9a885ce024aba950f08d7d8f9041e55449ba72ec777f300ef6fcc28e33bdebf9"
+    },
+    "frontend/src/lib/api/.kubb/core.ts": {
+      "source": "f445ba6d0f8e48cef898f9cdfbc9717756a5b07abe994ba3ba762201c315b0d5",
+      "output": "01b0ce769b15d4d7e6a1f830d1697e4f23cad7dc621d285d44bc5c2a068244b7"
+    },
+    "frontend/src/lib/api/.kubb/mswBody.ts": {
+      "source": "fd43ad93f7ac72ec01a0526b0e15446f8826817d7ecdffec57c287765dc73396",
+      "output": "0bc7b17816321d1d858cd99c681f1607687b9d68729efbc9b3a67a9f4f5ccc07"
+    },
+    "frontend/src/lib/api/.kubb/serializers.ts": {
+      "source": "ec962b774dffecd52a5a2f02522bd40bf20d0b88ecab459215ccf1641e1b2859",
+      "output": "91878b2a64635e31f31a515e8db7935d08105fad0fe2ff6327fa4365d3f9df03"
+    },
+    "frontend/src/lib/api/.kubb/standardSchema.ts": {
+      "source": "70e7f0c7abc21926d0e1e18599f72bcb41c0f1d0a131251ed3351905edc61a3e",
+      "output": "3b5c40d377cc82dab555db8745eece5f10dae2450d812bbcd05f62440196bf5a"
+    },
+    "frontend/src/lib/api/generated/client/URLRulesAdd.ts": {
+      "source": "faf5b52ad50e9564cbec7fb0281e7c6f072b3aa65ee16e5c9a510fac876c6ab0",
+      "output": "87e0f6349073022223b43ea0564201701b8f414454fe057c643cb30dd9f83b03"
+    },
+    "frontend/src/lib/api/generated/client/URLRulesDelete.ts": {
+      "source": "0f23298c5cc4882c752fc596ca4f89bfe95fdb8ea1af171e1f4737e3edcbd407",
+      "output": "71a7061ce954bf2342a11c93f714e47905329ca20b5cc6a317177e8587204d37"
+    },
+    "frontend/src/lib/api/generated/client/URLRulesList.ts": {
+      "source": "b3cc473cb1264efee34d191695d897d95e56a6ba6102e5dcc7a38399296ad47c",
+      "output": "756889ce5459073d29f46668cffeb27a19eab7dea7f38cbaff9b9c8dd38108eb"
+    },
+    "frontend/src/lib/api/generated/client/blockRulesAdd.ts": {
+      "source": "6eb44d7d7352881e3a74bde60ad1ad904b7e25677cc5a55cad46f4392b1585d5",
+      "output": "7a3482ecf17d1e9a65268538ccaa73d405a1b31532820539130ef2bdd132cb53"
+    },
+    "frontend/src/lib/api/generated/client/blockRulesDelete.ts": {
+      "source": "2e2713360c8b2cfc87ee4357801edec9a210842106c781cfbfe1f67a83d78a54",
+      "output": "6b1fab12dc8e68216fff47f29082fdf127dace828cde8a55254c41a44f23a71f"
+    },
+    "frontend/src/lib/api/generated/client/blockRulesList.ts": {
+      "source": "26732483a7e3cb30061952e44dfa3cd569e3ee67279033df15c45defa05e51b5",
+      "output": "e999286b7e6a8b9f50449b4a25e0daf8f67b5fc7bbf6eb0b64e3e09342376364"
+    },
+    "frontend/src/lib/api/generated/client/feedIgnoreWindowsList.ts": {
+      "source": "9b0df7fa694625a8dfab65c7f37c722c0e6fa556458f9324f1e5240afcf7d101",
+      "output": "96533120732981de0b23a9908a1f77d99d958f4bc68555364716eefb2bfdab16"
+    },
+    "frontend/src/lib/api/generated/client/feedIgnoreWindowsManage.ts": {
+      "source": "7f0e0f8b9aa42bb702a9411842d4210e947b7041471770487c21588bf147876d",
+      "output": "841c64ebf5d5a2ec7dc8f193309574572db05b53a53477ce79d2f0fb158e2822"
+    },
+    "frontend/src/lib/api/generated/client/feedTagsList.ts": {
+      "source": "2be51f26bddb8f889fada24ff7316704cf7e2b8503d4484d96e4e366aaaec6c2",
+      "output": "b435bdf879b4f2b47cd0f64d4ac91359c7fa94bdd19bebaf59507bd013722ad6"
+    },
+    "frontend/src/lib/api/generated/client/feedTagsManage.ts": {
+      "source": "6ae45e5e392a3112aab826ba187991fc077566958907b242218b666d9e65358b",
+      "output": "625e3d7b36e9a811bc0ee32066adc2c2d2b3d9357078235deb04facc7e86ab51"
+    },
+    "frontend/src/lib/api/generated/client/feedsCreate.ts": {
+      "source": "98c3d9ba7309f287ffff94a9eee56db1d438b2d89e14962ae324ab114ec23ac4",
+      "output": "ab612b4bb70821bff74feecab5bb3646e7b082b84a95615695459de01e633671"
+    },
+    "frontend/src/lib/api/generated/client/feedsDelete.ts": {
+      "source": "dba075eac8243115b895f3e7943497f6e293d89943a3570f464a7139b5a4119a",
+      "output": "98153dcc64c0c13faee5bec30f1562897c4990e4a558141fdb180aa52efe1b8b"
+    },
+    "frontend/src/lib/api/generated/client/feedsExportOpml.ts": {
+      "source": "05bb2981595533b24cb534c0343386ea415be6430de6433560108b1819a8ec37",
+      "output": "8dbe6659cfc32d8a1fdbc448a1102c51cbe73537d8613a6db9cb37eb65a937f2"
+    },
+    "frontend/src/lib/api/generated/client/feedsImportOpml.ts": {
+      "source": "b256f050e9af54790a8a2f7994d98cdeb48f7812945d2d63ede0c3b6f5d32609",
+      "output": "8497cda4842cf679a86f0de7392f51cbaea293df178cdb65fe7ac0bfee4831c9"
+    },
+    "frontend/src/lib/api/generated/client/feedsList.ts": {
+      "source": "e9885afb64d81b447d88083411baa68d6ecac0c3cc3368a508fc14b8af513abe",
+      "output": "6ab2d85c64016f7bcc7d7a5c645f0affd4842188bd9624ce052245e60ed85767"
+    },
+    "frontend/src/lib/api/generated/client/feedsRefresh.ts": {
+      "source": "040453bfd0ae3aca75827e9ab92b368208fef1993cddb722c502bee96ac388fd",
+      "output": "3b3b1a4a34c658a0afd4de0b430f77e1e07b5e946889f5396a6970bf2340f240"
+    },
+    "frontend/src/lib/api/generated/client/feedsSuspend.ts": {
+      "source": "1f7e7c4a33486031994a799e323bf55a0bab55da724dec7a21f8852efea0d805",
+      "output": "15d2e5d096e1ca2b76f8df8bb0f08a68a15080b88fe422b4dc4ea7bb00e9b6dd"
+    },
+    "frontend/src/lib/api/generated/client/ignoreWindowsCreate.ts": {
+      "source": "8af0d9cafc14b9593df6b7ccb643b60886dae4de73ee9cd739e408cac2a0e294",
+      "output": "c4fd2b3fe6800cfe7588d099058f68b9020a3435addef815d592927af5af6436"
+    },
+    "frontend/src/lib/api/generated/client/ignoreWindowsDelete.ts": {
+      "source": "6c5e9e7170c3c3239cfb0080a7a349bd67c0c3b1a3d5f73f7ae2b68006d0b04c",
+      "output": "2cf4efc887ddb000249686e3fa1eeb47f4ae8e04d5455ebcbfe4c6fd2e1774e2"
+    },
+    "frontend/src/lib/api/generated/client/ignoreWindowsList.ts": {
+      "source": "6da836b5301421807782687170a3d5a778dcfa063f9906e2e176b44be6b155ef",
+      "output": "b4b29f7b81832dad4d98b07217342f85e8d2e5fb0cb5a7bcf75ead69eb9b48e6"
+    },
+    "frontend/src/lib/api/generated/client/ignoreWindowsUpdate.ts": {
+      "source": "cd6f90019f4d1a07e0e0c04cd64e070fde08e3df2e0d6e829e1d010bb7801ea8",
+      "output": "476420ba185933643735329a580b253123523c7f53e40832fe3e89748d300141"
+    },
+    "frontend/src/lib/api/generated/client/itemReadsList.ts": {
+      "source": "db0f11d7fc927530a91fedc61f276f6ab94478e6ffaf6b62f38be900f6991bc1",
+      "output": "886c1e84180c8cee52e0c303ff841b6f23bbbd866ea0855d6df546d21ec1a3ce"
+    },
+    "frontend/src/lib/api/generated/client/itemsGet.ts": {
+      "source": "aa45b4785daa409ff2209d588b1503ee617719ebcf1d798efe4145901b84643f",
+      "output": "592bd1b3bf6d35d8400c30ef01d6a44bd8faee185e6fc2a244f047be0f0caa70"
+    },
+    "frontend/src/lib/api/generated/client/itemsList.ts": {
+      "source": "777bedf8e2d4f1e1c1cefd088e38d3608b392a57e6a8234dd64ce27f3dca5955",
+      "output": "dd72f3726b17054a917b3726466bac5599aae4a333b42c41b3cba478ce6e83ac"
+    },
+    "frontend/src/lib/api/generated/client/itemsUpdateStatus.ts": {
+      "source": "7da3356bb1e423a058013a4b06bf0f329784e315e5aa0781496fd11c58d11fbd",
+      "output": "f630faf165ed1dacea30d9ad296525f7d21cf05811d3f41f050cc56f633ffa31"
+    },
+    "frontend/src/lib/api/generated/client/tagIgnoreWindowsList.ts": {
+      "source": "c44b3eaf47001002fd7c702d009c54ed0c88043e85db7f47e8085e7d8e1f9f85",
+      "output": "e683ed711c244c4f4434f9c5c5df7798bc2607b092550a2222f50dbcc1a5f5e9"
+    },
+    "frontend/src/lib/api/generated/client/tagIgnoreWindowsManage.ts": {
+      "source": "79febef9024578c7da939b373f4366903534da73d3546a1ad0e46f86e7179d82",
+      "output": "31efe425f5c59e282a985ae469501aa431a07407cb55e93f43ed997ae65e7001"
+    },
+    "frontend/src/lib/api/generated/client/tagsCreate.ts": {
+      "source": "f0f988206d586f0ee2067bbbc86f5d91c9775544ebaea18e3df1f96aa7c57a9d",
+      "output": "3eb5c6ec3352f2f7a76c2e84f725be01d3f34eb943b867ab6439b3e3957a5db3"
+    },
+    "frontend/src/lib/api/generated/client/tagsDelete.ts": {
+      "source": "93a8ec9618049058afb406bfbc4e52d1cff75adc18f89ed34a94261fd4862428",
+      "output": "c160ca7702358b9248f8aeb3ba7ccbb83972f044f474215e2a8e472edaad2b00"
+    },
+    "frontend/src/lib/api/generated/client/tagsList.ts": {
+      "source": "6fd9f8d9505d40e2c57df56859d771666004a544242d5f90186979c7259ac3cc",
+      "output": "27000e42a36106a662383a78ce8ab572eeda6fdeba740d1d7d8cbfa0b05a9bde"
+    },
+    "frontend/src/lib/api/types-generated.ts": {
+      "source": "64e2f464ddfb39a4e04b16e472b9e90cbdbfb026109896833ac41349052e5da1",
+      "output": "d5393602c2de8fb551955adb8b46db8d580614757622f1630c79c3aed6edde19"
+    },
+    "frontend/src/mocks/generated/URLRulesAddHandler.ts": {
+      "source": "2280379a4797c97da7804678bcfd7f460258f0fccb2ba1a4db29b4dfb8645135",
+      "output": "b94043a2bf8090c70e319911657e220deabe69d488ce601cf508dcc066a2e05c"
+    },
+    "frontend/src/mocks/generated/URLRulesDeleteHandler.ts": {
+      "source": "5ebbd0ba5e648d91b4481b1a7708a3a55c55dc6bf5beb6cf69dd3770ecd2515f",
+      "output": "24e33415682de1255bd28b15d86ab7afb42e4cf82eaa6d3ec3de424018eab5cd"
+    },
+    "frontend/src/mocks/generated/URLRulesListHandler.ts": {
+      "source": "272dc45b6b3cb6a74948e70afc9bf4612863e11cb748c82b03aeeb7b85796cd9",
+      "output": "8465fe1966c2dce889971b8027cadcd78920e56b867b57ec1461373349307d07"
+    },
+    "frontend/src/mocks/generated/blockRulesAddHandler.ts": {
+      "source": "78480f1408f2f249962a455084d7e3deda73bffe0b41489a511018e8bde95e81",
+      "output": "124340f36fd234b1aee38496e42b91a670c0a60d3b3d71973b077743e9096679"
+    },
+    "frontend/src/mocks/generated/blockRulesDeleteHandler.ts": {
+      "source": "5433c26d80252837b1beace3a81ee94937ac01fce0999cbe25952c6cf5910400",
+      "output": "8814be91a8977402281f236bc8f362ccde7cf25f57c48c1004eb957159b1363a"
+    },
+    "frontend/src/mocks/generated/blockRulesListHandler.ts": {
+      "source": "6c4bfe426e88e7f38ce11bdea6d235bfd00a40f2a3f0ca5d4c52665c80c56d4a",
+      "output": "f59145b4fd1af0b04ec51b23b3150374006e8a77ca072621df7f2f7738a3a8df"
+    },
+    "frontend/src/mocks/generated/feedIgnoreWindowsListHandler.ts": {
+      "source": "91b4ad0c2667ef7e6980fa4e314e76d4f31d5d19ecd2ba5c60dd62ffbc7b1a3b",
+      "output": "1e881c734e057a80674747eeba05848ad65d04ebd929b5f3b93d2eab5e19d32b"
+    },
+    "frontend/src/mocks/generated/feedIgnoreWindowsManageHandler.ts": {
+      "source": "dee3a1284d69ad3e688c3cabecd564ab9e6675288808b5978a1a1cd98535fff4",
+      "output": "23f2ed933c398a9fd98a02561d51041bf5a5bc9a4d00a8681e38b2dbec011c77"
+    },
+    "frontend/src/mocks/generated/feedTagsListHandler.ts": {
+      "source": "3ec9bd7302fe162e667aa21749fcc5c40afb031f6a06c37b8d6dfa8d46d7d5a5",
+      "output": "ccf507c5cfe39ecce49818d19d150aa87dafc5d35fcf854fba38418bff170b61"
+    },
+    "frontend/src/mocks/generated/feedTagsManageHandler.ts": {
+      "source": "6e67befebae37589089b9d08cc3956fba6ab6206cc2df928867ce48b08b7548c",
+      "output": "2cea661a68bce383c9a3b8d15fa1370f057010881ca053e92a285d42a5fb557f"
+    },
+    "frontend/src/mocks/generated/feedsCreateHandler.ts": {
+      "source": "f38b111b8dd137f342481dffc979f1fe3965c77ca34535e5873a29c2e77dddb8",
+      "output": "c799cfb9ba6effd44e458407628139f624ba2b8214fb1d8a9fc647e51491215f"
+    },
+    "frontend/src/mocks/generated/feedsDeleteHandler.ts": {
+      "source": "2426df36c4833fa9e5111907ecc56d0632af182374814b531ba49e56549e4d91",
+      "output": "129f6b5098dd3c0455cb1be0d05b8c9869a1949eb9902c3b5cadfaec2af82416"
+    },
+    "frontend/src/mocks/generated/feedsExportOpmlHandler.ts": {
+      "source": "af615587fdde5e7a630b7e72792f15976947922f3e35ad11da400336215f1e86",
+      "output": "d8a777c02144132465755756787edce8354cc993ae8766578f7e703193feea93"
+    },
+    "frontend/src/mocks/generated/feedsImportOpmlHandler.ts": {
+      "source": "df5e2d964ab9e0a0b2eafc0bb1093e201b5721f583bffd1964d82c42d8c53bce",
+      "output": "00c701362212183869e9ff00f35914db82e9bfda62ade832ea278d7de3baff2f"
+    },
+    "frontend/src/mocks/generated/feedsListHandler.ts": {
+      "source": "65439c2e472f6525367c138c1776b44f1fcd9f6865f8767ae133247b79ef48e6",
+      "output": "a2a67fbb15df8509d3d8f10758e5f74e7cbbde2f12d5d563b2a1cb4a376efdbd"
+    },
+    "frontend/src/mocks/generated/feedsRefreshHandler.ts": {
+      "source": "556dfc431b59e21a5053a7560980c9478847f22f88a04900f4b015d1d4f9ff4a",
+      "output": "5c5385306d65df44c99c681743cdb2f66f23052a084cf005071c15eb5cdd7757"
+    },
+    "frontend/src/mocks/generated/feedsSuspendHandler.ts": {
+      "source": "6e10ac64715075f7ee08bd3e4e07694ffa08cadc8f711f9eace6cc7319d6e5b7",
+      "output": "1ba8e943454b470d2753cac8710d0377774617a0646e44c00ddc20be67e5f030"
+    },
+    "frontend/src/mocks/generated/handlers.ts": {
+      "source": "48a1128e873bc3ac7db2170caac4bec9d2444c3f189494870dcbe24ac39fa6dd",
+      "output": "7408671c29429f50560f2204bb1457313ebabe8fcac3b6a8bcd8ee7a8fb0cac1"
+    },
+    "frontend/src/mocks/generated/ignoreWindowsCreateHandler.ts": {
+      "source": "8007509a604b687bd3a321e9ad0759f4d158d4abb751f0008a35680551ec51d7",
+      "output": "59a5d246588465ca8d8e336102dd0cce1914204912c30b92a472413e929de291"
+    },
+    "frontend/src/mocks/generated/ignoreWindowsDeleteHandler.ts": {
+      "source": "cc79a3f8b06be9021e3e5ad25b320ed36dabd91806023ad3ae72099536458624",
+      "output": "033e6cb397df4e8b36166f4585bc90bbe39aa48d4ea918792db9687d485c340e"
+    },
+    "frontend/src/mocks/generated/ignoreWindowsListHandler.ts": {
+      "source": "482ce5500c9a435917d12f39f20db9eeebbf6394a0cf40fcc4f03e0c9a282423",
+      "output": "f0f9ea761b0f09831ba6e6b526af903a0a8871ba6ef6498c9c60eb666e1e0807"
+    },
+    "frontend/src/mocks/generated/ignoreWindowsUpdateHandler.ts": {
+      "source": "075681f5cce29b99173e91115d7c5969a0adc2b1624f826fdabe05a63765e89a",
+      "output": "f7a1bd9c75322e5fb5e830eeab0e0cc370d345c524cce453af1404e8efd818ef"
+    },
+    "frontend/src/mocks/generated/itemReadsListHandler.ts": {
+      "source": "82bf04fd765ddcde615866866aa0d3b5e36159372b15e1541bc79ea7ce1c1e6e",
+      "output": "80859655118840877aa208981438950ec19c92017d13e401b22070073a9a33b9"
+    },
+    "frontend/src/mocks/generated/itemsGetHandler.ts": {
+      "source": "17bf3875a47627aae82c31128b696e77d71584b8a73b40c8e8a9c2f8b0acdc0a",
+      "output": "2f2303525a908af3cab8ae4eec87d2636215a3500f7e1e34ddd9413909c98956"
+    },
+    "frontend/src/mocks/generated/itemsListHandler.ts": {
+      "source": "c02416d6d3110536d151b285bdcb6bd7a937ef4a4c88a63113e73f127842af09",
+      "output": "c191f52c5e6380e5efb9fc22d80e2a2c79159f57bb87736783d12e3f47211be9"
+    },
+    "frontend/src/mocks/generated/itemsUpdateStatusHandler.ts": {
+      "source": "8ebd9160f5a596f40928333a6cdec3677b42c2f0582c5e1782e22c93adbe7ed0",
+      "output": "a9e39decf232f15b09e7ae6e74634edf985f8e70f6eb1e0713334adb2b9454b8"
+    },
+    "frontend/src/mocks/generated/tagIgnoreWindowsListHandler.ts": {
+      "source": "b848d20816b76ecc30bda9a383199d668be38ce92ef6f3f54fa6f993eea47c60",
+      "output": "8bfea8a882c886431abc9185d3d9f33fb6f62bea1fb26aa766345182e00c1dba"
+    },
+    "frontend/src/mocks/generated/tagIgnoreWindowsManageHandler.ts": {
+      "source": "5d47befe0bf10fa1a698733985d0384a9980c7d2eb519acbdefbe1bacf2e53f8",
+      "output": "6c34e65c2bd5ff1db170ddc927b4d784cc97b2c0f951a8ce70987aee4cacf907"
+    },
+    "frontend/src/mocks/generated/tagsCreateHandler.ts": {
+      "source": "f125d1b3c72cabc01a67381b32083d552be0f14e757ca96360a83cb32e54b34a",
+      "output": "2ec25cb890e749fe066583361dc61a95990d9806d396e2752e0ebbc6e11f75ea"
+    },
+    "frontend/src/mocks/generated/tagsDeleteHandler.ts": {
+      "source": "cf169ae6cba00abed83d26f5deb096d755be053fcbb99336d84bf7a65d489a84",
+      "output": "db52c8581c4264e3f273f0ad5fb57a6250cdaa5c9a4cb5bf4ea22aee8f67878f"
+    },
+    "frontend/src/mocks/generated/tagsListHandler.ts": {
+      "source": "9fc300db6c0923684099a26cbba44accffd881716b44350f792be56454f8fce7",
+      "output": "6b04ae1ebf76480a9506451a1756dcd163a99a90de4cb2228e69ae1696fbff77"
+    }
+  }
+}
