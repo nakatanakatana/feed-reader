@@ -198,6 +198,24 @@ func (j *SaveItemsJob) Execute(ctx context.Context, q *store.Queries) error {
 			return err
 		}
 
+		// 3.5. Save Embed metadata if present
+		if params.Embed != nil {
+			err = q.UpsertItemEmbed(ctx, store.UpsertItemEmbedParams{
+				ItemID:   item.ID,
+				Provider: params.Embed.Provider,
+				EmbedUrl: params.Embed.EmbedURL,
+				Width:    params.Embed.Width,
+				Height:   params.Embed.Height,
+			})
+			if err != nil {
+				err = fmt.Errorf("failed to upsert item embed: %w", err)
+				if j.ResultChan != nil {
+					j.ResultChan <- SaveItemsResult{Error: err}
+				}
+				return err
+			}
+		}
+
 		// 4. Check Block Rules
 		fullItem := store.FullItem{
 			ID:          item.ID,

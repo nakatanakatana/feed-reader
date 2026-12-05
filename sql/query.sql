@@ -726,3 +726,37 @@ LEFT JOIN feed_tags ft ON tiw.tag_id = ft.tag_id AND ft.feed_id = sqlc.arg('feed
 WHERE fiw.feed_id IS NOT NULL OR ft.feed_id IS NOT NULL
 ORDER BY iw.name ASC;
 
+-- name: UpsertItemEmbed :exec
+INSERT INTO item_embeds (
+  item_id,
+  provider,
+  embed_url,
+  width,
+  height
+) VALUES (
+  ?, ?, ?, ?, ?
+)
+ON CONFLICT(item_id) DO UPDATE SET
+  provider = excluded.provider,
+  embed_url = excluded.embed_url,
+  width = excluded.width,
+  height = excluded.height,
+  updated_at = (strftime('%FT%TZ', 'now'));
+
+-- name: GetItemEmbed :one
+SELECT
+  item_id,
+  provider,
+  embed_url,
+  width,
+  height,
+  created_at,
+  updated_at
+FROM
+  item_embeds
+WHERE
+  item_id = ?;
+
+-- name: ItemExistsByURL :one
+SELECT EXISTS(SELECT 1 FROM items WHERE url = ?) AS exists_flag;
+

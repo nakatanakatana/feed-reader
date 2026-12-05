@@ -169,6 +169,7 @@ type Item struct {
 	Content     *string     `json:"content,omitempty"`
 	CreatedAt   time.Time   `json:"createdAt"`
 	Description string      `json:"description"`
+	Embed       *ItemEmbed  `json:"embed,omitempty"`
 	FeedId      string      `json:"feedId"`
 	Feeds       *[]ItemFeed `json:"feeds,omitempty"`
 	Id          string      `json:"id"`
@@ -185,6 +186,14 @@ type ItemBlockRule struct {
 	Id       string  `json:"id"`
 	RuleType string  `json:"ruleType"`
 	Value    string  `json:"value"`
+}
+
+// ItemEmbed defines model for ItemEmbed.
+type ItemEmbed struct {
+	EmbedUrl string `json:"embedUrl"`
+	Height   *int32 `json:"height,omitempty"`
+	Provider string `json:"provider"`
+	Width    *int32 `json:"width,omitempty"`
 }
 
 // ItemFeed defines model for ItemFeed.
