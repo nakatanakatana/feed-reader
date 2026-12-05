@@ -19,7 +19,9 @@ import {
   getTagUnreadCounts,
   filterVisibleListItems,
   getTotalUnreadCount,
+  getUnreadItems,
   itemReadQueryOptions,
+  sortListItems,
   tagsQueryOptions,
   updateItemReadStatus,
 } from "../lib/db";
@@ -84,13 +86,16 @@ export function ItemList(props: ItemListProps) {
   const feedTagsQuery = useQuery(() => feedTagsQueryOptions);
   const tagsQuery = useQuery(() => tagsQueryOptions);
 
+  const sortedItems = createMemo(() => sortListItems(itemsQuery.data ?? []));
+
   const itemsWithReadState = createMemo(() => {
     return getItemsWithReadState(
-      itemsQuery.data ?? [],
+      sortedItems(),
       readsQuery.data ?? [],
       feedTagsQuery.data ?? [],
       {
         tagId: props.tagId,
+        preSorted: true,
       },
     );
   });
@@ -116,27 +121,17 @@ export function ItemList(props: ItemListProps) {
     });
   };
 
-  const totalUnread = createMemo(() => {
-    const unreadList = getItemsWithReadState(
-      itemsQuery.data ?? [],
-      readsQuery.data ?? [],
-      feedTagsQuery.data ?? [],
-      { unreadOnly: true },
-    );
-    return getTotalUnreadCount(unreadList);
-  });
+  const unreadItems = createMemo(() =>
+    getUnreadItems(itemsQuery.data ?? [], readsQuery.data ?? []),
+  );
+
+  const totalUnread = createMemo(() => getTotalUnreadCount(unreadItems()));
 
   const tagUnreadCounts = createMemo(() => {
-    const unreadList = getItemsWithReadState(
-      itemsQuery.data ?? [],
-      readsQuery.data ?? [],
-      feedTagsQuery.data ?? [],
-      { unreadOnly: true },
-    );
     return getTagUnreadCounts(
       tagsQuery.data ?? [],
       feedTagsQuery.data ?? [],
-      unreadList,
+      unreadItems(),
     );
   });
 
