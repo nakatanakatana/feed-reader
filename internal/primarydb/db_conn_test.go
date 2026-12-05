@@ -188,3 +188,18 @@ func TestOpenDBUsesImmediateTransactions(t *testing.T) {
 	assert.NilError(t, err)
 	assert.NilError(t, tx1.Commit())
 }
+
+func TestOpenDBUsesNormalSynchronousInWALMode(t *testing.T) {
+	tmpDir := t.TempDir()
+	dbPath := filepath.Join(tmpDir, "test_sync.db")
+
+	db, err := primarydb.OpenDB(dbPath)
+	assert.NilError(t, err)
+	defer func() { _ = db.Close() }()
+
+	var syncMode int
+	err = db.QueryRowContext(t.Context(), "PRAGMA synchronous").Scan(&syncMode)
+	assert.NilError(t, err)
+	// SQLite PRAGMA synchronous: 0=OFF, 1=NORMAL, 2=FULL, 3=EXTRA
+	assert.Equal(t, syncMode, 1, "expected synchronous=NORMAL (1) for WAL mode database")
+}
