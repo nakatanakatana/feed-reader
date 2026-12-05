@@ -228,3 +228,142 @@ func TestFeedFetcherJobs(t *testing.T) {
 		t.Fatalf("expected feed_fetcher row to be deleted")
 	}
 }
+
+func TestWriteQueueServiceChunksSaveItemsTransactions(t *testing.T) {
+	st := setupTestStore(t)
+	ctx := t.Context()
+
+	feed, err := st.CreateFeed(ctx, store.CreateFeedParams{ID: "f-chunk", Url: "https://example.com/chunk.xml"})
+	if err != nil {
+		t.Fatalf("failed to create feed: %v", err)
+	}
+
+	s := NewWriteQueueService(st, WriteQueueConfig{
+		MaxBatchSize:  10,
+		FlushInterval: 100 * time.Millisecond,
+		MaxItemsPerTx: 2,
+	}, slog.Default())
+
+	resultChan := make(chan SaveItemsResult, 1)
+	job := &SaveItemsJob{
+		Items: []store.SaveFetchedItemParams{
+			{FeedID: feed.ID, Url: "https://example.com/1", Title: new("T1")},
+			{FeedID: feed.ID, Url: "https://example.com/2", Title: new("T2")},
+			{FeedID: feed.ID, Url: "https://example.com/3", Title: new("T3")},
+			{FeedID: feed.ID, Url: "https://example.com/4", Title: new("T4")},
+			{FeedID: feed.ID, Url: "https://example.com/5", Title: new("T5")},
+		},
+		ResultChan: resultChan,
+	}
+
+	s.flush(ctx, []WriteQueueJob{job})
+
+	res := <-resultChan
+	if res.Error != nil {
+		t.Fatalf("unexpected error: %v", res.Error)
+	}
+	if res.NewItemsCount != 5 {
+		t.Fatalf("NewItemsCount = %d, want 5", res.NewItemsCount)
+	}
+
+	items, err := st.ListItems(ctx, store.StoreListItemsParams{FeedID: feed.ID, Limit: 10, IsBlocked: false})
+	if err != nil {
+		t.Fatalf("failed to list items: %v", err)
+	}
+	if len(items) != 5 {
+		t.Fatalf("expected 5 items, got %d", len(items))
+	}
+}
+
+func TestWriteQueueServiceCommitsEarlierChunkBeforeLaterChunkFails(t *testing.T) {
+	st := setupTestStore(t)
+	ctx := t.Context()
+
+	feed, err := st.CreateFeed(ctx, store.CreateFeedParams{ID: "f-chunk-err", Url: "https://example.com/chunk-err.xml"})
+	if err != nil {
+		t.Fatalf("failed to create feed: %v", err)
+	}
+
+	s := NewWriteQueueService(st, WriteQueueConfig{
+		MaxBatchSize:  10,
+		FlushInterval: 100 * time.Millisecond,
+		MaxItemsPerTx: 2,
+	}, slog.Default())
+
+	invalidPublishedAt := "not-a-timestamp"
+	resultChan := make(chan SaveItemsResult, 1)
+	job := &SaveItemsJob{
+		Items: []store.SaveFetchedItemParams{
+			{FeedID: feed.ID, Url: "https://example.com/ok-1", Title: new("OK1")},
+			{FeedID: feed.ID, Url: "https://example.com/ok-2", Title: new("OK2")},
+			{FeedID: feed.ID, Url: "https://example.com/bad-3", PublishedAt: &invalidPublishedAt},
+		},
+		ResultChan: resultChan,
+	}
+
+	s.flush(ctx, []WriteQueueJob{job})
+
+	res := <-resultChan
+	if res.Error == nil {
+		t.Fatalf("expected error from invalid item in second chunk, got nil")
+	}
+
+	// First chunk (2 items) must have been committed in its own transaction before chunk 2 failed.
+	items, err := st.ListItems(ctx, store.StoreListItemsParams{FeedID: feed.ID, Limit: 10, IsBlocked: false})
+	if err != nil {
+		t.Fatalf("failed to list items: %v", err)
+	}
+	if len(items) != 2 {
+		t.Fatalf("expected first chunk (2 items) to remain committed, got %d", len(items))
+	}
+}
+
+func TestWriteQueueServiceIsolatesSeparateSaveItemsJobs(t *testing.T) {
+	st := setupTestStore(t)
+	ctx := t.Context()
+
+	feed, err := st.CreateFeed(ctx, store.CreateFeedParams{ID: "f-iso", Url: "https://example.com/iso.xml"})
+	if err != nil {
+		t.Fatalf("failed to create feed: %v", err)
+	}
+
+	s := NewWriteQueueService(st, WriteQueueConfig{
+		MaxBatchSize:  10,
+		FlushInterval: 100 * time.Millisecond,
+		MaxItemsPerTx: 10,
+	}, slog.Default())
+
+	invalidPublishedAt := "not-a-timestamp"
+	badResult := make(chan SaveItemsResult, 1)
+	goodResult := make(chan SaveItemsResult, 1)
+
+	s.flush(ctx, []WriteQueueJob{
+		&SaveItemsJob{
+			Items: []store.SaveFetchedItemParams{
+				{FeedID: feed.ID, Url: "https://example.com/bad", PublishedAt: &invalidPublishedAt},
+			},
+			ResultChan: badResult,
+		},
+		&SaveItemsJob{
+			Items: []store.SaveFetchedItemParams{
+				{FeedID: feed.ID, Url: "https://example.com/good", Title: new("Good")},
+			},
+			ResultChan: goodResult,
+		},
+	})
+
+	if res := <-badResult; res.Error == nil {
+		t.Fatalf("expected error for invalid job, got nil")
+	}
+	if res := <-goodResult; res.Error != nil || res.NewItemsCount != 1 {
+		t.Fatalf("expected good job to succeed with 1 item, got %+v", res)
+	}
+
+	items, err := st.ListItems(ctx, store.StoreListItemsParams{FeedID: feed.ID, Limit: 10, IsBlocked: false})
+	if err != nil {
+		t.Fatalf("failed to list items: %v", err)
+	}
+	if len(items) != 1 {
+		t.Fatalf("expected 1 saved item from good job, got %d", len(items))
+	}
+}

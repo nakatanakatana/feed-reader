@@ -7,9 +7,8 @@ import { PwaBadge } from "../components/PwaBadge";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { LoadingState } from "../components/ui/LoadingState";
 import {
-  feedTagsQueryOptions,
+  countUnreadItems,
   getItemsQueryOptions,
-  getItemsWithReadState,
   itemReadQueryOptions,
 } from "../lib/db";
 
@@ -28,17 +27,10 @@ export const Route = createRootRoute({
 function RootComponent() {
   const itemsQuery = useQuery(() => getItemsQueryOptions(false, "30d"));
   const readsQuery = useQuery(() => itemReadQueryOptions);
-  const feedTagsQuery = useQuery(() => feedTagsQueryOptions);
 
-  const unreadItemsCount = createMemo(() => {
-    const unreadList = getItemsWithReadState(
-      itemsQuery.data ?? [],
-      readsQuery.data ?? [],
-      feedTagsQuery.data ?? [],
-      { unreadOnly: true },
-    );
-    return unreadList.length;
-  });
+  const unreadItemsCount = createMemo(() =>
+    countUnreadItems(itemsQuery.data ?? [], readsQuery.data ?? []),
+  );
 
   const headerStyle = css({
     paddingX: "4",

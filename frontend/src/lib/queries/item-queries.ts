@@ -21,11 +21,12 @@ const isMergedItemEqual = (
   isRead: boolean,
 ): boolean => {
   if (cached.isRead !== isRead) return false;
-  const itemKeys = Object.keys(item).filter((k) => k !== "isRead");
-  const cachedKeys = Object.keys(cached).filter((k) => k !== "isRead");
-  if (itemKeys.length !== cachedKeys.length) return false;
-  for (const key of itemKeys) {
-    if (key === "isRead") continue;
+
+  let itemKeyCount = 0;
+  for (const key in item) {
+    if (!Object.hasOwn(item, key) || key === "isRead") continue;
+    itemKeyCount++;
+    if (!Object.hasOwn(cached, key)) return false;
     const cachedVal = Reflect.get(cached, key);
     const itemVal = Reflect.get(item, key);
     if (cachedVal instanceof Date && itemVal instanceof Date) {
@@ -36,18 +37,19 @@ const isMergedItemEqual = (
       return false;
     }
   }
-  return true;
+
+  let cachedKeyCount = 0;
+  for (const key in cached) {
+    if (!Object.hasOwn(cached, key) || key === "isRead") continue;
+    cachedKeyCount++;
+  }
+  return itemKeyCount === cachedKeyCount;
 };
 
-export const getItemsWithReadState = (
-  itemsList: ListItem[],
-  readsList: ItemRead[],
-  feedTagsList: FeedTag[],
-  options: { tagId?: string; itemId?: string; unreadOnly?: boolean } = {},
-): MergedItem[] => {
-  if (itemsList.length === 0) return [];
+export const sortListItems = <T extends ListItem>(itemsList: T[]): T[] => {
+  if (itemsList.length <= 1) return [...itemsList];
 
-  const sortedItems = [...itemsList].sort((a, b) => {
+  return [...itemsList].sort((a, b) => {
     const timeA = a.publishedAt?.getTime() ?? Number.MAX_SAFE_INTEGER;
     const timeB = b.publishedAt?.getTime() ?? Number.MAX_SAFE_INTEGER;
     if (timeA !== timeB) return timeA - timeB;
@@ -56,48 +58,112 @@ export const getItemsWithReadState = (
     const createB = b.createdAt?.getTime() ?? 0;
     return createA - createB;
   });
+};
 
+export const filterItemsByTag = <T extends { feedId: string }>(
+  itemsList: T[],
+  feedTagsList: FeedTag[],
+  tagId: string | undefined,
+): T[] => {
+  if (!tagId) return itemsList;
+
+  const feedIdsWithTag = new Set<string>();
+  for (const ft of feedTagsList) {
+    if (ft.tagId === tagId) {
+      feedIdsWithTag.add(ft.feedId);
+    }
+  }
+  return itemsList.filter((item) => feedIdsWithTag.has(item.feedId));
+};
+
+const buildReadMap = (readsList: ItemRead[]): Map<string, boolean> => {
   const readMap = new Map<string, boolean>();
   for (const r of readsList) {
     readMap.set(r.id, r.isRead);
   }
+  return readMap;
+};
 
-  let result: MergedItem[] = sortedItems.map((item) => {
+export const getUnreadItems = <T extends Pick<ListItem, "id" | "isRead">>(
+  itemsList: T[],
+  readsList: ItemRead[],
+): T[] => {
+  if (itemsList.length === 0) return [];
+  const readMap = buildReadMap(readsList);
+  const unread: T[] = [];
+  for (const item of itemsList) {
     const isRead = readMap.get(item.id) ?? item.isRead;
-    const cached = mergedItemCache.get(item);
-    if (cached && isMergedItemEqual(cached, item, isRead)) {
-      return cached;
+    if (!isRead) {
+      unread.push(item);
     }
-    const merged: MergedItem = { ...item, isRead };
-    mergedItemCache.set(item, merged);
-    return merged;
-  });
+  }
+  return unread;
+};
+
+export const countUnreadItems = (
+  itemsList: Pick<ListItem, "id" | "isRead">[],
+  readsList: ItemRead[],
+): number => {
+  if (itemsList.length === 0) return 0;
+  const readMap = buildReadMap(readsList);
+  let count = 0;
+  for (const item of itemsList) {
+    const isRead = readMap.get(item.id) ?? item.isRead;
+    if (!isRead) {
+      count++;
+    }
+  }
+  return count;
+};
+
+export const getItemsWithReadState = (
+  itemsList: ListItem[],
+  readsList: ItemRead[],
+  feedTagsList: FeedTag[],
+  options: {
+    tagId?: string;
+    itemId?: string;
+    unreadOnly?: boolean;
+    preSorted?: boolean;
+  } = {},
+): MergedItem[] => {
+  if (itemsList.length === 0) return [];
+
+  let candidates = options.preSorted ? itemsList : sortListItems(itemsList);
 
   if (options.itemId) {
-    result = result.filter((item) => item.id === options.itemId);
+    candidates = candidates.filter((item) => item.id === options.itemId);
   }
 
   if (options.tagId) {
-    const feedIdsWithTag = new Set(
-      feedTagsList
-        .filter((ft) => ft.tagId === options.tagId)
-        .map((ft) => ft.feedId),
-    );
-    result = result.filter((item) => feedIdsWithTag.has(item.feedId));
+    candidates = filterItemsByTag(candidates, feedTagsList, options.tagId);
   }
 
-  if (options.unreadOnly) {
-    result = result.filter((item) => !item.isRead);
+  const readMap = buildReadMap(readsList);
+  const result: MergedItem[] = [];
+
+  for (const item of candidates) {
+    const isRead = readMap.get(item.id) ?? item.isRead;
+    if (options.unreadOnly && isRead) continue;
+
+    const cached = mergedItemCache.get(item);
+    if (cached && isMergedItemEqual(cached, item, isRead)) {
+      result.push(cached);
+      continue;
+    }
+    const merged: MergedItem = { ...item, isRead };
+    mergedItemCache.set(item, merged);
+    result.push(merged);
   }
 
   return result;
 };
 
 /** Items visible in ItemList and eligible for modal prev/next navigation. */
-export const filterVisibleListItems = (
-  items: MergedItem[],
+export const filterVisibleListItems = <T extends { id: string }>(
+  items: T[],
   transientRemovedIds: Record<string, boolean>,
-): MergedItem[] => items.filter((item) => !transientRemovedIds[item.id]);
+): T[] => items.filter((item) => !transientRemovedIds[item.id]);
 
 export const getTagUnreadCounts = (
   tagsList: Tag[],
@@ -128,6 +194,8 @@ export const getTagUnreadCounts = (
   });
 };
 
-export const getTotalUnreadCount = (unreadItemsList: MergedItem[]): bigint => {
+export const getTotalUnreadCount = (
+  unreadItemsList: readonly unknown[],
+): bigint => {
   return BigInt(unreadItemsList.length);
 };
