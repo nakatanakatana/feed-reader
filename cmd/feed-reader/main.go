@@ -94,7 +94,8 @@ func main() {
 
 	// 4. Initialize Fetcher components
 	fetcher := NewGofeedFetcher(s, writeQueue)
-	fetchService := NewFetcherService(s, fetcher, pool, writeQueue, logger, cfg.FetchInterval)
+	fetchService := NewFetcherService(s, fetcher, pool, writeQueue, logger, cfg.FetchInterval).
+		WithEmbedResolver(NewDefaultEmbedResolver())
 
 	opmlImporter := NewOPMLImporter(s, fetcher, logger, nil)
 

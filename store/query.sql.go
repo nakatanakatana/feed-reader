@@ -1053,6 +1053,36 @@ func (q *Queries) GetItemBlockRuleByValue(ctx context.Context, arg GetItemBlockR
 	return i, err
 }
 
+const getItemEmbed = `-- name: GetItemEmbed :one
+SELECT
+  item_id,
+  provider,
+  embed_url,
+  width,
+  height,
+  created_at,
+  updated_at
+FROM
+  item_embeds
+WHERE
+  item_id = ?
+`
+
+func (q *Queries) GetItemEmbed(ctx context.Context, itemID string) (ItemEmbed, error) {
+	row := q.db.QueryRowContext(ctx, getItemEmbed, itemID)
+	var i ItemEmbed
+	err := row.Scan(
+		&i.ItemID,
+		&i.Provider,
+		&i.EmbedUrl,
+		&i.Width,
+		&i.Height,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const getTagByName = `-- name: GetTagByName :one
 SELECT
   id, name, created_at, updated_at
@@ -1123,6 +1153,17 @@ func (q *Queries) GetURLParsingRuleByDomain(ctx context.Context, arg GetURLParsi
 		&i.UpdatedAt,
 	)
 	return i, err
+}
+
+const itemExistsByURL = `-- name: ItemExistsByURL :one
+SELECT EXISTS(SELECT 1 FROM items WHERE url = ?) AS exists_flag
+`
+
+func (q *Queries) ItemExistsByURL(ctx context.Context, url string) (bool, error) {
+	row := q.db.QueryRowContext(ctx, itemExistsByURL, url)
+	var exists_flag bool
+	err := row.Scan(&exists_flag)
+	return exists_flag, err
 }
 
 const listActiveIgnoreWindowsForFeed = `-- name: ListActiveIgnoreWindowsForFeed :many
@@ -2468,4 +2509,41 @@ func (q *Queries) UpsertFeedFetcher(ctx context.Context, arg UpsertFeedFetcherPa
 		&i.UpdatedAt,
 	)
 	return i, err
+}
+
+const upsertItemEmbed = `-- name: UpsertItemEmbed :exec
+INSERT INTO item_embeds (
+  item_id,
+  provider,
+  embed_url,
+  width,
+  height
+) VALUES (
+  ?, ?, ?, ?, ?
+)
+ON CONFLICT(item_id) DO UPDATE SET
+  provider = excluded.provider,
+  embed_url = excluded.embed_url,
+  width = excluded.width,
+  height = excluded.height,
+  updated_at = (strftime('%FT%TZ', 'now'))
+`
+
+type UpsertItemEmbedParams struct {
+	ItemID   string `json:"item_id"`
+	Provider string `json:"provider"`
+	EmbedUrl string `json:"embed_url"`
+	Width    *int64 `json:"width"`
+	Height   *int64 `json:"height"`
+}
+
+func (q *Queries) UpsertItemEmbed(ctx context.Context, arg UpsertItemEmbedParams) error {
+	_, err := q.db.ExecContext(ctx, upsertItemEmbed,
+		arg.ItemID,
+		arg.Provider,
+		arg.EmbedUrl,
+		arg.Width,
+		arg.Height,
+	)
+	return err
 }

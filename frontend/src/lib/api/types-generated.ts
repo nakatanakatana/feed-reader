@@ -172,6 +172,23 @@ export type ItemFeed = {
   title: string;
 };
 
+export type ItemEmbed = {
+  provider: string;
+  embedUrl: string;
+  /**
+   * @description
+   * Format: `int32`
+   * @type integer | undefined
+   */
+  width?: number;
+  /**
+   * @description
+   * Format: `int32`
+   * @type integer | undefined
+   */
+  height?: number;
+};
+
 export type Item = {
   id: string;
   url: string;
@@ -190,6 +207,7 @@ export type Item = {
   imageUrl: string;
   categories: string;
   feeds?: ItemFeed[];
+  embed?: ItemEmbed;
   /**
    * @description
    * Format: `date-time`

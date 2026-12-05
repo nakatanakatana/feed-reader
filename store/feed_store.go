@@ -198,6 +198,13 @@ func (s *Store) WithTransaction(ctx context.Context, fn func(q *Queries) error) 
 	})
 }
 
+type ItemEmbedInput struct {
+	Provider string
+	EmbedURL string
+	Width    *int64
+	Height   *int64
+}
+
 type SaveFetchedItemParams struct {
 	FeedID      string
 	Url         string
@@ -209,6 +216,7 @@ type SaveFetchedItemParams struct {
 	Content     *string
 	ImageUrl    *string
 	Categories  *string
+	Embed       *ItemEmbedInput
 }
 
 func ValidateSaveFetchedItemParams(params SaveFetchedItemParams) error {
@@ -263,6 +271,20 @@ func (s *Store) SaveFetchedItem(ctx context.Context, params SaveFetchedItemParam
 		err = qtx.CreateItemRead(ctx, item.ID)
 		if err != nil {
 			return fmt.Errorf("failed to initialize read status: %w", err)
+		}
+
+		// 3.5. Save Embed metadata if present
+		if params.Embed != nil {
+			err = qtx.UpsertItemEmbed(ctx, UpsertItemEmbedParams{
+				ItemID:   item.ID,
+				Provider: params.Embed.Provider,
+				EmbedUrl: params.Embed.EmbedURL,
+				Width:    params.Embed.Width,
+				Height:   params.Embed.Height,
+			})
+			if err != nil {
+				return fmt.Errorf("failed to upsert item embed: %w", err)
+			}
 		}
 
 		// 4. Check for blocking rules

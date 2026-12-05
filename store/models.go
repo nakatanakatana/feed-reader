@@ -92,6 +92,16 @@ type ItemBlockRule struct {
 	UpdatedAt string `json:"updated_at"`
 }
 
+type ItemEmbed struct {
+	ItemID    string `json:"item_id"`
+	Provider  string `json:"provider"`
+	EmbedUrl  string `json:"embed_url"`
+	Width     *int64 `json:"width"`
+	Height    *int64 `json:"height"`
+	CreatedAt string `json:"created_at"`
+	UpdatedAt string `json:"updated_at"`
+}
+
 type ItemRead struct {
 	ItemID    string  `json:"item_id"`
 	IsRead    int64   `json:"is_read"`

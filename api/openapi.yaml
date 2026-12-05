@@ -1006,6 +1006,8 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ItemFeed'
+        embed:
+          $ref: '#/components/schemas/ItemEmbed'
         createdAt:
           type: string
           format: date-time
@@ -1024,6 +1026,22 @@ components:
           type: string
         domain:
           type: string
+    ItemEmbed:
+      type: object
+      required:
+        - provider
+        - embedUrl
+      properties:
+        provider:
+          type: string
+        embedUrl:
+          type: string
+        width:
+          type: integer
+          format: int32
+        height:
+          type: integer
+          format: int32
     ItemFeed:
       type: object
       required:

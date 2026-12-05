@@ -158,3 +158,14 @@ CREATE TABLE tag_ignore_windows (
 CREATE INDEX idx_feed_ignore_windows_ignore_window_id ON feed_ignore_windows(ignore_window_id);
 CREATE INDEX idx_tag_ignore_windows_ignore_window_id ON tag_ignore_windows(ignore_window_id);
 
+CREATE TABLE item_embeds (
+  item_id    TEXT PRIMARY KEY,
+  provider   TEXT NOT NULL,
+  embed_url  TEXT NOT NULL,
+  width      INTEGER,
+  height     INTEGER,
+  created_at TEXT NOT NULL DEFAULT (strftime('%FT%TZ', 'now')),
+  updated_at TEXT NOT NULL DEFAULT (strftime('%FT%TZ', 'now')),
+  FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
+);
+
