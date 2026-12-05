@@ -1,5 +1,20 @@
 # Changelog
 
+## [v0.29.1](https://github.com/nakatanakatana/feed-reader/compare/v0.29.0...v0.29.1) - 2026-12-05
+
+### Maintenance & Others
+- fix(deps): update dependency @tanstack/router-plugin to v1.170.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1360
+- fix(deps): update module github.com/benbjohnson/litestream to v0.5.19 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1362
+- chore(deps): update dependency oxlint to v1.96.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1364
+- chore(deps): update dependency bufbuild/buf to v1.76.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1365
+- fix(deps): update opentelemetry-go monorepo to v1.48.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1366
+- chore(deps): update dependency goreleaser/goreleaser to v2.20.4 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1367
+- chore(deps): update dependency playwright to v1.65.2 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1370
+- chore(deps): update dependency vite to v8.4.1 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1371
+- fix(deps): update module github.com/mmcdole/gofeed to v1.6.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1372
+- perf(fetcher): serialize feed_fetcher writes via WriteQueueService by @nakatanakatana in https://github.com/nakatanakatana/feed-reader/pull/1368
+- chore(deps): update node.js to 454d0b0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1369
+
 ## [v0.29.0](https://github.com/nakatanakatana/feed-reader/compare/v0.28.1...v0.29.0) - 2026-12-01
 
 ### Maintenance & Others
