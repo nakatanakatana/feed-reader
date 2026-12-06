@@ -1,5 +1,17 @@
 # Changelog
 
+## [v0.30.0](https://github.com/nakatanakatana/feed-reader/compare/v0.29.1...v0.30.0) - 2026-12-06
+
+### Maintenance & Others
+- perf: reduce item detail next-item navigation latency by @nakatanakatana in https://github.com/nakatanakatana/feed-reader/pull/1374
+- feat(embed): embed Speaker Deck slides in ItemDetailModal by @nakatanakatana in https://github.com/nakatanakatana/feed-reader/pull/1373
+- fix(deps): update module github.com/oapi-codegen/runtime to v1.10.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1376
+- fix(write-queue): fix compile error in executeSaveItemsChunk by @nakatanakatana in https://github.com/nakatanakatana/feed-reader/pull/1378
+- chore(deps): update dependency oxfmt to ^0.81.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1363
+- fix(deps): update module go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp to v0.73.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1377
+- chore(deps): update kubb to v6 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1282
+- feat(tekton): trigger preview deploy for tagpr pull requests by @nakatanakatana in https://github.com/nakatanakatana/feed-reader/pull/1379
+
 ## [v0.29.1](https://github.com/nakatanakatana/feed-reader/compare/v0.29.0...v0.29.1) - 2026-12-05
 
 ### Maintenance & Others
