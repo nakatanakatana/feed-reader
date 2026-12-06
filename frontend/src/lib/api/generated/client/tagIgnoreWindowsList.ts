@@ -8,29 +8,31 @@ import type {
   TagIgnoreWindowsListOptions,
   TagIgnoreWindowsListResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /tag-ignore-windows}
+ * `GET /tag-ignore-windows`
  */
 export function tagIgnoreWindowsList<ThrowOnError extends boolean = true>(
   options: Options<TagIgnoreWindowsListOptions, ThrowOnError> = {},
 ): Promise<UnwrappedResult<TagIgnoreWindowsListResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<TagIgnoreWindowsListResponses, ThrowOnError>({
       method: "GET",
       url: "/tag-ignore-windows",
+      ...config,
       styles: {
+        ...config.styles,
         query: {
           tagId: { explode: false },
           ignoreWindowId: { explode: false },
+          ...config.styles?.query,
         },
       },
-      ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<TagIgnoreWindowsListResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

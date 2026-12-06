@@ -46,13 +46,11 @@ export type Tag = {
   /**
    * @description
    * Format: `date-time`
-   * @type string
    */
   createdAt: string;
   /**
    * @description
    * Format: `date-time`
-   * @type string
    */
   updatedAt: string;
   unreadCount: string;
@@ -67,25 +65,21 @@ export type Feed = {
   /**
    * @description
    * Format: `date-time`
-   * @type string | undefined
    */
   lastFetchedAt?: string;
   /**
    * @description
    * Format: `date-time`
-   * @type string | undefined
    */
   nextFetchAt?: string;
   /**
    * @description
    * Format: `date-time`
-   * @type string
    */
   createdAt: string;
   /**
    * @description
    * Format: `date-time`
-   * @type string
    */
   updatedAt: string;
   tags: Tag[];
@@ -114,13 +108,11 @@ export type IgnoreWindow = {
   /**
    * @description
    * Format: `date-time`
-   * @type string
    */
   createdAt: string;
   /**
    * @description
    * Format: `date-time`
-   * @type string
    */
   updatedAt: string;
 };
@@ -151,7 +143,6 @@ export type FeedFetchStatus = {
   /**
    * @description
    * Format: `int32`
-   * @type integer
    */
   newItemsCount: number;
   errorMessage?: string;
@@ -178,13 +169,11 @@ export type ItemEmbed = {
   /**
    * @description
    * Format: `int32`
-   * @type integer | undefined
    */
   width?: number;
   /**
    * @description
    * Format: `int32`
-   * @type integer | undefined
    */
   height?: number;
 };
@@ -197,7 +186,6 @@ export type Item = {
   /**
    * @description
    * Format: `date-time`
-   * @type string | undefined
    */
   publishedAt?: string;
   feedId: string;
@@ -211,7 +199,6 @@ export type Item = {
   /**
    * @description
    * Format: `date-time`
-   * @type string
    */
   createdAt: string;
 };
@@ -233,19 +220,16 @@ export type ImportOpmlResponse = {
   /**
    * @description
    * Format: `int32`
-   * @type integer
    */
   total: number;
   /**
    * @description
    * Format: `int32`
-   * @type integer
    */
   success: number;
   /**
    * @description
    * Format: `int32`
-   * @type integer
    */
   skipped: number;
   failedFeeds: ImportFailedFeed[];
@@ -264,7 +248,6 @@ export type ItemRead = {
   /**
    * @description
    * Format: `date-time`
-   * @type string
    */
   updatedAt: string;
 };
@@ -797,13 +780,11 @@ export type ItemReadsListQuery = {
   /**
    * @description
    * Format: `date-time`
-   * @type string | undefined
    */
   since?: string;
   /**
    * @description
    * Format: `int32`
-   * @type integer | undefined
    */
   pageSize?: number;
   pageToken?: string;
@@ -837,13 +818,11 @@ export type ItemsListQuery = {
   /**
    * @description
    * Format: `date-time`
-   * @type string | undefined
    */
   since?: string;
   /**
    * @description
    * Format: `int32`
-   * @type integer | undefined
    */
   pageSize?: number;
   pageToken?: string;

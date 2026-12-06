@@ -1,6 +1,5 @@
 /**
- * A Standard Schema-compatible validator: a minimal duck-type covering Zod v3/v4, valibot, and
- * arktype schemas. Only the `~standard.validate` method is required at runtime.
+ * A Standard Schema validator, such as a Zod, Valibot, or ArkType schema.
  */
 export type StandardSchemaValidator<TOutput = unknown> = {
   readonly "~standard": {
@@ -10,50 +9,55 @@ export type StandardSchemaValidator<TOutput = unknown> = {
   };
 };
 
-/**
- * The two possible outcomes of a Standard Schema `validate` call. A successful result carries
- * `value`; a failed result carries `issues`.
- */
 export type StandardSchemaResult<TOutput> =
   | { readonly value: TOutput; readonly issues?: undefined }
   | { readonly issues: ReadonlyArray<StandardSchemaIssue> };
 
-/**
- * One validation issue from a Standard Schema `validate` call.
- */
 export type StandardSchemaIssue = {
   readonly message?: string;
-  readonly path?: ReadonlyArray<PropertyKey | { readonly key: PropertyKey }>;
+  readonly path?:
+    | ReadonlyArray<PropertyKey | { readonly key: PropertyKey }>
+    | undefined;
 };
 
 /**
- * Thrown by `validateStandardSchema` when validation fails. Carries the raw `issues` array from
- * the schema's `validate` result so callers receive a uniform error shape regardless of which
- * schema library is in use.
+ * Thrown when validation fails, with the schema's `issues`. A failure inside a call also carries where it happened:
+ * `direction`, `source`, `method`, and `status`. So `error.status` still tells a 404 from a 500 when an error body
+ * does not match its schema.
  */
-export class ParseError extends Error {
+export class ValidationError extends Error {
   readonly issues: ReadonlyArray<StandardSchemaIssue>;
+  // Declared, so a field that is never set is not an own property and `'status' in error` stays false.
+  declare direction?: ValidationErrorContext["direction"];
+  declare source?: ValidationErrorContext["source"];
+  declare method?: string;
+  declare status?: number;
+  // Declared here and set below, since the `cause` constructor option needs the ES2022 library.
+  declare readonly cause?: unknown;
 
   constructor({
     issues,
     message,
+    cause,
   }: {
     issues: ReadonlyArray<StandardSchemaIssue>;
     message?: string;
+    cause?: unknown;
   }) {
     super(message ?? "Validation failed");
-    this.name = "ParseError";
+    this.name = "ValidationError";
     this.issues = issues;
+    if (cause !== undefined) this.cause = cause;
   }
 }
 
+/** @deprecated Use `ValidationError`. */
+export const ParseError: typeof ValidationError = ValidationError;
+/** @deprecated Use `ValidationError`. */
+export type ParseError = ValidationError;
+
 /**
- * Validates `value` against a Standard Schema-compatible `schema`. Returns the parsed output on
- * success; throws `ParseError` with the schema's `issues` on failure. Handles both sync and async
- * `validate` implementations transparently.
- *
- * @example
- * const pet = await validateStandardSchema(PetSchema, rawData)
+ * Returns the parsed value, or throws a `ValidationError` with the schema's `issues`.
  */
 export async function validateStandardSchema<TOutput>(
   schema: StandardSchemaValidator<TOutput>,
@@ -61,19 +65,14 @@ export async function validateStandardSchema<TOutput>(
 ): Promise<TOutput> {
   const result = await schema["~standard"].validate(value);
   if (result.issues) {
-    throw new ParseError({ issues: result.issues });
+    throw new ValidationError({ issues: result.issues });
   }
   return (result as { value: TOutput }).value;
 }
 
 /**
- * Wraps an object schema so its keys match case-insensitively.
- * Keys the schema does not declare pass through untouched.
- * The declared keys are validated with `schema` under their declared names.
- * Every key, and every issue path, keeps the casing the caller used.
+ * Wraps an object schema so its keys match in any letter case. `entries` are the keys the schema declares.
  *
- * @param schema Standard Schema-compatible object schema.
- * @param entries The record of keys the passed object schema validates.
  * @example
  * ```ts
  * validator: { headers: toHeadersStandardSchema(putEventHeadersSchema, putEventHeadersSchema.shape) }
@@ -139,28 +138,27 @@ export function toHeadersStandardSchema(
 }
 
 /**
- * Identifies the value and request that failed validation in `onValidationError`.
+ * Which value and request failed validation.
  */
 export type ValidationErrorContext = {
   value: unknown;
   direction: "request" | "response" | "error";
-  source: "body" | "path" | "query" | "headers";
-  method?: string;
-  url?: string;
-  status?: number;
+  source: "body" | "path" | "query" | "headers" | "cookies";
+  method?: string | undefined;
+  url?: string | undefined;
+  status?: number | undefined;
 };
 
 /**
- * Return `{ value }` to substitute a failed value, including `undefined`. Returning nothing rethrows the `ParseError`.
+ * Return `{ value }` to use instead of a failed value. Return nothing to rethrow the `ValidationError`.
  */
 export type ValidationErrorHandler = (
-  error: ParseError,
+  error: ValidationError,
   context: ValidationErrorContext,
 ) => { value: unknown } | void | Promise<{ value: unknown } | void>;
 
 /**
- * Turns generated validation on or off. `false` skips every validator, an object skips only the directions set to `false`:
- * `request` is the body, `params` are path, query, and header params, `response` and `error` are the response bodies.
+ * Turns generated validation on or off, for every direction or per direction.
  * @default true
  */
 export type ValidateOption =
@@ -181,9 +179,6 @@ export function isValidationEnabled(
     : validate !== false;
 }
 
-/**
- * Runs a validator when there is one, handing a `ParseError` to `onValidationError` first, which may substitute the value.
- */
 export async function runValidator<T>({
   validator,
   value,
@@ -199,7 +194,13 @@ export async function runValidator<T>({
   try {
     return await validateStandardSchema(validator, value);
   } catch (error) {
-    if (!onValidationError || !(error instanceof ParseError)) throw error;
+    if (!(error instanceof ValidationError)) throw error;
+    // The URL stays off the error, so secrets in its query do not reach logs.
+    error.direction = context.direction;
+    error.source = context.source;
+    if (context.method !== undefined) error.method = context.method;
+    if (context.status !== undefined) error.status = context.status;
+    if (!onValidationError) throw error;
     const handled = await onValidationError(error, { ...context, value });
     if (!handled) throw error;
     return handled.value as T;

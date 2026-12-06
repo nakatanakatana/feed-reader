@@ -8,23 +8,23 @@ import type {
   IgnoreWindowsListOptions,
   IgnoreWindowsListResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /ignore-windows}
+ * `GET /ignore-windows`
  */
 export function ignoreWindowsList<ThrowOnError extends boolean = true>(
   options: Options<IgnoreWindowsListOptions, ThrowOnError> = {},
 ): Promise<UnwrappedResult<IgnoreWindowsListResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<IgnoreWindowsListResponses, ThrowOnError>({
       method: "GET",
       url: "/ignore-windows",
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<IgnoreWindowsListResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

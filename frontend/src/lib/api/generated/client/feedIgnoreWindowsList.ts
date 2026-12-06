@@ -8,29 +8,31 @@ import type {
   FeedIgnoreWindowsListOptions,
   FeedIgnoreWindowsListResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /feed-ignore-windows}
+ * `GET /feed-ignore-windows`
  */
 export function feedIgnoreWindowsList<ThrowOnError extends boolean = true>(
   options: Options<FeedIgnoreWindowsListOptions, ThrowOnError> = {},
 ): Promise<UnwrappedResult<FeedIgnoreWindowsListResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<FeedIgnoreWindowsListResponses, ThrowOnError>({
       method: "GET",
       url: "/feed-ignore-windows",
+      ...config,
       styles: {
+        ...config.styles,
         query: {
           feedId: { explode: false },
           ignoreWindowId: { explode: false },
+          ...config.styles?.query,
         },
       },
-      ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<FeedIgnoreWindowsListResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

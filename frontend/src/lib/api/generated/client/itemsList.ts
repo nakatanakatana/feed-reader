@@ -8,21 +8,23 @@ import type {
   ItemsListOptions,
   ItemsListResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /items}
+ * `GET /items`
  */
 export function itemsList<ThrowOnError extends boolean = true>(
   options: Options<ItemsListOptions, ThrowOnError> = {},
 ): Promise<UnwrappedResult<ItemsListResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<ItemsListResponses, ThrowOnError>({
       method: "GET",
       url: "/items",
+      ...config,
       styles: {
+        ...config.styles,
         query: {
           feedId: { explode: false },
           isRead: { explode: false },
@@ -30,11 +32,11 @@ export function itemsList<ThrowOnError extends boolean = true>(
           since: { explode: false },
           pageSize: { explode: false },
           pageToken: { explode: false },
+          ...config.styles?.query,
         },
       },
-      ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<ItemsListResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

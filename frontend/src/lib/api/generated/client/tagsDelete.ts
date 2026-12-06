@@ -8,23 +8,23 @@ import type {
   TagsDeleteOptions,
   TagsDeleteResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /tags/:id}
+ * `DELETE /tags/{id}`
  */
 export function tagsDelete<ThrowOnError extends boolean = true>(
   options: Options<TagsDeleteOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<TagsDeleteResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<TagsDeleteResponses, ThrowOnError>({
       method: "DELETE",
       url: "/tags/{id}",
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<TagsDeleteResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

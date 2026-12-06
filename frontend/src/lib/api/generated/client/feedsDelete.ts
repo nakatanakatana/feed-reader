@@ -8,23 +8,23 @@ import type {
   FeedsDeleteOptions,
   FeedsDeleteResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /feeds/:id}
+ * `DELETE /feeds/{id}`
  */
 export function feedsDelete<ThrowOnError extends boolean = true>(
   options: Options<FeedsDeleteOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<FeedsDeleteResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<FeedsDeleteResponses, ThrowOnError>({
       method: "DELETE",
       url: "/feeds/{id}",
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<FeedsDeleteResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

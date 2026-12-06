@@ -8,23 +8,23 @@ import type {
   IgnoreWindowsDeleteOptions,
   IgnoreWindowsDeleteResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /ignore-windows/:id}
+ * `DELETE /ignore-windows/{id}`
  */
 export function ignoreWindowsDelete<ThrowOnError extends boolean = true>(
   options: Options<IgnoreWindowsDeleteOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<IgnoreWindowsDeleteResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<IgnoreWindowsDeleteResponses, ThrowOnError>({
       method: "DELETE",
       url: "/ignore-windows/{id}",
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<IgnoreWindowsDeleteResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

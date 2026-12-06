@@ -8,24 +8,24 @@ import type {
   FeedIgnoreWindowsManageOptions,
   FeedIgnoreWindowsManageResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /feed-ignore-windows/manage}
+ * `POST /feed-ignore-windows/manage`
  */
 export function feedIgnoreWindowsManage<ThrowOnError extends boolean = true>(
   options: Options<FeedIgnoreWindowsManageOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<FeedIgnoreWindowsManageResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<FeedIgnoreWindowsManageResponses, ThrowOnError>({
       method: "POST",
       url: "/feed-ignore-windows/manage",
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<FeedIgnoreWindowsManageResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

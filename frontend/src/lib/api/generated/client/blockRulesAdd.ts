@@ -8,24 +8,24 @@ import type {
   BlockRulesAddOptions,
   BlockRulesAddResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /block-rules}
+ * `POST /block-rules`
  */
 export function blockRulesAdd<ThrowOnError extends boolean = true>(
   options: Options<BlockRulesAddOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<BlockRulesAddResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<BlockRulesAddResponses, ThrowOnError>({
       method: "POST",
       url: "/block-rules",
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<BlockRulesAddResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

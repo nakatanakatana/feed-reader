@@ -8,24 +8,24 @@ import type {
   URLRulesAddOptions,
   URLRulesAddResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /url-rules}
+ * `POST /url-rules`
  */
 export function URLRulesAdd<ThrowOnError extends boolean = true>(
   options: Options<URLRulesAddOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<URLRulesAddResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<URLRulesAddResponses, ThrowOnError>({
       method: "POST",
       url: "/url-rules",
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<URLRulesAddResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

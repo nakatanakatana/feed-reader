@@ -8,24 +8,24 @@ import type {
   IgnoreWindowsUpdateOptions,
   IgnoreWindowsUpdateResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /ignore-windows/:id}
+ * `PUT /ignore-windows/{id}`
  */
 export function ignoreWindowsUpdate<ThrowOnError extends boolean = true>(
   options: Options<IgnoreWindowsUpdateOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<IgnoreWindowsUpdateResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<IgnoreWindowsUpdateResponses, ThrowOnError>({
       method: "PUT",
       url: "/ignore-windows/{id}",
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<IgnoreWindowsUpdateResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

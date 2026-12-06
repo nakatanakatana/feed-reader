@@ -8,24 +8,24 @@ import type {
   IgnoreWindowsCreateOptions,
   IgnoreWindowsCreateResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /ignore-windows}
+ * `POST /ignore-windows`
  */
 export function ignoreWindowsCreate<ThrowOnError extends boolean = true>(
   options: Options<IgnoreWindowsCreateOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<IgnoreWindowsCreateResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<IgnoreWindowsCreateResponses, ThrowOnError>({
       method: "POST",
       url: "/ignore-windows",
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<IgnoreWindowsCreateResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }
