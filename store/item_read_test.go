@@ -64,20 +64,20 @@ func TestStore_ListItemRead(t *testing.T) {
 	})
 
 	t.Run("Filter by updated_after", func(t *testing.T) {
-		rows, err := s.ListItemRead(ctx, store.ListItemReadParams{UpdatedAfter: t1, Limit: 10})
+		rows, err := s.ListItemRead(ctx, store.ListItemReadParams{UpdatedAfter: &t1, Limit: 10})
 		assert.NilError(t, err)
 		assert.Equal(t, len(rows), 3)
 		assert.Equal(t, rows[0].ItemID, item1ID)
 		assert.Equal(t, rows[1].ItemID, item2ID)
 		assert.Equal(t, rows[2].ItemID, item3ID)
 
-		rows, err = s.ListItemRead(ctx, store.ListItemReadParams{UpdatedAfter: t2, Limit: 10})
+		rows, err = s.ListItemRead(ctx, store.ListItemReadParams{UpdatedAfter: &t2, Limit: 10})
 		assert.NilError(t, err)
 		assert.Equal(t, len(rows), 2)
 		assert.Equal(t, rows[0].ItemID, item2ID)
 		assert.Equal(t, rows[1].ItemID, item3ID)
 
-		rows, err = s.ListItemRead(ctx, store.ListItemReadParams{UpdatedAfter: t3, Limit: 10})
+		rows, err = s.ListItemRead(ctx, store.ListItemReadParams{UpdatedAfter: &t3, Limit: 10})
 		assert.NilError(t, err)
 		assert.Equal(t, len(rows), 1)
 		assert.Equal(t, rows[0].ItemID, item3ID)
@@ -90,7 +90,7 @@ func TestStore_ListItemRead(t *testing.T) {
 		updateUpdatedAt(item3ID, sharedTime)
 
 		// item1 (t1), item2 (sharedTime), item3 (sharedTime) should all be returned when filtering after t1
-		rows, err := s.ListItemRead(ctx, store.ListItemReadParams{UpdatedAfter: t1, Limit: 10})
+		rows, err := s.ListItemRead(ctx, store.ListItemReadParams{UpdatedAfter: &t1, Limit: 10})
 		assert.NilError(t, err)
 		assert.Equal(t, len(rows), 3)
 
@@ -121,7 +121,7 @@ func TestStore_ListItemRead(t *testing.T) {
 		updateUpdatedAt(item1ID, newestUpdatedAt)
 
 		// item1 should now be the newest in terms of updated_at
-		rows, err := s.ListItemRead(ctx, store.ListItemReadParams{UpdatedAfter: t3, Limit: 10})
+		rows, err := s.ListItemRead(ctx, store.ListItemReadParams{UpdatedAfter: &t3, Limit: 10})
 		assert.NilError(t, err)
 		assert.Equal(t, len(rows), 3) // item2, item3 (sharedTime), item1 (newestUpdatedAt)
 		assert.Equal(t, rows[2].ItemID, item1ID)

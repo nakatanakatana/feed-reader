@@ -396,7 +396,8 @@ func (h *OpenAPIHandler) ItemReadsList(ctx context.Context, request openapi.Item
 		params.ItemIDCursor = &token.ItemID
 	}
 	if request.Params.Since != nil {
-		params.UpdatedAfter = request.Params.Since.UTC().Format(time.RFC3339)
+		updatedAfter := request.Params.Since.UTC().Format(time.RFC3339)
+		params.UpdatedAfter = &updatedAfter
 	}
 
 	rows, err := h.store.ListItemRead(ctx, params)

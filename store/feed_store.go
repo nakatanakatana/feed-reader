@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/url"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"github.com/google/uuid"
@@ -17,14 +18,18 @@ type ListFeedsParams struct {
 
 type Store struct {
 	*Queries
-	DB *sql.DB
+	DB               *sql.DB
+	writeGen         atomic.Uint64
+	unreadCache      unreadCountCache
+	unreadCacheLoads atomic.Uint64
 }
 
 func NewStore(db *sql.DB) *Store {
-	return &Store{
-		Queries: New(NewRetryingDB(db)),
-		DB:      db,
+	s := &Store{
+		DB: db,
 	}
+	s.Queries = New(NewRetryingDBWithWriteHook(db, s.bumpWriteGen))
+	return s
 }
 
 func (s *Store) ListFeeds(ctx context.Context, params ListFeedsParams) ([]FullFeed, error) {
@@ -194,7 +199,11 @@ func (s *Store) WithTransaction(ctx context.Context, fn func(q *Queries) error) 
 		if err := fn(qtx); err != nil {
 			return err
 		}
-		return tx.Commit()
+		if err := tx.Commit(); err != nil {
+			return err
+		}
+		s.bumpWriteGen()
+		return nil
 	})
 }
 

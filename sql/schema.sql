@@ -40,11 +40,12 @@ CREATE TABLE feed_items (
 );
 
 CREATE TABLE item_reads (
-  item_id    TEXT NOT NULL,
-  is_read    INTEGER NOT NULL DEFAULT 0,
-  read_at    TEXT,
-  created_at TEXT NOT NULL DEFAULT (strftime('%FT%TZ', 'now')),
-  updated_at TEXT NOT NULL DEFAULT (strftime('%FT%TZ', 'now')),
+  item_id         TEXT NOT NULL,
+  is_read         INTEGER NOT NULL DEFAULT 0,
+  read_at         TEXT,
+  item_created_at TEXT NOT NULL DEFAULT '',
+  created_at      TEXT NOT NULL DEFAULT (strftime('%FT%TZ', 'now')),
+  updated_at      TEXT NOT NULL DEFAULT (strftime('%FT%TZ', 'now')),
   PRIMARY KEY (item_id),
   FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE CASCADE
 );
@@ -115,13 +116,30 @@ CREATE TABLE item_blocks (
 
 CREATE INDEX idx_item_blocks_rule_id ON item_blocks(rule_id);
 CREATE INDEX idx_feed_items_item_id ON feed_items(item_id);
+CREATE INDEX idx_feed_items_item_id_feed_id ON feed_items(item_id, feed_id);
 CREATE INDEX idx_item_reads_is_read ON item_reads(is_read);
+CREATE INDEX idx_item_reads_is_read_item_created_at_item_id ON item_reads(is_read, item_created_at, item_id);
 CREATE INDEX idx_items_created_at_id ON items(created_at, id);
 
 CREATE TRIGGER trg_items_insert_item_reads
 AFTER INSERT ON items
 BEGIN
   INSERT INTO item_reads (item_id, is_read) VALUES (NEW.id, 0);
+END;
+
+CREATE TRIGGER trg_items_update_created_at_item_reads
+AFTER UPDATE OF created_at ON items
+BEGIN
+  UPDATE item_reads SET item_created_at = NEW.created_at WHERE item_id = NEW.id;
+END;
+
+CREATE TRIGGER trg_item_reads_fill_item_created_at
+AFTER INSERT ON item_reads
+WHEN NEW.item_created_at = ''
+BEGIN
+  UPDATE item_reads
+  SET item_created_at = (SELECT created_at FROM items WHERE id = NEW.item_id)
+  WHERE item_id = NEW.item_id;
 END;
 
 CREATE TABLE ignore_windows (
