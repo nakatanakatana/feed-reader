@@ -124,14 +124,12 @@ describe("ItemDetailModal Color Mode Support", () => {
         s.innerHTML.includes("img"),
     );
 
-    if (
-      !(
-        hasLightMediaQuery &&
-        hasDarkMediaQuery &&
-        hasLightImgSelector &&
-        hasDarkImgSelector
-      )
-    ) {
+    if (!(
+      hasLightMediaQuery &&
+      hasDarkMediaQuery &&
+      hasLightImgSelector &&
+      hasDarkImgSelector
+    )) {
       for (const sheet of Array.from(document.styleSheets)) {
         try {
           for (const rule of Array.from(sheet.cssRules)) {
