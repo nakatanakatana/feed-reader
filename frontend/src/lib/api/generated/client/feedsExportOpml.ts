@@ -8,24 +8,24 @@ import type {
   FeedsExportOpmlOptions,
   FeedsExportOpmlResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /feeds/export-opml}
+ * `POST /feeds/export-opml`
  */
 export function feedsExportOpml<ThrowOnError extends boolean = true>(
   options: Options<FeedsExportOpmlOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<FeedsExportOpmlResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<FeedsExportOpmlResponses, ThrowOnError>({
       method: "POST",
       url: "/feeds/export-opml",
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<FeedsExportOpmlResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

@@ -8,23 +8,23 @@ import type {
   BlockRulesDeleteOptions,
   BlockRulesDeleteResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /block-rules/:id}
+ * `DELETE /block-rules/{id}`
  */
 export function blockRulesDelete<ThrowOnError extends boolean = true>(
   options: Options<BlockRulesDeleteOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<BlockRulesDeleteResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<BlockRulesDeleteResponses, ThrowOnError>({
       method: "DELETE",
       url: "/block-rules/{id}",
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<BlockRulesDeleteResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

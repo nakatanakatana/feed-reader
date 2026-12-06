@@ -5,23 +5,23 @@
 
 import type { Options, UnwrappedResult } from "../../.kubb/client";
 import type { ItemsGetOptions, ItemsGetResponses } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /items/:id}
+ * `GET /items/{id}`
  */
 export function itemsGet<ThrowOnError extends boolean = true>(
   options: Options<ItemsGetOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<ItemsGetResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<ItemsGetResponses, ThrowOnError>({
       method: "GET",
       url: "/items/{id}",
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<ItemsGetResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

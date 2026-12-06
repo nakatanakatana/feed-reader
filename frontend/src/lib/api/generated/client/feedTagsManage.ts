@@ -8,24 +8,24 @@ import type {
   FeedTagsManageOptions,
   FeedTagsManageResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /feed-tags/manage}
+ * `POST /feed-tags/manage`
  */
 export function feedTagsManage<ThrowOnError extends boolean = true>(
   options: Options<FeedTagsManageOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<FeedTagsManageResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<FeedTagsManageResponses, ThrowOnError>({
       method: "POST",
       url: "/feed-tags/manage",
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<FeedTagsManageResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

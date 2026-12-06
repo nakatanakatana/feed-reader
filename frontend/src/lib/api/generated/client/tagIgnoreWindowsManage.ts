@@ -8,24 +8,24 @@ import type {
   TagIgnoreWindowsManageOptions,
   TagIgnoreWindowsManageResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /tag-ignore-windows/manage}
+ * `POST /tag-ignore-windows/manage`
  */
 export function tagIgnoreWindowsManage<ThrowOnError extends boolean = true>(
   options: Options<TagIgnoreWindowsManageOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<TagIgnoreWindowsManageResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<TagIgnoreWindowsManageResponses, ThrowOnError>({
       method: "POST",
       url: "/tag-ignore-windows/manage",
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<TagIgnoreWindowsManageResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

@@ -8,23 +8,23 @@ import type {
   URLRulesDeleteOptions,
   URLRulesDeleteResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /url-rules/:id}
+ * `DELETE /url-rules/{id}`
  */
 export function URLRulesDelete<ThrowOnError extends boolean = true>(
   options: Options<URLRulesDeleteOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<URLRulesDeleteResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<URLRulesDeleteResponses, ThrowOnError>({
       method: "DELETE",
       url: "/url-rules/{id}",
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<URLRulesDeleteResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

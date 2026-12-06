@@ -8,24 +8,24 @@ import type {
   ItemsUpdateStatusOptions,
   ItemsUpdateStatusResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /items/status}
+ * `POST /items/status`
  */
 export function itemsUpdateStatus<ThrowOnError extends boolean = true>(
   options: Options<ItemsUpdateStatusOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<ItemsUpdateStatusResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<ItemsUpdateStatusResponses, ThrowOnError>({
       method: "POST",
       url: "/items/status",
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<ItemsUpdateStatusResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

@@ -8,23 +8,23 @@ import type {
   URLRulesListOptions,
   URLRulesListResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /url-rules}
+ * `GET /url-rules`
  */
 export function URLRulesList<ThrowOnError extends boolean = true>(
   options: Options<URLRulesListOptions, ThrowOnError> = {},
 ): Promise<UnwrappedResult<URLRulesListResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<URLRulesListResponses, ThrowOnError>({
       method: "GET",
       url: "/url-rules",
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<URLRulesListResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

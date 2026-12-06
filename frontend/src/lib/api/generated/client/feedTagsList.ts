@@ -8,26 +8,31 @@ import type {
   FeedTagsListOptions,
   FeedTagsListResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /feed-tags}
+ * `GET /feed-tags`
  */
 export function feedTagsList<ThrowOnError extends boolean = true>(
   options: Options<FeedTagsListOptions, ThrowOnError> = {},
 ): Promise<UnwrappedResult<FeedTagsListResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<FeedTagsListResponses, ThrowOnError>({
       method: "GET",
       url: "/feed-tags",
-      styles: {
-        query: { feedId: { explode: false }, tagId: { explode: false } },
-      },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      styles: {
+        ...config.styles,
+        query: {
+          feedId: { explode: false },
+          tagId: { explode: false },
+          ...config.styles?.query,
+        },
+      },
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<FeedTagsListResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

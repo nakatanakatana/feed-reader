@@ -15,7 +15,7 @@
     "start": "vite",
     "analyze": "ANALYZE=true vite build",
     "gen:openapi": "tsp compile api",
-    "gen:api": "kubb generate && oxfmt --write frontend/src/lib/api/types-generated.ts frontend/src/lib/api/generated frontend/src/lib/api/.kubb frontend/src/mocks/generated",
+    "gen:api": "kubb generate && oxfmt --write frontend/src/lib/api/types-generated.ts frontend/src/lib/api/generated frontend/src/lib/api/.kubb frontend/src/mocks/generated kubb-lock.json && oxfmt --write frontend/src/lib/api/.kubb",
     "gen:api-types": "npm run gen:api",
     "check:codegen": "npm run gen:api && git diff --exit-code -- frontend/src/lib/api frontend/src/mocks/generated",
     "test": "vitest run",
@@ -42,8 +42,8 @@
     "web-vitals": "6.2.3"
   },
   "devDependencies": {
-    "@kubb/cli": "^5.0.0",
-    "@kubb/core": "^5.0.0",
+    "@kubb/cli": "^5.29.0",
+    "@kubb/core": "^5.29.0",
     "@kubb/plugin-fetch": "^6.0.0",
     "@kubb/plugin-msw": "^6.0.0",
     "@kubb/plugin-ts": "^6.0.0",
@@ -61,7 +61,7 @@
     "eslint-plugin-solid": "0.20.1",
     "fast-check": "4.11.0",
     "jsdom": "^31.0.0",
-    "kubb": "^5.0.0",
+    "kubb": "^5.29.0",
     "msw": "3.0.8",
     "oxfmt": "^0.80.0",
     "oxlint": "^1.69.0",

@@ -5,23 +5,23 @@
 
 import type { Options, UnwrappedResult } from "../../.kubb/client";
 import type { TagsListOptions, TagsListResponses } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /tags}
+ * `GET /tags`
  */
 export function tagsList<ThrowOnError extends boolean = true>(
   options: Options<TagsListOptions, ThrowOnError> = {},
 ): Promise<UnwrappedResult<TagsListResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<TagsListResponses, ThrowOnError>({
       method: "GET",
       url: "/tags",
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<TagsListResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }

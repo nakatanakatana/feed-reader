@@ -8,24 +8,24 @@ import type {
   FeedsRefreshOptions,
   FeedsRefreshResponses,
 } from "../../types-generated";
-import { client, unwrapResult } from "../../.kubb/client";
+import { client, unwrapResult, resolveThrowOnError } from "../../.kubb/client";
 
 /**
- * {@link /feeds/refresh}
+ * `POST /feeds/refresh`
  */
 export function feedsRefresh<ThrowOnError extends boolean = true>(
   options: Options<FeedsRefreshOptions, ThrowOnError>,
 ): Promise<UnwrappedResult<FeedsRefreshResponses, ThrowOnError>> {
-  const { client: request = client, ...config } = options;
+  const { client: apiClient = client, ...config } = options;
 
   return unwrapResult(
-    request({
+    apiClient<FeedsRefreshResponses, ThrowOnError>({
       method: "POST",
       url: "/feeds/refresh",
       contentType: { request: "application/json" },
       ...config,
-      throwOnError: config.throwOnError ?? true,
+      throwOnError: resolveThrowOnError(config.throwOnError, true),
     }),
-    config.throwOnError ?? true,
-  ) as Promise<UnwrappedResult<FeedsRefreshResponses, ThrowOnError>>;
+    resolveThrowOnError(config.throwOnError, true),
+  );
 }
