@@ -1,5 +1,12 @@
 # Changelog
 
+## [v0.31.0](https://github.com/nakatanakatana/feed-reader/compare/v0.30.0...v0.31.0) - 2026-12-06
+
+### Maintenance & Others
+- chore(deps): update dependency @kubb/plugin-msw to v6.3.9 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1380
+- chore(deps): update dependency goreleaser/goreleaser to v2.20.5 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1382
+- perf(store): optimize items, tags, and item-reads endpoints by @nakatanakatana in https://github.com/nakatanakatana/feed-reader/pull/1383
+
 ## [v0.30.0](https://github.com/nakatanakatana/feed-reader/compare/v0.29.1...v0.30.0) - 2026-12-06
 
 ### Maintenance & Others
