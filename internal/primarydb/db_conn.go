@@ -51,6 +51,9 @@ func OpenDBContext(ctx context.Context, dsn string) (*sql.DB, error) {
 	}
 	if !inMemory {
 		pragmas = append(pragmas, "_pragma=journal_mode(WAL)")
+		if !strings.Contains(dsn, "synchronous") {
+			pragmas = append(pragmas, "_pragma=synchronous(NORMAL)")
+		}
 	}
 
 	finalDSN := dsn + separator + strings.Join(pragmas, "&")

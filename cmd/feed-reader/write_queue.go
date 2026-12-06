@@ -4,11 +4,14 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"slices"
 	"time"
 
 	"github.com/google/uuid"
 	"github.com/nakatanakatana/feed-reader/store"
 )
+
+const defaultMaxItemsPerTx = 25
 
 // WriteQueueJob defines the interface for jobs processed by the write queue.
 type WriteQueueJob interface {
@@ -19,6 +22,7 @@ type WriteQueueJob interface {
 type WriteQueueConfig struct {
 	MaxBatchSize  int
 	FlushInterval time.Duration
+	MaxItemsPerTx int
 }
 
 // WriteQueueService manages a queue of write operations for SQLite.
@@ -31,6 +35,9 @@ type WriteQueueService struct {
 
 // NewWriteQueueService creates a new WriteQueueService.
 func NewWriteQueueService(s *store.Store, cfg WriteQueueConfig, l *slog.Logger) *WriteQueueService {
+	if cfg.MaxItemsPerTx <= 0 {
+		cfg.MaxItemsPerTx = defaultMaxItemsPerTx
+	}
 	return &WriteQueueService{
 		store:  s,
 		config: cfg,
@@ -89,21 +96,76 @@ func (s *WriteQueueService) flush(ctx context.Context, batch []WriteQueueJob) {
 
 	s.logger.DebugContext(ctx, "flushing batch", "count", len(batch))
 
-	err := s.store.WithTransaction(ctx, func(qtx *store.Queries) error {
-		for _, job := range batch {
-			if err := job.Execute(ctx, qtx); err != nil {
-				s.logger.ErrorContext(ctx, "failed to execute job in batch", "error", err)
-				// We continue with other jobs in the same transaction for now,
-				// or should we rollback the whole batch?
-				// SQLite transactions are all or nothing, so returning err here rollbacks.
+	maxPerTx := s.config.MaxItemsPerTx
+	if maxPerTx <= 0 {
+		maxPerTx = defaultMaxItemsPerTx
+	}
+
+	pendingSimple := make([]WriteQueueJob, 0, min(len(batch), maxPerTx))
+	flushSimple := func() {
+		if len(pendingSimple) == 0 {
+			return
+		}
+		err := s.store.WithTransaction(ctx, func(qtx *store.Queries) error {
+			for _, job := range pendingSimple {
+				if err := job.Execute(ctx, qtx); err != nil {
+					s.logger.ErrorContext(ctx, "failed to execute job in batch", "error", err)
+					return err
+				}
+			}
+			return nil
+		})
+		if err != nil {
+			s.logger.ErrorContext(ctx, "batch transaction failed", "error", err)
+		}
+		pendingSimple = pendingSimple[:0]
+	}
+
+	for _, job := range batch {
+		if saveJob, ok := job.(*SaveItemsJob); ok {
+			flushSimple()
+			s.flushSaveItemsJob(ctx, saveJob, maxPerTx)
+			continue
+		}
+		pendingSimple = append(pendingSimple, job)
+		if len(pendingSimple) >= maxPerTx {
+			flushSimple()
+		}
+	}
+	flushSimple()
+}
+
+func (s *WriteQueueService) flushSaveItemsJob(ctx context.Context, job *SaveItemsJob, maxPerTx int) {
+	if len(job.Items) == 0 {
+		if job.ResultChan != nil {
+			job.ResultChan <- SaveItemsResult{NewItemsCount: 0}
+		}
+		return
+	}
+
+	var totalNewItems int32
+	for chunk := range slices.Chunk(job.Items, maxPerTx) {
+		var chunkNewItems int32
+		err := s.store.WithTransaction(ctx, func(qtx *store.Queries) error {
+			n, err := executeSaveItemsChunk(ctx, qtx, chunk)
+			if err != nil {
 				return err
 			}
+			chunkNewItems = n
+			return nil
+		})
+		if err != nil {
+			s.logger.ErrorContext(ctx, "save items chunk transaction failed", "error", err)
+			if job.ResultChan != nil {
+				job.ResultChan <- SaveItemsResult{Error: err}
+			}
+			return
 		}
-		return nil
-	})
+		totalNewItems += chunkNewItems
+	}
 
-	if err != nil {
-		s.logger.ErrorContext(ctx, "batch transaction failed", "error", err)
+	if job.ResultChan != nil {
+		job.ResultChan <- SaveItemsResult{NewItemsCount: totalNewItems}
 	}
 }
 
@@ -118,36 +180,38 @@ type SaveItemsResult struct {
 	Error         error
 }
 
-// Execute performs the save operations.
+// Execute performs the save operations within the provided Queries context.
 func (j *SaveItemsJob) Execute(ctx context.Context, q *store.Queries) error {
-	// Fetch block rules and URL parsing rules for this batch
-	blockRules, err := q.ListItemBlockRules(ctx)
+	newItems, err := executeSaveItemsChunk(ctx, q, j.Items)
 	if err != nil {
-		err = fmt.Errorf("failed to fetch block rules: %w", err)
 		if j.ResultChan != nil {
 			j.ResultChan <- SaveItemsResult{Error: err}
 		}
 		return err
+	}
+	if j.ResultChan != nil {
+		j.ResultChan <- SaveItemsResult{NewItemsCount: newItems}
+	}
+	return nil
+}
+
+func executeSaveItemsChunk(ctx context.Context, q *store.Queries, items []store.SaveFetchedItemParams) (int32, error) {
+	// Fetch block rules and URL parsing rules for this chunk
+	blockRules, err := q.ListItemBlockRules(ctx)
+	if err != nil {
+		return 0, fmt.Errorf("failed to fetch block rules: %w", err)
 	}
 
 	urlRules, err := q.ListURLParsingRules(ctx)
 	if err != nil {
-		err = fmt.Errorf("failed to fetch url parsing rules: %w", err)
-		if j.ResultChan != nil {
-			j.ResultChan <- SaveItemsResult{Error: err}
-		}
-		return err
+		return 0, fmt.Errorf("failed to fetch url parsing rules: %w", err)
 	}
 	urlParser := NewURLParser(urlRules)
 
 	var newItems int32
-	for _, params := range j.Items {
+	for _, params := range items {
 		if err := store.ValidateSaveFetchedItemParams(params); err != nil {
-			err = fmt.Errorf("invalid item params: %w", err)
-			if j.ResultChan != nil {
-				j.ResultChan <- SaveItemsResult{Error: err}
-			}
-			return err
+			return 0, fmt.Errorf("invalid item params: %w", err)
 		}
 		if cleanedURL, err := store.CleanURL(params.Url); err == nil {
 			params.Url = cleanedURL
@@ -168,11 +232,7 @@ func (j *SaveItemsJob) Execute(ctx context.Context, q *store.Queries) error {
 			Categories:  params.Categories,
 		})
 		if err != nil {
-			err = fmt.Errorf("failed to create/update item: %w", err)
-			if j.ResultChan != nil {
-				j.ResultChan <- SaveItemsResult{Error: err}
-			}
-			return err
+			return 0, fmt.Errorf("failed to create/update item: %w", err)
 		}
 
 		// 2. Link to Feed
@@ -181,21 +241,13 @@ func (j *SaveItemsJob) Execute(ctx context.Context, q *store.Queries) error {
 			ItemID: item.ID,
 		})
 		if err != nil {
-			err = fmt.Errorf("failed to link feed and item: %w", err)
-			if j.ResultChan != nil {
-				j.ResultChan <- SaveItemsResult{Error: err}
-			}
-			return err
+			return 0, fmt.Errorf("failed to link feed and item: %w", err)
 		}
 
 		// 3. Initialize Read Status
 		err = q.CreateItemRead(ctx, item.ID)
 		if err != nil {
-			err = fmt.Errorf("failed to initialize read status: %w", err)
-			if j.ResultChan != nil {
-				j.ResultChan <- SaveItemsResult{Error: err}
-			}
-			return err
+			return 0, fmt.Errorf("failed to initialize read status: %w", err)
 		}
 
 		// 4. Check Block Rules
@@ -225,11 +277,7 @@ func (j *SaveItemsJob) Execute(ctx context.Context, q *store.Queries) error {
 					RuleID: rule.ID,
 				})
 				if err != nil {
-					err = fmt.Errorf("failed to create item block: %w", err)
-					if j.ResultChan != nil {
-						j.ResultChan <- SaveItemsResult{Error: err}
-					}
-					return err
+					return 0, fmt.Errorf("failed to create item block: %w", err)
 				}
 			}
 		}
@@ -237,10 +285,7 @@ func (j *SaveItemsJob) Execute(ctx context.Context, q *store.Queries) error {
 		newItems++
 	}
 
-	if j.ResultChan != nil {
-		j.ResultChan <- SaveItemsResult{NewItemsCount: newItems}
-	}
-	return nil
+	return newItems, nil
 }
 
 // UpdateFeedJob represents a job to update feed metadata.

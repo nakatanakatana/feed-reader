@@ -3,10 +3,10 @@ import { useNavigate } from "@tanstack/solid-router";
 import { createEffect, createMemo } from "solid-js";
 import {
   feedTagsQueryOptions,
+  filterItemsByTag,
   filterVisibleListItems,
   getItemsQueryOptions,
-  getItemsWithReadState,
-  itemReadQueryOptions,
+  sortListItems,
   updateItemReadStatus,
 } from "../lib/db";
 import { getPrefetchIds, prefetchItems } from "../lib/item-prefetch";
@@ -29,25 +29,16 @@ export function ItemDetailRouteView(props: ItemDetailRouteViewProps) {
   const itemsQuery = useQuery(() =>
     getItemsQueryOptions(itemStore.state.showRead, itemStore.state.since),
   );
-  const readsQuery = useQuery(() => itemReadQueryOptions);
   const feedTagsQuery = useQuery(() => feedTagsQueryOptions);
 
-  const itemsWithReadState = createMemo(() => {
-    return getItemsWithReadState(
-      itemsQuery.data ?? [],
-      readsQuery.data ?? [],
-      feedTagsQuery.data ?? [],
-      {
-        tagId: props.tagId,
-      },
-    );
-  });
+  const sortedItems = createMemo(() => sortListItems(itemsQuery.data ?? []));
+
+  const taggedItems = createMemo(() =>
+    filterItemsByTag(sortedItems(), feedTagsQuery.data ?? [], props.tagId),
+  );
 
   const filteredItems = createMemo(() =>
-    filterVisibleListItems(
-      itemsWithReadState(),
-      itemStore.state.transientRemovedIds,
-    ),
+    filterVisibleListItems(taggedItems(), itemStore.state.transientRemovedIds),
   );
 
   const currentIndexMemo = createMemo(() => {
@@ -110,10 +101,13 @@ export function ItemDetailRouteView(props: ItemDetailRouteViewProps) {
   };
 
   const handleNavigateNext = (markAsRead: boolean) => {
-    if (markAsRead) {
-      markCurrentAsRead();
+    const currentId = props.itemId;
+    if (isEndOfList()) {
+      if (markAsRead) {
+        markItemAsRead(currentId);
+      }
+      return;
     }
-    if (isEndOfList()) return;
 
     const next = nextItem();
     if (next) {
@@ -126,6 +120,10 @@ export function ItemDetailRouteView(props: ItemDetailRouteViewProps) {
         navigateTo("end-of-list");
       }
     }
+
+    if (markAsRead) {
+      markItemAsRead(currentId);
+    }
   };
 
   const handleNext = () => handleNavigateNext(true);
@@ -133,7 +131,7 @@ export function ItemDetailRouteView(props: ItemDetailRouteViewProps) {
   const handleSkipNext = () => handleNavigateNext(false);
 
   const handlePrev = () => {
-    markCurrentAsRead();
+    const currentId = props.itemId;
     if (isEndOfList()) {
       const items = filteredItems();
       const lastItem =
@@ -148,11 +146,12 @@ export function ItemDetailRouteView(props: ItemDetailRouteViewProps) {
     if (prev) {
       navigateTo(prev.id);
     }
+    markItemAsRead(currentId);
   };
 
-  const markCurrentAsRead = () => {
-    if (isReadOnly() || !props.itemId || isEndOfList()) return;
-    void updateItemReadStatus([props.itemId], true).catch((error) => {
+  const markItemAsRead = (itemId: string | undefined) => {
+    if (isReadOnly() || !itemId || itemId === "end-of-list") return;
+    void updateItemReadStatus([itemId], true).catch((error) => {
       console.error("Failed to update item read status", error);
     });
   };
