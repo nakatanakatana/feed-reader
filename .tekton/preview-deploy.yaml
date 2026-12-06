@@ -5,10 +5,11 @@ metadata:
   annotations:
     pipelinesascode.tekton.dev/on-cel-expression: |
       event == "pull_request" &&
-      body.action in ["labeled", "synchronize", "reopened"] &&
       body.pull_request.head.repo.full_name == body.repository.full_name &&
-      has(body.pull_request.labels) &&
-      body.pull_request.labels.exists(l, l.name == "preview")
+      (
+        (body.action == "labeled" && body.label.name in ["preview", "tagpr"]) ||
+        (body.action in ["synchronize", "reopened"] && has(body.pull_request.labels) && body.pull_request.labels.exists(l, l.name in ["preview", "tagpr"]))
+      )
     pipelinesascode.tekton.dev/task: "git-clone"
     pipelinesascode.tekton.dev/max-keep-runs: "3"
 spec:
