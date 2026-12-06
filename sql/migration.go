@@ -40,25 +40,46 @@ func Migrate(ctx context.Context, dbPath string, desiredSchema string, dryRun bo
 		return fmt.Errorf("failed to generate idempotent DDLs: %w", err)
 	}
 
-	if len(ddls) == 0 {
-		return nil
-	}
-
-	if dryRun {
-		var sb strings.Builder
-		sb.WriteString("database schema is out of sync:\n")
-		for _, ddl := range ddls {
-			sb.WriteString(ddl)
-			sb.WriteString(";\n")
+	if len(ddls) > 0 {
+		if dryRun {
+			var sb strings.Builder
+			sb.WriteString("database schema is out of sync:\n")
+			for _, ddl := range ddls {
+				sb.WriteString(ddl)
+				sb.WriteString(";\n")
+			}
+			return fmt.Errorf("%s", sb.String())
 		}
-		return fmt.Errorf("%s", sb.String())
+
+		// Actually apply DDLs
+		err = database.RunDDLs(db, ddls, "", "", database.StdoutLogger{})
+		if err != nil {
+			return fmt.Errorf("failed to run DDLs: %w", err)
+		}
 	}
 
-	// Actually apply DDLs
-	err = database.RunDDLs(db, ddls, "", "", database.StdoutLogger{})
-	if err != nil {
-		return fmt.Errorf("failed to run DDLs: %w", err)
+	if !dryRun {
+		if err := backfillItemReadsItemCreatedAt(ctx, db); err != nil {
+			return fmt.Errorf("failed to backfill item_reads.item_created_at: %w", err)
+		}
 	}
 
 	return nil
+}
+
+func backfillItemReadsItemCreatedAt(ctx context.Context, db database.Database) error {
+	var hasCol int
+	err := db.DB().QueryRowContext(ctx, `SELECT count(*) FROM pragma_table_info('item_reads') WHERE name = 'item_created_at'`).Scan(&hasCol)
+	if err != nil {
+		return err
+	}
+	if hasCol == 0 {
+		return nil
+	}
+	_, err = db.DB().ExecContext(ctx, `
+UPDATE item_reads
+SET item_created_at = COALESCE((SELECT i.created_at FROM items i WHERE i.id = item_reads.item_id), '')
+WHERE item_created_at = ''
+`)
+	return err
 }

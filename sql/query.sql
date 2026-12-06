@@ -191,23 +191,56 @@ SELECT
 FROM
   items i
 WHERE
+  i.created_at >= COALESCE(sqlc.narg('since'), '') AND
+  (i.created_at, i.id) > (COALESCE(sqlc.narg('created_at_cursor'), ''), COALESCE(sqlc.narg('id_cursor'), '')) AND
   EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = i.id) AND
   (sqlc.narg('feed_id') IS NULL OR EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = i.id AND fi.feed_id = sqlc.narg('feed_id'))) AND
   (sqlc.narg('is_read') IS NULL OR COALESCE((SELECT ir.is_read FROM item_reads ir WHERE ir.item_id = i.id), 0) = sqlc.narg('is_read')) AND
   (sqlc.narg('tag_id') IS NULL OR EXISTS (
-    SELECT 1 FROM feed_items fi 
-    JOIN feed_tags ft ON fi.feed_id = ft.feed_id 
+    SELECT 1 FROM feed_items fi
+    JOIN feed_tags ft ON fi.feed_id = ft.feed_id
     WHERE fi.item_id = i.id AND ft.tag_id = sqlc.narg('tag_id')
   )) AND
-  (sqlc.narg('since') IS NULL OR i.created_at >= sqlc.narg('since')) AND
-  (sqlc.narg('is_blocked') IS NULL OR (CASE WHEN EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = i.id) THEN 1 ELSE 0 END = sqlc.narg('is_blocked'))) AND
-  (
-    (sqlc.narg('created_at_cursor') IS NULL AND sqlc.narg('id_cursor') IS NULL) OR
-    (i.created_at, i.id) > (sqlc.narg('created_at_cursor'), sqlc.narg('id_cursor'))
-  )
+  (sqlc.narg('is_blocked') IS NULL OR (CASE WHEN EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = i.id) THEN 1 ELSE 0 END = sqlc.narg('is_blocked')))
 ORDER BY
   i.created_at ASC,
   i.id ASC
+LIMIT sqlc.arg('limit');
+
+-- name: ListItemsByReadStatus :many
+SELECT
+  i.id,
+  i.url,
+  i.title,
+  CAST(COALESCE(SUBSTR(i.description, 1, 140), '') AS TEXT) AS description,
+  i.published_at,
+  i.author,
+  i.guid,
+  i.content,
+  i.image_url,
+  i.categories,
+  i.created_at,
+  CAST((SELECT fi.feed_id FROM feed_items fi WHERE fi.item_id = ir.item_id LIMIT 1) AS TEXT) AS feed_id,
+  CAST(ir.is_read AS INTEGER) AS is_read
+FROM
+  item_reads ir
+JOIN
+  items i ON i.id = ir.item_id
+WHERE
+  ir.is_read = sqlc.arg('is_read') AND
+  ir.item_created_at >= COALESCE(sqlc.narg('since'), '') AND
+  (ir.item_created_at, ir.item_id) > (COALESCE(sqlc.narg('created_at_cursor'), ''), COALESCE(sqlc.narg('id_cursor'), '')) AND
+  EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = ir.item_id) AND
+  (sqlc.narg('feed_id') IS NULL OR EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = ir.item_id AND fi.feed_id = sqlc.narg('feed_id'))) AND
+  (sqlc.narg('tag_id') IS NULL OR EXISTS (
+    SELECT 1 FROM feed_items fi
+    JOIN feed_tags ft ON fi.feed_id = ft.feed_id
+    WHERE fi.item_id = ir.item_id AND ft.tag_id = sqlc.narg('tag_id')
+  )) AND
+  (sqlc.narg('is_blocked') IS NULL OR (CASE WHEN EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = ir.item_id) THEN 1 ELSE 0 END = sqlc.narg('is_blocked')))
+ORDER BY
+  ir.item_created_at ASC,
+  ir.item_id ASC
 LIMIT sqlc.arg('limit');
 
 -- name: ListRecentItemPublishedDates :many
@@ -258,7 +291,7 @@ JOIN
   feed_tags ft ON fi.feed_id = ft.feed_id
 WHERE
   ir.is_read = 0 AND
-  NOT EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = fi.item_id)
+  NOT EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = ir.item_id)
 GROUP BY
   ft.tag_id;
 
@@ -273,14 +306,13 @@ GROUP BY
 
 -- name: CountTotalUnreadItems :one
 SELECT
-  COUNT(DISTINCT fi.item_id) AS count
+  COUNT(*) AS count
 FROM
   item_reads ir
-JOIN
-  feed_items fi ON ir.item_id = fi.item_id
 WHERE
   ir.is_read = 0 AND
-  NOT EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = fi.item_id);
+  EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = ir.item_id) AND
+  NOT EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = ir.item_id);
 
 -- name: CountItems :one
 SELECT
@@ -311,22 +343,17 @@ SELECT
 FROM
   item_reads
 WHERE
-  (
-    -- Cursor-based pagination: both cursor params set
-    sqlc.narg('updated_at_cursor') IS NOT NULL
-    AND sqlc.narg('item_id_cursor') IS NOT NULL
-    AND (updated_at, item_id) > (sqlc.narg('updated_at_cursor'), sqlc.narg('item_id_cursor'))
-  )
-  OR (
-    -- Fallback to updated_after when cursor is not fully set
-    (sqlc.narg('updated_at_cursor') IS NULL OR sqlc.narg('item_id_cursor') IS NULL)
-    AND sqlc.narg('updated_after') IS NOT NULL
-    AND (updated_at, item_id) > (sqlc.narg('updated_after'), '')
-  )
-  OR (
-    -- No cursor and no updated_after: no filtering (match all)
-    (sqlc.narg('updated_at_cursor') IS NULL OR sqlc.narg('item_id_cursor') IS NULL)
-    AND sqlc.narg('updated_after') IS NULL
+  (updated_at, item_id) > (
+    CASE
+      WHEN sqlc.narg('updated_at_cursor') IS NOT NULL AND sqlc.narg('item_id_cursor') IS NOT NULL
+        THEN sqlc.narg('updated_at_cursor')
+      ELSE COALESCE(sqlc.narg('updated_after'), '')
+    END,
+    CASE
+      WHEN sqlc.narg('updated_at_cursor') IS NOT NULL AND sqlc.narg('item_id_cursor') IS NOT NULL
+        THEN sqlc.narg('item_id_cursor')
+      ELSE ''
+    END
   )
 ORDER BY
   updated_at ASC,

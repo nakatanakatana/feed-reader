@@ -16,7 +16,7 @@ func (s *Store) ListTags(ctx context.Context, params ListTagsParams) ([]TagWithC
 		return nil, err
 	}
 
-	unreadCounts, err := s.CountUnreadItemsPerTag(ctx)
+	countMap, _, err := s.getUnreadCountSnapshot(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -26,12 +26,7 @@ func (s *Store) ListTags(ctx context.Context, params ListTagsParams) ([]TagWithC
 		return nil, err
 	}
 
-	countMap := make(map[string]int64)
-	for _, c := range unreadCounts {
-		countMap[c.TagID] = c.Count
-	}
-
-	feedCountMap := make(map[string]int64)
+	feedCountMap := make(map[string]int64, len(feedCounts))
 	for _, c := range feedCounts {
 		feedCountMap[c.TagID] = c.Count
 	}

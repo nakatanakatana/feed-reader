@@ -103,11 +103,12 @@ type ItemEmbed struct {
 }
 
 type ItemRead struct {
-	ItemID    string  `json:"item_id"`
-	IsRead    int64   `json:"is_read"`
-	ReadAt    *string `json:"read_at"`
-	CreatedAt string  `json:"created_at"`
-	UpdatedAt string  `json:"updated_at"`
+	ItemID        string  `json:"item_id"`
+	IsRead        int64   `json:"is_read"`
+	ReadAt        *string `json:"read_at"`
+	ItemCreatedAt string  `json:"item_created_at"`
+	CreatedAt     string  `json:"created_at"`
+	UpdatedAt     string  `json:"updated_at"`
 }
 
 type Tag struct {

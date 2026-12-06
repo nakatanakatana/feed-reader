@@ -92,14 +92,13 @@ func (q *Queries) CountItems(ctx context.Context, arg CountItemsParams) (int64, 
 
 const countTotalUnreadItems = `-- name: CountTotalUnreadItems :one
 SELECT
-  COUNT(DISTINCT fi.item_id) AS count
+  COUNT(*) AS count
 FROM
   item_reads ir
-JOIN
-  feed_items fi ON ir.item_id = fi.item_id
 WHERE
   ir.is_read = 0 AND
-  NOT EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = fi.item_id)
+  EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = ir.item_id) AND
+  NOT EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = ir.item_id)
 `
 
 func (q *Queries) CountTotalUnreadItems(ctx context.Context) (int64, error) {
@@ -184,7 +183,7 @@ JOIN
   feed_tags ft ON fi.feed_id = ft.feed_id
 WHERE
   ir.is_read = 0 AND
-  NOT EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = fi.item_id)
+  NOT EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = ir.item_id)
 GROUP BY
   ft.tag_id
 `
@@ -1763,22 +1762,17 @@ SELECT
 FROM
   item_reads
 WHERE
-  (
-    -- Cursor-based pagination: both cursor params set
-    ?1 IS NOT NULL
-    AND ?2 IS NOT NULL
-    AND (updated_at, item_id) > (?1, ?2)
-  )
-  OR (
-    -- Fallback to updated_after when cursor is not fully set
-    (?1 IS NULL OR ?2 IS NULL)
-    AND ?3 IS NOT NULL
-    AND (updated_at, item_id) > (?3, '')
-  )
-  OR (
-    -- No cursor and no updated_after: no filtering (match all)
-    (?1 IS NULL OR ?2 IS NULL)
-    AND ?3 IS NULL
+  (updated_at, item_id) > (
+    CASE
+      WHEN ?1 IS NOT NULL AND ?2 IS NOT NULL
+        THEN ?1
+      ELSE COALESCE(?3, '')
+    END,
+    CASE
+      WHEN ?1 IS NOT NULL AND ?2 IS NOT NULL
+        THEN ?2
+      ELSE ''
+    END
   )
 ORDER BY
   updated_at ASC,
@@ -1789,7 +1783,7 @@ LIMIT ?4
 type ListItemReadParams struct {
 	UpdatedAtCursor interface{} `json:"updated_at_cursor"`
 	ItemIDCursor    interface{} `json:"item_id_cursor"`
-	UpdatedAfter    interface{} `json:"updated_after"`
+	UpdatedAfter    *string     `json:"updated_after"`
 	Limit           int64       `json:"limit"`
 }
 
@@ -1845,20 +1839,17 @@ SELECT
 FROM
   items i
 WHERE
+  i.created_at >= COALESCE(?1, '') AND
+  (i.created_at, i.id) > (COALESCE(?2, ''), COALESCE(?3, '')) AND
   EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = i.id) AND
-  (?1 IS NULL OR EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = i.id AND fi.feed_id = ?1)) AND
-  (?2 IS NULL OR COALESCE((SELECT ir.is_read FROM item_reads ir WHERE ir.item_id = i.id), 0) = ?2) AND
-  (?3 IS NULL OR EXISTS (
-    SELECT 1 FROM feed_items fi 
-    JOIN feed_tags ft ON fi.feed_id = ft.feed_id 
-    WHERE fi.item_id = i.id AND ft.tag_id = ?3
+  (?4 IS NULL OR EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = i.id AND fi.feed_id = ?4)) AND
+  (?5 IS NULL OR COALESCE((SELECT ir.is_read FROM item_reads ir WHERE ir.item_id = i.id), 0) = ?5) AND
+  (?6 IS NULL OR EXISTS (
+    SELECT 1 FROM feed_items fi
+    JOIN feed_tags ft ON fi.feed_id = ft.feed_id
+    WHERE fi.item_id = i.id AND ft.tag_id = ?6
   )) AND
-  (?4 IS NULL OR i.created_at >= ?4) AND
-  (?5 IS NULL OR (CASE WHEN EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = i.id) THEN 1 ELSE 0 END = ?5)) AND
-  (
-    (?6 IS NULL AND ?7 IS NULL) OR
-    (i.created_at, i.id) > (?6, ?7)
-  )
+  (?7 IS NULL OR (CASE WHEN EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = i.id) THEN 1 ELSE 0 END = ?7))
 ORDER BY
   i.created_at ASC,
   i.id ASC
@@ -1866,13 +1857,13 @@ LIMIT ?8
 `
 
 type ListItemsParams struct {
+	Since           *string     `json:"since"`
+	CreatedAtCursor *string     `json:"created_at_cursor"`
+	IDCursor        *string     `json:"id_cursor"`
 	FeedID          interface{} `json:"feed_id"`
 	IsRead          interface{} `json:"is_read"`
 	TagID           interface{} `json:"tag_id"`
-	Since           interface{} `json:"since"`
 	IsBlocked       interface{} `json:"is_blocked"`
-	CreatedAtCursor interface{} `json:"created_at_cursor"`
-	IDCursor        interface{} `json:"id_cursor"`
 	Limit           int64       `json:"limit"`
 }
 
@@ -1894,13 +1885,13 @@ type ListItemsRow struct {
 
 func (q *Queries) ListItems(ctx context.Context, arg ListItemsParams) ([]ListItemsRow, error) {
 	rows, err := q.db.QueryContext(ctx, listItems,
+		arg.Since,
+		arg.CreatedAtCursor,
+		arg.IDCursor,
 		arg.FeedID,
 		arg.IsRead,
 		arg.TagID,
-		arg.Since,
 		arg.IsBlocked,
-		arg.CreatedAtCursor,
-		arg.IDCursor,
 		arg.Limit,
 	)
 	if err != nil {
@@ -1910,6 +1901,116 @@ func (q *Queries) ListItems(ctx context.Context, arg ListItemsParams) ([]ListIte
 	var items []ListItemsRow
 	for rows.Next() {
 		var i ListItemsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Url,
+			&i.Title,
+			&i.Description,
+			&i.PublishedAt,
+			&i.Author,
+			&i.Guid,
+			&i.Content,
+			&i.ImageUrl,
+			&i.Categories,
+			&i.CreatedAt,
+			&i.FeedID,
+			&i.IsRead,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listItemsByReadStatus = `-- name: ListItemsByReadStatus :many
+SELECT
+  i.id,
+  i.url,
+  i.title,
+  CAST(COALESCE(SUBSTR(i.description, 1, 140), '') AS TEXT) AS description,
+  i.published_at,
+  i.author,
+  i.guid,
+  i.content,
+  i.image_url,
+  i.categories,
+  i.created_at,
+  CAST((SELECT fi.feed_id FROM feed_items fi WHERE fi.item_id = ir.item_id LIMIT 1) AS TEXT) AS feed_id,
+  CAST(ir.is_read AS INTEGER) AS is_read
+FROM
+  item_reads ir
+JOIN
+  items i ON i.id = ir.item_id
+WHERE
+  ir.is_read = ?1 AND
+  ir.item_created_at >= COALESCE(?2, '') AND
+  (ir.item_created_at, ir.item_id) > (COALESCE(?3, ''), COALESCE(?4, '')) AND
+  EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = ir.item_id) AND
+  (?5 IS NULL OR EXISTS (SELECT 1 FROM feed_items fi WHERE fi.item_id = ir.item_id AND fi.feed_id = ?5)) AND
+  (?6 IS NULL OR EXISTS (
+    SELECT 1 FROM feed_items fi
+    JOIN feed_tags ft ON fi.feed_id = ft.feed_id
+    WHERE fi.item_id = ir.item_id AND ft.tag_id = ?6
+  )) AND
+  (?7 IS NULL OR (CASE WHEN EXISTS (SELECT 1 FROM item_blocks ib WHERE ib.item_id = ir.item_id) THEN 1 ELSE 0 END = ?7))
+ORDER BY
+  ir.item_created_at ASC,
+  ir.item_id ASC
+LIMIT ?8
+`
+
+type ListItemsByReadStatusParams struct {
+	IsRead          int64       `json:"is_read"`
+	Since           *string     `json:"since"`
+	CreatedAtCursor *string     `json:"created_at_cursor"`
+	IDCursor        *string     `json:"id_cursor"`
+	FeedID          interface{} `json:"feed_id"`
+	TagID           interface{} `json:"tag_id"`
+	IsBlocked       interface{} `json:"is_blocked"`
+	Limit           int64       `json:"limit"`
+}
+
+type ListItemsByReadStatusRow struct {
+	ID          string  `json:"id"`
+	Url         string  `json:"url"`
+	Title       *string `json:"title"`
+	Description string  `json:"description"`
+	PublishedAt *string `json:"published_at"`
+	Author      *string `json:"author"`
+	Guid        *string `json:"guid"`
+	Content     *string `json:"content"`
+	ImageUrl    *string `json:"image_url"`
+	Categories  *string `json:"categories"`
+	CreatedAt   string  `json:"created_at"`
+	FeedID      string  `json:"feed_id"`
+	IsRead      int64   `json:"is_read"`
+}
+
+func (q *Queries) ListItemsByReadStatus(ctx context.Context, arg ListItemsByReadStatusParams) ([]ListItemsByReadStatusRow, error) {
+	rows, err := q.db.QueryContext(ctx, listItemsByReadStatus,
+		arg.IsRead,
+		arg.Since,
+		arg.CreatedAtCursor,
+		arg.IDCursor,
+		arg.FeedID,
+		arg.TagID,
+		arg.IsBlocked,
+		arg.Limit,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListItemsByReadStatusRow
+	for rows.Next() {
+		var i ListItemsByReadStatusRow
 		if err := rows.Scan(
 			&i.ID,
 			&i.Url,
@@ -2336,7 +2437,7 @@ ON CONFLICT(item_id) DO UPDATE SET
   is_read = excluded.is_read,
   read_at = excluded.read_at,
   updated_at = (strftime('%FT%TZ', 'now'))
-RETURNING item_id, is_read, read_at, created_at, updated_at
+RETURNING item_id, is_read, read_at, item_created_at, created_at, updated_at
 `
 
 type SetItemReadParams struct {
@@ -2352,6 +2453,7 @@ func (q *Queries) SetItemRead(ctx context.Context, arg SetItemReadParams) (ItemR
 		&i.ItemID,
 		&i.IsRead,
 		&i.ReadAt,
+		&i.ItemCreatedAt,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 	)
