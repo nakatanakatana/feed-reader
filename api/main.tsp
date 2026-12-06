@@ -47,6 +47,13 @@ model ItemFeed {
   title: string;
 }
 
+model ItemEmbed {
+  provider: string;
+  embedUrl: string;
+  width?: int32;
+  height?: int32;
+}
+
 model Item {
   id: string;
   url: string;
@@ -60,6 +67,7 @@ model Item {
   imageUrl: string;
   categories: string;
   feeds?: ItemFeed[];
+  embed?: ItemEmbed;
   createdAt: DateTime;
 }
 

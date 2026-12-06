@@ -2,11 +2,13 @@ package httpapi
 
 import (
 	"context"
+	"database/sql"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"log/slog"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -337,6 +339,26 @@ func (h *OpenAPIHandler) ItemsGet(ctx context.Context, request openapi.ItemsGetR
 	}
 	itemFeeds := itemFeedsToOpenAPI(feeds)
 	item.Feeds = &itemFeeds
+	embed, err := h.store.GetItemEmbed(ctx, request.Id)
+	if err != nil {
+		if !errors.Is(err, sql.ErrNoRows) {
+			return openapi.ItemsGet500JSONResponse{Code: "internal", Message: err.Error()}, nil
+		}
+	} else {
+		itemEmbed := openapi.ItemEmbed{
+			Provider: embed.Provider,
+			EmbedUrl: embed.EmbedUrl,
+		}
+		if embed.Width != nil && *embed.Width > 0 && *embed.Width <= math.MaxInt32 {
+			w := int32(*embed.Width)
+			itemEmbed.Width = &w
+		}
+		if embed.Height != nil && *embed.Height > 0 && *embed.Height <= math.MaxInt32 {
+			h := int32(*embed.Height)
+			itemEmbed.Height = &h
+		}
+		item.Embed = &itemEmbed
+	}
 	return openapi.ItemsGet200JSONResponse(openapi.GetItemResponse{Item: &item}), nil
 }
 

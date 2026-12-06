@@ -30,12 +30,20 @@ export interface ListItem {
   url?: string;
 }
 
+export interface ItemEmbed {
+  provider: string;
+  embedUrl: string;
+  width?: number;
+  height?: number;
+}
+
 export interface Item extends ListItem {
   author?: string;
   categories?: string;
   imageUrl?: string;
   content?: string;
   feeds?: ItemFeed[];
+  embed?: ItemEmbed;
 }
 
 export interface ItemFeed {
@@ -58,6 +66,7 @@ export interface ConnectItemShape {
   imageUrl: string;
   content: string;
   feeds?: ItemFeed[];
+  embed?: ItemEmbed;
 }
 
 export const mapConnectItem = (item: ConnectItemShape): Item => ({
@@ -74,6 +83,7 @@ export const mapConnectItem = (item: ConnectItemShape): Item => ({
   imageUrl: item.imageUrl,
   content: item.content,
   feeds: item.feeds,
+  embed: item.embed,
 });
 
 export const mapOpenAPIItem = (item: OpenAPIItem): Item => ({
@@ -90,6 +100,14 @@ export const mapOpenAPIItem = (item: OpenAPIItem): Item => ({
   imageUrl: item.imageUrl,
   content: item.content ?? "",
   feeds: item.feeds,
+  embed: item.embed
+    ? {
+        provider: item.embed.provider,
+        embedUrl: item.embed.embedUrl,
+        width: item.embed.width,
+        height: item.embed.height,
+      }
+    : undefined,
 });
 
 const timestampToISOString = (

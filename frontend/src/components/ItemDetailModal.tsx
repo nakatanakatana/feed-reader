@@ -24,6 +24,7 @@ import { isReadOnly } from "../lib/readonly";
 import { ToastViewport, useToast, toast } from "../lib/toast";
 import { URLParser } from "../lib/url-parser";
 import { useSwipe } from "../lib/use-swipe";
+import { getSafeEmbedUrl, ItemEmbedPlayer } from "./ItemEmbedPlayer";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 import { ActionButton } from "./ui/ActionButton";
 import {
@@ -912,6 +913,7 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                 const content = data.content || data.description || "";
                 return content.includes(imageUrl);
               };
+              const hasValidEmbed = () => !!getSafeEmbedUrl(itemData().embed);
 
               return (
                 <>
@@ -1052,7 +1054,20 @@ export function ItemDetailModal(props: ItemDetailModalProps) {
                     </Show>
                   </div>
 
-                  <Show when={itemData().imageUrl && !isImageInContent()}>
+                  <Show when={hasValidEmbed()}>
+                    <ItemEmbedPlayer
+                      embed={itemData().embed}
+                      title={itemData().title}
+                    />
+                  </Show>
+
+                  <Show
+                    when={
+                      !hasValidEmbed() &&
+                      itemData().imageUrl &&
+                      !isImageInContent()
+                    }
+                  >
                     <div class={css({ my: "4" })}>
                       <img
                         src={itemData().imageUrl}

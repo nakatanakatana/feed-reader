@@ -25,6 +25,7 @@ type FetcherService struct {
 	fetchInterval time.Duration
 	fetching      sync.Map // feedID -> struct{}{}
 	tracer        trace.Tracer
+	embedResolver EmbedResolver
 }
 
 // NewFetcherService creates a new FetcherService.
@@ -38,6 +39,12 @@ func NewFetcherService(s *store.Store, f FeedFetcher, p *WorkerPool, wq *WriteQu
 		fetchInterval: fetchInterval,
 		tracer:        otel.Tracer("fetcher_service"),
 	}
+}
+
+// WithEmbedResolver configures an optional EmbedResolver used for newly fetched items.
+func (s *FetcherService) WithEmbedResolver(r EmbedResolver) *FetcherService {
+	s.embedResolver = r
+	return s
 }
 
 // FetchFeedsByIDsSync initiates the fetching process for specified feeds and waits for completion.
@@ -122,7 +129,9 @@ func (s *FetcherService) fetchAndSaveSync(ctx context.Context, f store.FullFeed)
 			ResultChan: resChan,
 		}
 		for _, item := range parsedFeed.Items {
-			job.Items = append(job.Items, s.normalizeItem(f.ID, item))
+			params := s.normalizeItem(f.ID, item)
+			params.Embed = s.resolveEmbed(ctx, params.Url)
+			job.Items = append(job.Items, params)
 		}
 		s.writeQueue.Submit(job)
 
@@ -263,7 +272,9 @@ func (s *FetcherService) FetchAndSave(ctx context.Context, f store.FullFeed) err
 			Items: make([]store.SaveFetchedItemParams, 0, len(parsedFeed.Items)),
 		}
 		for _, item := range parsedFeed.Items {
-			job.Items = append(job.Items, s.normalizeItem(f.ID, item))
+			params := s.normalizeItem(f.ID, item)
+			params.Embed = s.resolveEmbed(ctx, params.Url)
+			job.Items = append(job.Items, params)
 		}
 		s.writeQueue.Submit(job)
 	}
@@ -309,6 +320,30 @@ func (s *FetcherService) normalizeItem(feedID string, item *gofeed.Item) store.S
 	}
 
 	return params
+}
+
+func (s *FetcherService) resolveEmbed(ctx context.Context, itemURL string) *store.ItemEmbedInput {
+	if s.embedResolver == nil || itemURL == "" {
+		return nil
+	}
+	lookupURL := itemURL
+	if cleaned, err := store.CleanURL(itemURL); err == nil {
+		lookupURL = cleaned
+	}
+	exists, err := s.store.ItemExistsByURL(ctx, lookupURL)
+	if err != nil {
+		s.logger.WarnContext(ctx, "failed to check item existence before embed resolution", "url", lookupURL, "error", err)
+		return nil
+	}
+	if exists {
+		return nil
+	}
+	embed, err := s.embedResolver.Resolve(ctx, lookupURL)
+	if err != nil {
+		s.logger.WarnContext(ctx, "failed to resolve item embed", "url", lookupURL, "error", err)
+		return nil
+	}
+	return embed
 }
 
 func (s *FetcherService) getNextFetchInterval(ctx context.Context, feedID string, newItems []*gofeed.Item) time.Duration {
