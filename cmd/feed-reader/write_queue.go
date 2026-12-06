@@ -260,11 +260,7 @@ func executeSaveItemsChunk(ctx context.Context, q *store.Queries, items []store.
 				Height:   params.Embed.Height,
 			})
 			if err != nil {
-				err = fmt.Errorf("failed to upsert item embed: %w", err)
-				if j.ResultChan != nil {
-					j.ResultChan <- SaveItemsResult{Error: err}
-				}
-				return err
+				return 0, fmt.Errorf("failed to upsert item embed: %w", err)
 			}
 		}
 
