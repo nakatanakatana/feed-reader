@@ -81,8 +81,8 @@ github.com/aws/aws-sdk-go-v2/service/sts v1.41.5 h1:SciGFVNZ4mHdm7gpD1dgZYnCuVdX
 github.com/aws/aws-sdk-go-v2/service/sts v1.41.5/go.mod h1:iW40X4QBmUxdP+fZNOpfmkdMZqsovezbAeO+Ubiv2pk=
 github.com/aws/smithy-go v1.24.2 h1:FzA3bu/nt/vDvmnkg+R8Xl46gmzEDam6mZ1hzmwXFng=
 github.com/aws/smithy-go v1.24.2/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
-github.com/benbjohnson/litestream v0.5.19 h1:Uqa3dnOjLVil33jwtKmxBAlVWBVWtZhYpllnWMDzCS8=
-github.com/benbjohnson/litestream v0.5.19/go.mod h1:lv03m33tBhM/UA78haCzQzCEiP2A2YSDRrVqr79mg6k=
+github.com/benbjohnson/litestream v0.5.20 h1:PWeJ4vREYekQgerR0wsWzErVf91bHvDOY+xcYtvFOzA=
+github.com/benbjohnson/litestream v0.5.20/go.mod h1:iV+2y9Ycw+odGNpnS8r0abNHIqX5rrWeSrgJSpGEPkc=
 github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
 github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
 github.com/bmatcuk/doublestar v1.1.1/go.mod h1:UD6OnuiIn0yFxxA2le/rnRU1G4RaI4UvFv1sNto9p6w=
