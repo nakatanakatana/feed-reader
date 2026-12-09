@@ -18,7 +18,9 @@ RUN npm run build -- --emptyOutDir true
 # Shared Go module download (pure Go; no C compiler or libsqlite)
 FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS go-deps
 WORKDIR /app
-RUN go install go.opentelemetry.io/otelc/tool/cmd/otelc@v1.3.0
+# renovate: datasource=go depName=go.opentelemetry.io/otelc
+ARG OTELC_VERSION=v1.3.0
+RUN go install go.opentelemetry.io/otelc/tool/cmd/otelc@${OTELC_VERSION}
 COPY go.mod go.sum ./
 RUN go mod download
 
