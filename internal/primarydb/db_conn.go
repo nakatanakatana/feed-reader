@@ -8,17 +8,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
-	"sync"
 
-	"github.com/XSAM/otelsql"
-	"github.com/nakatanakatana/feed-reader/internal/telemetry"
 	_ "modernc.org/sqlite"
-)
-
-var (
-	otelDriverName  string
-	otelOnce        sync.Once
-	otelRegisterErr error
 )
 
 func OpenDB(dsn string) (*sql.DB, error) {
@@ -26,13 +17,6 @@ func OpenDB(dsn string) (*sql.DB, error) {
 }
 
 func OpenDBContext(ctx context.Context, dsn string) (*sql.DB, error) {
-	otelOnce.Do(func() {
-		otelDriverName, otelRegisterErr = otelsql.Register("sqlite", telemetry.SQLiteOTelOptions()...)
-	})
-	if otelRegisterErr != nil {
-		return nil, fmt.Errorf("failed to register otelsql driver: %w", otelRegisterErr)
-	}
-
 	inMemory := strings.HasPrefix(dsn, ":memory:") || strings.Contains(dsn, "mode=memory")
 
 	var separator string
@@ -58,7 +42,7 @@ func OpenDBContext(ctx context.Context, dsn string) (*sql.DB, error) {
 
 	finalDSN := dsn + separator + strings.Join(pragmas, "&")
 
-	db, err := sql.Open(otelDriverName, finalDSN)
+	db, err := sql.Open("sqlite", finalDSN)
 	if err != nil {
 		return nil, fmt.Errorf("failed to open database: %w", err)
 	}

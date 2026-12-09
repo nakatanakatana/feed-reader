@@ -11,7 +11,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/nakatanakatana/feed-reader/internal/telemetry"
 	"github.com/nakatanakatana/feed-reader/store"
 )
 
@@ -45,10 +44,10 @@ func NewRegistryEmbedResolver(client *http.Client, providers ...EmbedProvider) *
 	if client == nil {
 		client = &http.Client{
 			Timeout: defaultEmbedTimeout,
-			Transport: telemetry.NewHTTPTransport(&userAgentTransport{
+			Transport: &userAgentTransport{
 				base: http.DefaultTransport,
 				ua:   UserAgent,
-			}),
+			},
 		}
 	}
 	return &RegistryEmbedResolver{
