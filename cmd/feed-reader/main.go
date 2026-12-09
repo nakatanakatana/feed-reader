@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
@@ -13,7 +14,6 @@ import (
 	"github.com/nakatanakatana/feed-reader/frontend"
 	"github.com/nakatanakatana/feed-reader/internal/httpapi"
 	"github.com/nakatanakatana/feed-reader/internal/primarydb"
-	"github.com/nakatanakatana/feed-reader/internal/telemetry"
 	"github.com/nakatanakatana/feed-reader/sql"
 	"github.com/nakatanakatana/feed-reader/store"
 )
@@ -38,19 +38,7 @@ func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	logger := telemetry.NewJSONLogger(os.Stdout, nil)
-
-	// Initialize OTEL
-	otelShutdown, err := InitOTEL(ctx, logger)
-	if err != nil {
-		logger.ErrorContext(ctx, "failed to initialize OTEL", "error", err)
-		os.Exit(1)
-	}
-	defer func() {
-		if err := telemetry.ShutdownWithTimeout(otelShutdown, telemetry.DefaultShutdownTimeout); err != nil {
-			logger.ErrorContext(context.Background(), "failed to shutdown OTEL", "error", err)
-		}
-	}()
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
 
 	var cfg config
 	if err := env.Parse(&cfg); err != nil {
@@ -121,7 +109,7 @@ func main() {
 
 	server := &http.Server{
 		Addr:      ":" + cfg.Port,
-		Handler:   telemetry.NewHTTPHandler(mux, "feed-reader"),
+		Handler:   mux,
 		Protocols: &protocols,
 	}
 

@@ -1,4 +1,4 @@
-.PHONY: setup gen gen-api dev frontend test lint build
+.PHONY: setup gen gen-api dev frontend test lint build build-backend-otel
 
 setup-aqua:
 	aqua install -l
@@ -65,6 +65,9 @@ fix: fix-backend fix-frontend
 
 build-backend:
 	go build -o dist/ ./cmd/...
+
+build-backend-otel:
+	otelc go build -o dist/ ./cmd/...
 
 build-frontend:
 	npm run build

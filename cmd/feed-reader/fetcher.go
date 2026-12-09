@@ -9,7 +9,6 @@ import (
 	"github.com/hashicorp/go-retryablehttp"
 	"github.com/mmcdole/gofeed"
 	"github.com/nakatanakatana/feed-reader/internal/httpapi"
-	"github.com/nakatanakatana/feed-reader/internal/telemetry"
 	"github.com/nakatanakatana/feed-reader/store"
 )
 
@@ -37,10 +36,10 @@ func NewGofeedFetcher(s *store.Store, writeQueue *WriteQueueService) *GofeedFetc
 	retryClient.Logger = nil // Disable verbose logging by default
 
 	client := retryClient.StandardClient()
-	client.Transport = telemetry.NewHTTPTransport(&userAgentTransport{
+	client.Transport = &userAgentTransport{
 		base: client.Transport,
 		ua:   UserAgent,
-	})
+	}
 
 	return &GofeedFetcher{
 		client:     client,

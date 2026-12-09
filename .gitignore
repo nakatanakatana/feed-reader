@@ -58,3 +58,7 @@ frontend/src/lib/api/index.ts
 frontend/src/lib/api/schemas/
 
 docs/superpowers/plans
+
+# OpenTelemetry compile-time instrumentation (otelc)
+.otelc-build/
+.otelc-build.lock
