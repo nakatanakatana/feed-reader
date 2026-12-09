@@ -1,5 +1,21 @@
 # Changelog
 
+## [v0.32.0](https://github.com/nakatanakatana/feed-reader/compare/v0.31.0...v0.32.0) - 2026-12-09
+
+### Maintenance & Others
+- chore(deps): update kubb by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1384
+- fix(deps): update module github.com/mmcdole/gofeed to v1.7.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1386
+- chore(deps): update dependency aquaproj/aqua-registry to v4.598.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1391
+- chore(deps): update aquaproj/aqua-installer action to v4.2.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1390
+- chore(deps): update dependency msw to v3.0.9 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1389
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.16.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1388
+- chore(deps): update dependency golang/go to v1.27.5 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1393
+- fix(deps): update dependency @tanstack/router-plugin to v1.170.1 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1394
+- fix(deps): update module github.com/benbjohnson/litestream to v0.5.20 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1395
+- chore(deps): update dependency aquaproj/aqua-registry to v4.599.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1396
+- fix(deps): update solidjs to v2.0.5 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1398
+- refactor(telemetry): migrate manual instrumentation to otelc by @nakatanakatana in https://github.com/nakatanakatana/feed-reader/pull/1397
+
 ## [v0.31.0](https://github.com/nakatanakatana/feed-reader/compare/v0.30.0...v0.31.0) - 2026-12-06
 
 ### Maintenance & Others
