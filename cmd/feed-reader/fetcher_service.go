@@ -26,6 +26,7 @@ type FetcherService struct {
 	fetching      sync.Map // feedID -> struct{}{}
 	tracer        trace.Tracer
 	embedResolver EmbedResolver
+	now           func() time.Time
 }
 
 // NewFetcherService creates a new FetcherService.
@@ -38,6 +39,7 @@ func NewFetcherService(s *store.Store, f FeedFetcher, p *WorkerPool, wq *WriteQu
 		logger:        l,
 		fetchInterval: fetchInterval,
 		tracer:        otel.Tracer("fetcher_service"),
+		now:           time.Now,
 	}
 }
 
@@ -45,6 +47,21 @@ func NewFetcherService(s *store.Store, f FeedFetcher, p *WorkerPool, wq *WriteQu
 func (s *FetcherService) WithEmbedResolver(r EmbedResolver) *FetcherService {
 	s.embedResolver = r
 	return s
+}
+
+// WithNow overrides the clock function used by FetcherService.
+func (s *FetcherService) WithNow(now func() time.Time) *FetcherService {
+	if now != nil {
+		s.now = now
+	}
+	return s
+}
+
+func (s *FetcherService) nowUTC() time.Time {
+	if s.now != nil {
+		return s.now().UTC()
+	}
+	return time.Now().UTC()
 }
 
 // FetchFeedsByIDsSync initiates the fetching process for specified feeds and waits for completion.
@@ -172,7 +189,7 @@ func (s *FetcherService) FetchAllFeeds(ctx context.Context) error {
 			continue
 		}
 		if len(windows) > 0 {
-			now := time.Now().UTC()
+			now := s.nowUTC()
 			adjusted := AdjustNextFetchForIgnoreWindows(now, windows)
 			if adjusted.After(now) {
 				s.logger.InfoContext(ctx, "feed is in ignore window, skipping fetch", "feed_id", row.ID, "next_fetch", adjusted)
@@ -359,7 +376,7 @@ func (s *FetcherService) getNextFetchInterval(ctx context.Context, feedID string
 			pubDates = append(pubDates, *item.PublishedParsed)
 		} else {
 			// Fallback to current time for discovery of items without publication date
-			pubDates = append(pubDates, time.Now().UTC())
+			pubDates = append(pubDates, s.nowUTC())
 		}
 	}
 
@@ -375,12 +392,12 @@ func (s *FetcherService) getNextFetchInterval(ctx context.Context, feedID string
 		return baseInterval
 	}
 
-	nextFetchTime := time.Now().UTC().Add(baseInterval)
+	nextFetchTime := s.nowUTC().Add(baseInterval)
 	return AdjustIntervalForPeak(distribution, baseInterval, minInterval, nextFetchTime)
 }
 
 func (s *FetcherService) markFetched(ctx context.Context, feedID string, items []*gofeed.Item) {
-	now := time.Now().UTC()
+	now := s.nowUTC()
 	lastFetched := now.Format(time.RFC3339)
 	interval := s.getNextFetchInterval(ctx, feedID, items)
 	nextFetchTime := now.Add(interval)
