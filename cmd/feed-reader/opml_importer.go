@@ -8,7 +8,7 @@ import (
 	"log/slog"
 	"sync"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 	"github.com/nakatanakatana/feed-reader/internal/httpapi"
 	"github.com/nakatanakatana/feed-reader/store"
 	"golang.org/x/sync/errgroup"
@@ -139,10 +139,6 @@ func (i *OPMLImporter) ImportSync(ctx context.Context, opmlContent []byte) (*Imp
 				}
 				return &s
 			}
-			var imageUrl *string
-			if sf.fetchedFeed.Image != nil {
-				imageUrl = strPtr(sf.fetchedFeed.Image.URL)
-			}
 			title := sf.fetchedFeed.Title
 			if sf.opmlFeed.Title != "" {
 				title = sf.opmlFeed.Title
@@ -155,10 +151,10 @@ func (i *OPMLImporter) ImportSync(ctx context.Context, opmlContent []byte) (*Imp
 				Description: strPtr(sf.fetchedFeed.Description),
 				Link:        strPtr(sf.fetchedFeed.Link),
 				Lang:        strPtr(sf.fetchedFeed.Language),
-				ImageUrl:    imageUrl,
+				ImageUrl:    strPtr(sf.fetchedFeed.Image.URL),
 				Copyright:   strPtr(sf.fetchedFeed.Copyright),
-				FeedType:    strPtr(sf.fetchedFeed.FeedType),
-				FeedVersion: strPtr(sf.fetchedFeed.FeedVersion),
+				FeedType:    strPtr(string(sf.fetchedFeed.Format)),
+				FeedVersion: strPtr(sf.fetchedFeed.Version),
 			})
 			if err != nil {
 				return err

@@ -973,10 +973,6 @@ func (h *OpenAPIHandler) createFeedFromURL(ctx context.Context, feedURL string, 
 		}
 		return &value
 	}
-	var imageURL *string
-	if fetchedFeed.Image != nil {
-		imageURL = strPtr(fetchedFeed.Image.URL)
-	}
 	title := fetchedFeed.Title
 	if titleOverride != nil && *titleOverride != "" {
 		title = *titleOverride
@@ -988,10 +984,10 @@ func (h *OpenAPIHandler) createFeedFromURL(ctx context.Context, feedURL string, 
 		Description: strPtr(fetchedFeed.Description),
 		Link:        strPtr(fetchedFeed.Link),
 		Lang:        strPtr(fetchedFeed.Language),
-		ImageUrl:    imageURL,
+		ImageUrl:    strPtr(fetchedFeed.Image.URL),
 		Copyright:   strPtr(fetchedFeed.Copyright),
-		FeedType:    strPtr(fetchedFeed.FeedType),
-		FeedVersion: strPtr(fetchedFeed.FeedVersion),
+		FeedType:    strPtr(string(fetchedFeed.Format)),
+		FeedVersion: strPtr(fetchedFeed.Version),
 	})
 	if err != nil {
 		return nil, err

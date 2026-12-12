@@ -1,6 +1,7 @@
 package main
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -8,7 +9,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 	"github.com/nakatanakatana/feed-reader/store"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
@@ -145,8 +146,8 @@ func (s *FetcherService) fetchAndSaveSync(ctx context.Context, f store.FullFeed)
 			Items:      make([]store.SaveFetchedItemParams, 0, len(parsedFeed.Items)),
 			ResultChan: resChan,
 		}
-		for _, item := range parsedFeed.Items {
-			params := s.normalizeItem(f.ID, item)
+		for i := range parsedFeed.Items {
+			params := s.normalizeItem(f.ID, &parsedFeed.Items[i])
 			params.Embed = s.resolveEmbed(ctx, params.Url)
 			job.Items = append(job.Items, params)
 		}
@@ -288,8 +289,8 @@ func (s *FetcherService) FetchAndSave(ctx context.Context, f store.FullFeed) err
 		job := &SaveItemsJob{
 			Items: make([]store.SaveFetchedItemParams, 0, len(parsedFeed.Items)),
 		}
-		for _, item := range parsedFeed.Items {
-			params := s.normalizeItem(f.ID, item)
+		for i := range parsedFeed.Items {
+			params := s.normalizeItem(f.ID, &parsedFeed.Items[i])
 			params.Embed = s.resolveEmbed(ctx, params.Url)
 			job.Items = append(job.Items, params)
 		}
@@ -309,30 +310,39 @@ func (s *FetcherService) normalizeItem(feedID string, item *gofeed.Item) store.S
 		Url:         item.Link,
 		Title:       &item.Title,
 		Description: &item.Description,
-		Guid:        &item.GUID,
+		Guid:        &item.ID,
 		Content:     &item.Content,
 	}
-	if item.PublishedParsed != nil {
-		pubAt := item.PublishedParsed.Format(time.RFC3339)
+	if !item.Published.IsZero() {
+		pubAt := item.Published.Format(time.RFC3339)
 		params.PublishedAt = &pubAt
 	}
 
-	if item.Image != nil {
+	if item.Image.URL != "" {
 		params.ImageUrl = &item.Image.URL
 	}
 
-	if item.Author != nil && item.Author.Name != "" {
-		params.Author = &item.Author.Name
-	} else if len(item.Authors) > 0 && item.Authors[0].Name != "" {
-		params.Author = &item.Authors[0].Name
+	for i := range item.Authors {
+		if item.Authors[i].Name != "" {
+			params.Author = &item.Authors[i].Name
+			break
+		}
 	}
 
 	if len(item.Categories) > 0 {
-		// Simple JSON encoding
-		// We ignore error here as []string should always be encodable
-		if b, err := json.Marshal(item.Categories); err == nil {
-			cat := string(b)
-			params.Categories = &cat
+		categories := make([]string, 0, len(item.Categories))
+		for _, c := range item.Categories {
+			if name := cmp.Or(c.Label, c.Term); name != "" {
+				categories = append(categories, name)
+			}
+		}
+		if len(categories) > 0 {
+			// Simple JSON encoding
+			// We ignore error here as []string should always be encodable
+			if b, err := json.Marshal(categories); err == nil {
+				cat := string(b)
+				params.Categories = &cat
+			}
 		}
 	}
 
@@ -363,7 +373,7 @@ func (s *FetcherService) resolveEmbed(ctx context.Context, itemURL string) *stor
 	return embed
 }
 
-func (s *FetcherService) getNextFetchInterval(ctx context.Context, feedID string, newItems []*gofeed.Item) time.Duration {
+func (s *FetcherService) getNextFetchInterval(ctx context.Context, feedID string, newItems []gofeed.Item) time.Duration {
 	pubDates, err := s.store.ListRecentItemHybridDates(ctx, feedID, 10)
 	if err != nil {
 		s.logger.WarnContext(ctx, "failed to list recent items for interval calculation, using default interval", "feed_id", feedID, "error", err)
@@ -372,8 +382,8 @@ func (s *FetcherService) getNextFetchInterval(ctx context.Context, feedID string
 
 	// Merge with newly fetched dates to ensure adaptive calculation uses the most current data
 	for _, item := range newItems {
-		if item.PublishedParsed != nil {
-			pubDates = append(pubDates, *item.PublishedParsed)
+		if !item.Published.IsZero() {
+			pubDates = append(pubDates, item.Published)
 		} else {
 			// Fallback to current time for discovery of items without publication date
 			pubDates = append(pubDates, s.nowUTC())
@@ -396,7 +406,7 @@ func (s *FetcherService) getNextFetchInterval(ctx context.Context, feedID string
 	return AdjustIntervalForPeak(distribution, baseInterval, minInterval, nextFetchTime)
 }
 
-func (s *FetcherService) markFetched(ctx context.Context, feedID string, items []*gofeed.Item) {
+func (s *FetcherService) markFetched(ctx context.Context, feedID string, items []gofeed.Item) {
 	now := s.nowUTC()
 	lastFetched := now.Format(time.RFC3339)
 	interval := s.getNextFetchInterval(ctx, feedID, items)

@@ -4,7 +4,7 @@ import (
 	"context"
 	"io/fs"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 	"github.com/nakatanakatana/feed-reader/store"
 )
 
