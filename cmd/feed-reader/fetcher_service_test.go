@@ -340,25 +340,26 @@ func TestFetcherService_AdaptiveInterval(t *testing.T) {
 }
 
 func TestFetcherService_PeakAwareInterval(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	queries, db := setupTestDB(t)
 	s := store.NewStore(db)
 
+	fixedNow := time.Now().UTC().Truncate(24 * time.Hour).Add(12 * time.Hour)
 	logger := slog.New(slog.NewJSONHandler(&bytes.Buffer{}, nil))
 	defaultInterval := 1 * time.Hour
 	wq := NewWriteQueueService(s, WriteQueueConfig{MaxBatchSize: 1, FlushInterval: 10 * time.Millisecond}, logger)
 	go wq.Start(ctx)
 	fetcher := &mockFetcher{feed: &gofeed.Feed{}}
-	service := NewFetcherService(s, fetcher, nil, wq, logger, defaultInterval)
+	service := NewFetcherService(s, fetcher, nil, wq, logger, defaultInterval).WithNow(func() time.Time {
+		return fixedNow
+	})
 
 	t.Run("peak adjustment", func(t *testing.T) {
 		feed, _ := queries.CreateFeed(ctx, store.CreateFeedParams{ID: "peaky", Url: "http://peaky"})
 
-		// Current time
-		now := time.Now().UTC()
-		// We want nextFetchTime (now + baseInterval) to fall into a peak bucket.
+		// We want nextFetchTime (fixedNow + baseInterval) to fall into a peak bucket.
 		// baseInterval will be 24h because we have items 7 days apart.
-		peakTime := now.Add(24 * time.Hour)
+		peakTime := fixedNow.Add(24 * time.Hour)
 
 		// Create a peak distribution for peakTime (DOW and Hour)
 		// Item 1: 7 days ago, same DOW and Hour as peakTime
@@ -428,21 +429,23 @@ func (f *trackingFetcher) WasFetched(feedID string) bool {
 }
 
 func TestFetcherService_MarkFetched_IgnoreWindows(t *testing.T) {
-	ctx := context.Background()
+	fixedNow := time.Date(2026, time.January, 5, 12, 0, 0, 0, time.UTC)
 
 	t.Run("directly attached ignore window", func(t *testing.T) {
+		ctx := t.Context()
 		queries, db := setupTestDB(t)
 		s := store.NewStore(db)
 		logger := slog.New(slog.NewJSONHandler(&bytes.Buffer{}, nil))
 		wq := NewWriteQueueService(s, WriteQueueConfig{MaxBatchSize: 1, FlushInterval: 10 * time.Millisecond}, logger)
 		go wq.Start(ctx)
-		service := NewFetcherService(s, &mockFetcher{}, nil, wq, logger, 30*time.Minute)
+		service := NewFetcherService(s, &mockFetcher{}, nil, wq, logger, 30*time.Minute).WithNow(func() time.Time {
+			return fixedNow
+		})
 
 		feed, err := queries.CreateFeed(ctx, store.CreateFeedParams{ID: "feed-direct-iw", Url: "http://direct-iw"})
 		assert.NilError(t, err)
 
-		now := time.Now().UTC()
-		todayWeekday := int(now.Weekday())
+		todayWeekday := int(fixedNow.Weekday())
 		iw, err := queries.CreateIgnoreWindow(ctx, store.CreateIgnoreWindowParams{
 			ID:         "iw-direct",
 			Name:       "Today Direct Blackout",
@@ -469,17 +472,20 @@ func TestFetcherService_MarkFetched_IgnoreWindows(t *testing.T) {
 		nextFetch, err := time.Parse(time.RFC3339, *updated.NextFetch)
 		assert.NilError(t, err)
 
-		expectedEnd := time.Date(now.Year(), now.Month(), now.Day()+1, 0, 0, 0, 0, time.UTC)
+		expectedEnd := time.Date(fixedNow.Year(), fixedNow.Month(), fixedNow.Day()+1, 0, 0, 0, 0, time.UTC)
 		assert.Equal(t, nextFetch.Unix(), expectedEnd.Unix(), "next_fetch should be adjusted to end of ignore window")
 	})
 
 	t.Run("tag attached ignore window", func(t *testing.T) {
+		ctx := t.Context()
 		queries, db := setupTestDB(t)
 		s := store.NewStore(db)
 		logger := slog.New(slog.NewJSONHandler(&bytes.Buffer{}, nil))
 		wq := NewWriteQueueService(s, WriteQueueConfig{MaxBatchSize: 1, FlushInterval: 10 * time.Millisecond}, logger)
 		go wq.Start(ctx)
-		service := NewFetcherService(s, &mockFetcher{}, nil, wq, logger, 30*time.Minute)
+		service := NewFetcherService(s, &mockFetcher{}, nil, wq, logger, 30*time.Minute).WithNow(func() time.Time {
+			return fixedNow
+		})
 
 		feed, err := queries.CreateFeed(ctx, store.CreateFeedParams{ID: "feed-tag-iw", Url: "http://tag-iw"})
 		assert.NilError(t, err)
@@ -496,8 +502,7 @@ func TestFetcherService_MarkFetched_IgnoreWindows(t *testing.T) {
 		})
 		assert.NilError(t, err)
 
-		now := time.Now().UTC()
-		todayWeekday := int(now.Weekday())
+		todayWeekday := int(fixedNow.Weekday())
 		iw, err := queries.CreateIgnoreWindow(ctx, store.CreateIgnoreWindowParams{
 			ID:         "iw-tag",
 			Name:       "Today Tag Blackout",
@@ -524,13 +529,59 @@ func TestFetcherService_MarkFetched_IgnoreWindows(t *testing.T) {
 		nextFetch, err := time.Parse(time.RFC3339, *updated.NextFetch)
 		assert.NilError(t, err)
 
-		expectedEnd := time.Date(now.Year(), now.Month(), now.Day()+1, 0, 0, 0, 0, time.UTC)
+		expectedEnd := time.Date(fixedNow.Year(), fixedNow.Month(), fixedNow.Day()+1, 0, 0, 0, 0, time.UTC)
 		assert.Equal(t, nextFetch.Unix(), expectedEnd.Unix(), "next_fetch should be adjusted to end of tag ignore window")
+	})
+
+	t.Run("next fetch past midnight outside ignore window is not adjusted", func(t *testing.T) {
+		ctx := t.Context()
+		queries, db := setupTestDB(t)
+		s := store.NewStore(db)
+		logger := slog.New(slog.NewJSONHandler(&bytes.Buffer{}, nil))
+		wq := NewWriteQueueService(s, WriteQueueConfig{MaxBatchSize: 1, FlushInterval: 10 * time.Millisecond}, logger)
+		go wq.Start(ctx)
+		nearMidnight := time.Date(2026, time.January, 5, 23, 45, 0, 0, time.UTC)
+		service := NewFetcherService(s, &mockFetcher{}, nil, wq, logger, 30*time.Minute).WithNow(func() time.Time {
+			return nearMidnight
+		})
+
+		feed, err := queries.CreateFeed(ctx, store.CreateFeedParams{ID: "feed-midnight-iw", Url: "http://midnight-iw"})
+		assert.NilError(t, err)
+
+		todayWeekday := int(nearMidnight.Weekday())
+		iw, err := queries.CreateIgnoreWindow(ctx, store.CreateIgnoreWindowParams{
+			ID:         "iw-midnight",
+			Name:       "Today Only Blackout",
+			StartTime:  "00:00",
+			EndTime:    "24:00",
+			DaysOfWeek: fmt.Sprintf("[%d]", todayWeekday),
+			Timezone:   "UTC",
+		})
+		assert.NilError(t, err)
+
+		err = queries.CreateFeedIgnoreWindow(ctx, store.CreateFeedIgnoreWindowParams{
+			FeedID:         feed.ID,
+			IgnoreWindowID: iw.ID,
+		})
+		assert.NilError(t, err)
+
+		service.markFetched(ctx, feed.ID, nil)
+		time.Sleep(100 * time.Millisecond)
+
+		updated, err := queries.GetFeed(ctx, feed.ID)
+		assert.NilError(t, err)
+		assert.Assert(t, updated.NextFetch != nil)
+
+		nextFetch, err := time.Parse(time.RFC3339, *updated.NextFetch)
+		assert.NilError(t, err)
+
+		expectedNext := nearMidnight.Add(30 * time.Minute)
+		assert.Equal(t, nextFetch.Unix(), expectedNext.Unix(), "next_fetch outside ignore window should keep interval")
 	})
 }
 
 func TestFetcherService_FetchAllFeeds_IgnoreWindow(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	queries, db := setupTestDB(t)
 	s := store.NewStore(db)
 
@@ -538,20 +589,22 @@ func TestFetcherService_FetchAllFeeds_IgnoreWindow(t *testing.T) {
 	pool := NewWorkerPool(2)
 	pool.Start(ctx)
 
+	fixedNow := time.Date(2026, time.January, 5, 12, 0, 0, 0, time.UTC)
 	logger := slog.New(slog.NewJSONHandler(&bytes.Buffer{}, nil))
 	wq := NewWriteQueueService(s, WriteQueueConfig{MaxBatchSize: 1, FlushInterval: 10 * time.Millisecond}, logger)
 	go wq.Start(ctx)
-	service := NewFetcherService(s, fetcher, pool, wq, logger, 30*time.Minute)
+	service := NewFetcherService(s, fetcher, pool, wq, logger, 30*time.Minute).WithNow(func() time.Time {
+		return fixedNow
+	})
 
-	now := time.Now().UTC()
-	pastTime := now.Add(-1 * time.Hour).Format(time.RFC3339)
+	pastTime := time.Now().UTC().Add(-1 * time.Hour).Format(time.RFC3339)
 
 	// Feed 1: in active ignore window
 	feedBlocked, err := queries.CreateFeed(ctx, store.CreateFeedParams{ID: "feed-blocked", Url: "http://blocked"})
 	assert.NilError(t, err)
 	_ = queries.MarkFeedFetched(ctx, store.MarkFeedFetchedParams{FeedID: feedBlocked.ID, NextFetch: &pastTime})
 
-	todayWeekday := int(now.Weekday())
+	todayWeekday := int(fixedNow.Weekday())
 	iw, err := queries.CreateIgnoreWindow(ctx, store.CreateIgnoreWindowParams{
 		ID:         "iw-active-now",
 		Name:       "Active Now Blackout",
@@ -590,14 +643,14 @@ func TestFetcherService_FetchAllFeeds_IgnoreWindow(t *testing.T) {
 	assert.Assert(t, fBlock.LastFetchedAt == nil, "Feed in active ignore window should not update LastFetchedAt")
 	assert.Assert(t, fBlock.NextFetch != nil)
 
-	expectedEnd := time.Date(now.Year(), now.Month(), now.Day()+1, 0, 0, 0, 0, time.UTC)
+	expectedEnd := time.Date(fixedNow.Year(), fixedNow.Month(), fixedNow.Day()+1, 0, 0, 0, 0, time.UTC)
 	nextFetch, err := time.Parse(time.RFC3339, *fBlock.NextFetch)
 	assert.NilError(t, err)
 	assert.Equal(t, nextFetch.Unix(), expectedEnd.Unix(), "Blocked feed next_fetch should be updated to end of ignore window")
 }
 
 func TestFetcherService_FetchFeedsByIDsSync_IgnoreWindow(t *testing.T) {
-	ctx := context.Background()
+	ctx := t.Context()
 	queries, db := setupTestDB(t)
 	s := store.NewStore(db)
 
@@ -607,16 +660,18 @@ func TestFetcherService_FetchFeedsByIDsSync_IgnoreWindow(t *testing.T) {
 		},
 	}
 	fetcher := &trackingFetcher{feed: mockFeed}
+	fixedNow := time.Date(2026, time.January, 5, 12, 0, 0, 0, time.UTC)
 	logger := slog.New(slog.NewJSONHandler(&bytes.Buffer{}, nil))
 	wq := NewWriteQueueService(s, WriteQueueConfig{MaxBatchSize: 1, FlushInterval: 10 * time.Millisecond}, logger)
 	go wq.Start(ctx)
-	service := NewFetcherService(s, fetcher, nil, wq, logger, 30*time.Minute)
+	service := NewFetcherService(s, fetcher, nil, wq, logger, 30*time.Minute).WithNow(func() time.Time {
+		return fixedNow
+	})
 
 	feed, err := queries.CreateFeed(ctx, store.CreateFeedParams{ID: "feed-manual-sync", Url: "http://manual-sync"})
 	assert.NilError(t, err)
 
-	now := time.Now().UTC()
-	todayWeekday := int(now.Weekday())
+	todayWeekday := int(fixedNow.Weekday())
 	iw, err := queries.CreateIgnoreWindow(ctx, store.CreateIgnoreWindowParams{
 		ID:         "iw-manual",
 		Name:       "Manual Ignore Window",
@@ -647,7 +702,7 @@ func TestFetcherService_FetchFeedsByIDsSync_IgnoreWindow(t *testing.T) {
 	assert.Assert(t, updated.LastFetchedAt != nil, "LastFetchedAt should be set on manual refresh")
 	assert.Assert(t, updated.NextFetch != nil)
 
-	expectedEnd := time.Date(now.Year(), now.Month(), now.Day()+1, 0, 0, 0, 0, time.UTC)
+	expectedEnd := time.Date(fixedNow.Year(), fixedNow.Month(), fixedNow.Day()+1, 0, 0, 0, 0, time.UTC)
 	nextFetch, err := time.Parse(time.RFC3339, *updated.NextFetch)
 	assert.NilError(t, err)
 	assert.Equal(t, nextFetch.Unix(), expectedEnd.Unix(), "NextFetch should be adjusted to end of ignore window")
