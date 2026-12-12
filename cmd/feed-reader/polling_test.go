@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 	"github.com/nakatanakatana/feed-reader/store"
 	"gotest.tools/v3/assert"
 )
@@ -19,7 +19,7 @@ type pollingMockFetcher struct {
 func (m *pollingMockFetcher) Fetch(ctx context.Context, feedID string, url string) (*gofeed.Feed, error) {
 	m.fetchCount++
 	return &gofeed.Feed{
-		Items: []*gofeed.Item{},
+		Items: []gofeed.Item{},
 	}, nil
 }
 

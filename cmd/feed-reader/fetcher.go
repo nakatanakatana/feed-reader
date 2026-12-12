@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/hashicorp/go-retryablehttp"
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 	"github.com/nakatanakatana/feed-reader/internal/httpapi"
 	"github.com/nakatanakatana/feed-reader/store"
 )
@@ -121,8 +121,7 @@ func (f *GofeedFetcher) Fetch(ctx context.Context, feedID string, url string) (*
 	newEtag := resp.Header.Get("ETag")
 	newLastModified := resp.Header.Get("Last-Modified")
 
-	fp := gofeed.NewParser()
-	feed, err := fp.Parse(resp.Body)
+	feed, err := gofeed.ParseResponse(resp)
 	if err != nil {
 		return nil, err
 	}
@@ -142,7 +141,8 @@ func (f *GofeedFetcher) Fetch(ctx context.Context, feedID string, url string) (*
 		f.upsertFeedFetcher(ctx, arg)
 	}
 
-	for _, item := range feed.Items {
+	for i := range feed.Items {
+		item := &feed.Items[i]
 		if item.Description != "" {
 			desc, err := ConvertHTMLToMarkdown(item.Description)
 			if err == nil {

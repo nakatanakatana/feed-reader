@@ -2,14 +2,16 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"context"
+	"encoding/json"
 	"fmt"
 	"log/slog"
 	"sync"
 	"testing"
 	"time"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 	"github.com/nakatanakatana/feed-reader/store"
 	"gotest.tools/v3/assert"
 	"pgregory.net/rapid"
@@ -20,22 +22,29 @@ func TestFetcherService_normalizeItem_PBT(t *testing.T) {
 
 	rapid.Check(t, func(t *rapid.T) {
 		feedID := rapid.String().Draw(t, "feedID")
+		categories := rapid.SliceOf(rapid.Custom(func(t *rapid.T) gofeed.Category {
+			return gofeed.Category{
+				Term:   rapid.String().Draw(t, "term"),
+				Label:  rapid.String().Draw(t, "label"),
+				Scheme: rapid.String().Draw(t, "scheme"),
+			}
+		})).Draw(t, "categories")
+
 		item := &gofeed.Item{
 			Title:       rapid.String().Draw(t, "title"),
 			Link:        rapid.String().Draw(t, "link"),
 			Description: rapid.String().Draw(t, "description"),
-			GUID:        rapid.String().Draw(t, "guid"),
+			ID:          rapid.String().Draw(t, "id"),
 			Content:     rapid.String().Draw(t, "content"),
-			Image: &gofeed.Image{
+			Image: gofeed.Image{
 				URL: rapid.String().Draw(t, "imageUrl"),
 			},
-			Categories: rapid.SliceOf(rapid.String()).Draw(t, "categories"),
+			Categories: categories,
 		}
 
 		hasPubDate := rapid.Bool().Draw(t, "hasPubDate")
 		if hasPubDate {
-			pubDate := time.Unix(rapid.Int64Range(0, 2e9).Draw(t, "pubDate"), 0)
-			item.PublishedParsed = &pubDate
+			item.Published = time.Unix(rapid.Int64Range(0, 2e9).Draw(t, "pubDate"), 0)
 		}
 
 		params := s.normalizeItem(feedID, item)
@@ -44,24 +53,53 @@ func TestFetcherService_normalizeItem_PBT(t *testing.T) {
 		assert.Equal(t, params.Url, item.Link)
 		assert.Equal(t, *params.Title, item.Title)
 		assert.Equal(t, *params.Description, item.Description)
-		assert.Equal(t, *params.Guid, item.GUID)
+		assert.Equal(t, *params.Guid, item.ID)
 		assert.Equal(t, *params.Content, item.Content)
-		assert.Equal(t, *params.ImageUrl, item.Image.URL)
 
-		if len(item.Categories) > 0 {
+		if item.Image.URL != "" {
+			assert.Assert(t, params.ImageUrl != nil)
+			assert.Equal(t, *params.ImageUrl, item.Image.URL)
+		} else {
+			assert.Assert(t, params.ImageUrl == nil)
+		}
+
+		var expectedCategories []string
+		for _, c := range item.Categories {
+			if name := cmp.Or(c.Label, c.Term); name != "" {
+				expectedCategories = append(expectedCategories, name)
+			}
+		}
+		if len(expectedCategories) > 0 {
 			assert.Assert(t, params.Categories != nil)
-			// Optional: verify JSON content
+			var gotCategories []string
+			assert.NilError(t, json.Unmarshal([]byte(*params.Categories), &gotCategories))
+			assert.DeepEqual(t, gotCategories, expectedCategories)
 		} else {
 			assert.Assert(t, params.Categories == nil)
 		}
 
 		if hasPubDate {
 			assert.Assert(t, params.PublishedAt != nil)
-			assert.Equal(t, *params.PublishedAt, item.PublishedParsed.Format(time.RFC3339))
+			assert.Equal(t, *params.PublishedAt, item.Published.Format(time.RFC3339))
 		} else {
 			assert.Assert(t, params.PublishedAt == nil)
 		}
 	})
+}
+
+func TestFetcherService_normalizeItem_Categories(t *testing.T) {
+	s := &FetcherService{}
+	item := &gofeed.Item{
+		Categories: []gofeed.Category{
+			{Term: "tech", Label: "Technology"},
+			{Term: "go"},
+			{Term: "", Label: ""},
+		},
+	}
+
+	params := s.normalizeItem("feed-1", item)
+	assert.Assert(t, params.Categories != nil)
+	assert.Equal(t, *params.Categories, `["Technology","go"]`)
 }
 
 func TestFetcherService_FetchAndSave(t *testing.T) {
@@ -77,23 +115,23 @@ func TestFetcherService_FetchAndSave(t *testing.T) {
 	assert.NilError(t, err, "failed to create feed")
 
 	mockFeed := &gofeed.Feed{
-		Items: []*gofeed.Item{
+		Items: []gofeed.Item{
 			{
-				Title:           "Item 1",
-				Link:            "https://example.com/1",
-				Description:     "Desc 1",
-				GUID:            "guid-1",
-				PublishedParsed: &[]time.Time{time.Now()}[0],
-				Author: &gofeed.Person{
-					Name: "Author 1",
+				Title:       "Item 1",
+				Link:        "https://example.com/1",
+				Description: "Desc 1",
+				ID:          "guid-1",
+				Published:   time.Now(),
+				Authors: []gofeed.Person{
+					{Name: "Author 1"},
 				},
 			},
 			{
 				Title:       "Item 2",
 				Link:        "https://example.com/2",
 				Description: "Desc 2",
-				GUID:        "guid-2",
-				Authors: []*gofeed.Person{
+				ID:          "guid-2",
+				Authors: []gofeed.Person{
 					{Name: "Author 2"},
 				},
 			},
@@ -245,7 +283,7 @@ func TestFetcherService_FetchFeedsByIDsSync(t *testing.T) {
 	s := store.NewStore(db)
 
 	mockFeed := &gofeed.Feed{
-		Items: []*gofeed.Item{
+		Items: []gofeed.Item{
 			{Title: "New Item", Link: "http://new-item"},
 		},
 	}
@@ -655,7 +693,7 @@ func TestFetcherService_FetchFeedsByIDsSync_IgnoreWindow(t *testing.T) {
 	s := store.NewStore(db)
 
 	mockFeed := &gofeed.Feed{
-		Items: []*gofeed.Item{
+		Items: []gofeed.Item{
 			{Title: "Manual Item", Link: "http://manual-item"},
 		},
 	}

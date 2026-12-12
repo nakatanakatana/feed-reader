@@ -13,7 +13,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 	"github.com/nakatanakatana/feed-reader/store"
 	"gotest.tools/v3/assert"
 )
@@ -185,16 +185,16 @@ func TestFetcherService_ResolvesEmbedsForNewItemsOnly(t *testing.T) {
 	stubFetcher := &stubFeedFetcher{
 		feed: &gofeed.Feed{
 			Title: "Tech Slides",
-			Items: []*gofeed.Item{
+			Items: []gofeed.Item{
 				{
 					Title: "Good Talk",
 					Link:  "https://speakerdeck.com/alice/good-talk",
-					GUID:  "good-talk",
+					ID:    "good-talk",
 				},
 				{
 					Title: "Broken Talk",
 					Link:  "https://speakerdeck.com/alice/broken-talk",
-					GUID:  "broken-talk",
+					ID:    "broken-talk",
 				},
 			},
 		},

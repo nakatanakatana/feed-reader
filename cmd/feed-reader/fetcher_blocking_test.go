@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mmcdole/gofeed"
+	"github.com/mmcdole/gofeed/v2"
 	"github.com/nakatanakatana/feed-reader/store"
 	"gotest.tools/v3/assert"
 )
@@ -34,16 +34,16 @@ func TestFetcherService_BlockingDuringIngestion(t *testing.T) {
 
 	// 3. Mock a feed with two items
 	mockFeed := &gofeed.Feed{
-		Items: []*gofeed.Item{
+		Items: []gofeed.Item{
 			{
 				Title: "Normal Item",
 				Link:  "https://example.com/normal",
-				GUID:  "guid-normal",
+				ID:    "guid-normal",
 			},
 			{
 				Title: "Blocked Item",
 				Link:  "https://example.com/blocked",
-				GUID:  "guid-blocked",
+				ID:    "guid-blocked",
 			},
 		},
 	}
