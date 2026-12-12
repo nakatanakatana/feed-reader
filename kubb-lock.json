@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "frontend/src/lib/api": {
-      "hash": "2fb967666bc214f4f36d3df7d98f2c1bf8b64bdb64b7a313436f987e3a129b36",
+      "hash": "7a1b816b535b08b0ef201aed330843389754e6aee46a15c67cd0a0d4455c5db8",
       "sources": ["api/openapi.yaml"]
     }
   },
