@@ -4,7 +4,7 @@
     "config:recommended",
     "customManagers:dockerfileVersions",
     "customManagers:githubActionsVersions",
-    "github>aquaproj/aqua-renovate-config#2.15.0",
+    "github>aquaproj/aqua-renovate-config#2.16.0",
     "github>nakatanakatana/renovate-config#0.0.3"
   ],
   "packageRules": [
