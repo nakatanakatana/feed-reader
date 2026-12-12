@@ -2,7 +2,7 @@
   "lockfileVersion": 1,
   "inputs": {
     "frontend/src/lib/api": {
-      "hash": "5571f1b081034ae28dc68ace01f78a6d4427a17d3152d323cf7e0cf7fc789a4f",
+      "hash": "f7c028f886deb7bdcf438fcf33e1539265e9e922987e5b8202c20d1b48cdb6f2",
       "sources": ["api/openapi.yaml"]
     }
   },
@@ -12,16 +12,16 @@
       "output": "5c6028d46a485a3879bfb45bb16a3b9ff98b2a7f59e3fa1917542562a0425b34"
     },
     "frontend/src/lib/api/.kubb/client.ts": {
-      "source": "a48d2214ef8327e01efbb51205a40cdf161c14a6ae78eaa23e2d544fc04e67df",
-      "output": "35b92cb9dd36a62a508479b72da73b6dcf71583696486fa804c01f3b77bd5e25"
+      "source": "d6b76ed769346ba6184cf054b7c5b369e8921341f2ac5f5e911d4343de684dd2",
+      "output": "cf0cf91bd95d0e46ad42ce146c009584b335403e65f013c0eddf9f3e68269017"
     },
     "frontend/src/lib/api/.kubb/config.ts": {
       "source": "e19bb9e4a33db5d46fe2b7d49e911cff6f2d8c9450cca4dc390d3225442bd80d",
       "output": "0e3d565b705647da257f1b272cc346a1a848acf0cba99d90b8713ddae2420b13"
     },
     "frontend/src/lib/api/.kubb/core.ts": {
-      "source": "068d1e0bd459d94fd52e96a8d9306169ccbd6b5f89ed696af8ea070a0d4610e0",
-      "output": "e605c7af250c03c13c57adf52b601acf96de72463b33d7f8fca0c88902af638d"
+      "source": "baa877bf0d3ffb2e7646b7ce14cf82dd7c7d0b4a14d763a02da4de51c3f66b2f",
+      "output": "4fcdac2bd09c37ad69bb75e6d717cdedc4462f806f6b7a3d190348f5c318de12"
     },
     "frontend/src/lib/api/.kubb/mediaTypes.ts": {
       "source": "ed4fdd9e186fd29aec0cc3593907b3078ee272ab2e2359fa541353df5b200fb8",
