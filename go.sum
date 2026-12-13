@@ -163,8 +163,8 @@ github.com/mmcdole/gofeed/v2 v2.0.0 h1:Z3LAcbSVe7PWll40rDg/Cvw/PybfbBu6RR72riDHS
 github.com/mmcdole/gofeed/v2 v2.0.0/go.mod h1:50OR4bwSWl4S9vn4uNdGGx8hhCnCax72cI7NxYBScEM=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq1c1nUAm88MOHcQC9l5mIlSMApZMrHA=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
-github.com/nakatanakatana/mytools v0.18.5 h1:bIcdWYWo2uCWqUGRkL3ubmGKX5+pnIf+erdenmDCkME=
-github.com/nakatanakatana/mytools v0.18.5/go.mod h1:umMsT3B+kTFUYZRiuRovR7eonK1iw8tO4XSI+CIeNK4=
+github.com/nakatanakatana/mytools v0.18.7 h1:IChALUsXmYFSJjknnaWVzReBmMTtVovpvEqW5GYM0bg=
+github.com/nakatanakatana/mytools v0.18.7/go.mod h1:umMsT3B+kTFUYZRiuRovR7eonK1iw8tO4XSI+CIeNK4=
 github.com/nats-io/nats.go v1.44.0 h1:ECKVrDLdh/kDPV1g0gAQ+2+m2KprqZK5O/eJAyAnH2M=
 github.com/nats-io/nats.go v1.44.0/go.mod h1:iRWIPokVIFbVijxuMQq4y9ttaBTMe0SFdlZfMDd+33g=
 github.com/nats-io/nkeys v0.4.11 h1:q44qGV008kYd9W1b1nEBkNzvnWxtRSQ7A8BoqRrcfa0=
