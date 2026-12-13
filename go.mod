@@ -10,7 +10,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/hashicorp/go-retryablehttp v0.7.8
 	github.com/mmcdole/gofeed/v2 v2.0.0
-	github.com/nakatanakatana/mytools v0.18.2
+	github.com/nakatanakatana/mytools v0.18.5
 	github.com/ncruces/go-sqlite3 v0.39.0
 	github.com/oapi-codegen/runtime v1.10.0
 	github.com/sqldef/sqldef/v3 v3.11.31
