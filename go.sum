@@ -159,8 +159,8 @@ github.com/mattn/go-isatty v0.0.24/go.mod h1:nMCL3Zebbrt45jsMDgnfIwz6ydEQApk5oEI
 github.com/mattn/go-sqlite3 v1.14.8/go.mod h1:NyWgC/yNuGj7Q9rpYnZvas74GogHl5/Z4A/KQRfk6bU=
 github.com/mattn/go-sqlite3 v1.14.19 h1:fhGleo2h1p8tVChob4I9HpmVFIAkKGpiukdrgQbWfGI=
 github.com/mattn/go-sqlite3 v1.14.19/go.mod h1:2eHXhiwb8IkHr+BDWZGa96P6+rkvnG63S2DGjv9HUNg=
-github.com/mmcdole/gofeed/v2 v2.0.0 h1:Z3LAcbSVe7PWll40rDg/Cvw/PybfbBu6RR72riDHSAg=
-github.com/mmcdole/gofeed/v2 v2.0.0/go.mod h1:50OR4bwSWl4S9vn4uNdGGx8hhCnCax72cI7NxYBScEM=
+github.com/mmcdole/gofeed/v2 v2.0.1 h1:meDLCpiuwo3Y/NPyRIHcwmynJ7xBT8w9XpzpIttCkOQ=
+github.com/mmcdole/gofeed/v2 v2.0.1/go.mod h1:50OR4bwSWl4S9vn4uNdGGx8hhCnCax72cI7NxYBScEM=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq1c1nUAm88MOHcQC9l5mIlSMApZMrHA=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
 github.com/nakatanakatana/mytools v0.18.7 h1:IChALUsXmYFSJjknnaWVzReBmMTtVovpvEqW5GYM0bg=

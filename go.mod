@@ -9,7 +9,7 @@ require (
 	github.com/goccy/go-yaml v1.19.2
 	github.com/google/uuid v1.6.0
 	github.com/hashicorp/go-retryablehttp v0.7.8
-	github.com/mmcdole/gofeed/v2 v2.0.0
+	github.com/mmcdole/gofeed/v2 v2.0.1
 	github.com/nakatanakatana/mytools v0.18.7
 	github.com/ncruces/go-sqlite3 v0.39.0
 	github.com/oapi-codegen/runtime v1.10.0
