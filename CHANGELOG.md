@@ -1,5 +1,52 @@
 # Changelog
 
+## [v0.32.1](https://github.com/nakatanakatana/feed-reader/compare/v0.32.0...v0.32.1) - 2026-12-19
+
+### Maintenance & Others
+- chore(deps): update aquaproj/aqua-installer action to v4.2.1 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1400
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.17.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1402
+- chore(deps): update dependency golangci/golangci-lint to v2.16.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1401
+- fix(deps): update module github.com/ncruces/go-sqlite3 to v0.39.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1403
+- chore(deps): update node.js to 86e5f87 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1399
+- chore(deps): update dependency moznion/cccc to v1.10.3 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1408
+- chore(deps): update dependency msw to v3.0.10 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1411
+- test(fetcher): make FetcherService clock-dependent tests deterministic by @nakatanakatana in https://github.com/nakatanakatana/feed-reader/pull/1412
+- chore(deps): update dependency aquaproj/aqua-renovate-config to v2.16.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1414
+- chore(deps): update dependency vite to v8.4.2 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1413
+- chore(deps): update dependency aquaproj/aqua-registry to v4.602.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1409
+- chore(deps): update dependency goreleaser/goreleaser to v2.20.6 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1407
+- chore(deps): update dependency @typespec/compiler to v1.18.1 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1406
+- chore(deps): update golang:1.27-alpine docker digest to 116c17d by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1392
+- chore(deps): update dependency oxfmt to ^0.82.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1410
+- chore(deps): update dependency oxlint to v1.97.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1415
+- fix(deps): update module github.com/mmcdole/gofeed to v2 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1405
+- chore(deps): update kubb by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1387
+- chore(deps): update dependency @typespec/compiler to v1.19.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1416
+- chore(deps): update dependency aquaproj/aqua-registry to v4.603.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1419
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.18.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1421
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.18.2 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1422
+- chore(deps): update dependency @types/node to v26.6.12 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1423
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.18.5 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1424
+- chore(deps): update panda-css monorepo to v2.7.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1426
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.18.7 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1427
+- fix(deps): update module github.com/mmcdole/gofeed/v2 to v2.0.1 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1428
+- chore(deps): update dependency aquaproj/aqua-registry to v4.604.1 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1429
+- chore(deps): update dependency playwright to v1.66.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1430
+- fix(deps): update dependency postcss to v8.5.35 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1431
+- chore(deps): update dependency aquaproj/aqua-registry to v4.605.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1432
+- fix(deps): update module github.com/benbjohnson/litestream to v0.5.21 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1433
+- chore(deps): update dependency aquaproj/aqua-registry to v4.606.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1436
+- chore(deps): update dependency aquaproj/aqua to v2.66.2 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1438
+- chore(deps): update dependency aqua to v2.66.2 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1437
+- chore(deps): update dependency vite to v8.4.3 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1439
+- chore(deps): update dependency oxfmt to ^0.83.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1442
+- chore(deps): update dependency aquaproj/aqua-registry to v4.607.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1441
+- chore(deps): update dependency oxlint to v1.98.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1443
+- chore(deps): update dependency vite to v8.4.4 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1445
+- chore(deps): update dependency aqua to v2.66.5 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1446
+- chore(deps): update dependency aqua to v2.66.6 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1447
+- fix(deps): update module github.com/johanneskaufmann/html-to-markdown/v2 to v2.5.3 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1448
+
 ## [v0.32.0](https://github.com/nakatanakatana/feed-reader/compare/v0.31.0...v0.32.0) - 2026-12-09
 
 ### Maintenance & Others
