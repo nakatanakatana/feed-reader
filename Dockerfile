@@ -16,7 +16,7 @@ ENV VITE_READONLY=true
 RUN npm run build -- --emptyOutDir true
 
 # Shared Go module download (pure Go; no C compiler or libsqlite)
-FROM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS go-deps
+FROM golang:1.27-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS go-deps
 WORKDIR /app
 # renovate: datasource=go depName=go.opentelemetry.io/otelc
 ARG OTELC_VERSION=v1.3.0
