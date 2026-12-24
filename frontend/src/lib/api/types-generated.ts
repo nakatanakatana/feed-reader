@@ -44,12 +44,10 @@ export type Tag = {
   id: string;
   name: string;
   /**
-   * @description
    * Format: `date-time`
    */
   createdAt: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updatedAt: string;
@@ -63,22 +61,18 @@ export type Feed = {
   link?: string;
   title: string;
   /**
-   * @description
    * Format: `date-time`
    */
   lastFetchedAt?: string;
   /**
-   * @description
    * Format: `date-time`
    */
   nextFetchAt?: string;
   /**
-   * @description
    * Format: `date-time`
    */
   createdAt: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updatedAt: string;
@@ -106,12 +100,10 @@ export type IgnoreWindow = {
   daysOfWeek: number[];
   timezone: string;
   /**
-   * @description
    * Format: `date-time`
    */
   createdAt: string;
   /**
-   * @description
    * Format: `date-time`
    */
   updatedAt: string;
@@ -141,7 +133,6 @@ export type FeedFetchStatus = {
   feedId: string;
   success: boolean;
   /**
-   * @description
    * Format: `int32`
    */
   newItemsCount: number;
@@ -167,12 +158,10 @@ export type ItemEmbed = {
   provider: string;
   embedUrl: string;
   /**
-   * @description
    * Format: `int32`
    */
   width?: number;
   /**
-   * @description
    * Format: `int32`
    */
   height?: number;
@@ -184,7 +173,6 @@ export type Item = {
   title: string;
   description: string;
   /**
-   * @description
    * Format: `date-time`
    */
   publishedAt?: string;
@@ -197,7 +185,6 @@ export type Item = {
   feeds?: ItemFeed[];
   embed?: ItemEmbed;
   /**
-   * @description
    * Format: `date-time`
    */
   createdAt: string;
@@ -218,17 +205,14 @@ export type ImportOpmlRequest = {
 
 export type ImportOpmlResponse = {
   /**
-   * @description
    * Format: `int32`
    */
   total: number;
   /**
-   * @description
    * Format: `int32`
    */
   success: number;
   /**
-   * @description
    * Format: `int32`
    */
   skipped: number;
@@ -246,7 +230,6 @@ export type ItemRead = {
   itemId: string;
   isRead: boolean;
   /**
-   * @description
    * Format: `date-time`
    */
   updatedAt: string;
@@ -778,12 +761,10 @@ export type IgnoreWindowsDeleteResponse = IgnoreWindowsDeleteStatus200;
 
 export type ItemReadsListQuery = {
   /**
-   * @description
    * Format: `date-time`
    */
   since?: string;
   /**
-   * @description
    * Format: `int32`
    */
   pageSize?: number;
@@ -816,12 +797,10 @@ export type ItemsListQuery = {
   isRead?: boolean;
   tagId?: string;
   /**
-   * @description
    * Format: `date-time`
    */
   since?: string;
   /**
-   * @description
    * Format: `int32`
    */
   pageSize?: number;
