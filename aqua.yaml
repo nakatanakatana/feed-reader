@@ -17,4 +17,4 @@ packages:
 - name: goreleaser/goreleaser@v2.20.7
 - name: k1LoW/mo@v1.8.2
 - name: k1LoW/octocov@v0.83.5
-- name: sqlc-dev/sqlc@v1.31.1
+- name: sqlc-dev/sqlc@v1.32.0
