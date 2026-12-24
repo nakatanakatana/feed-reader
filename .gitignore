@@ -56,6 +56,7 @@ frontend/src/components/__screenshots__/
 # Kubb generated artifacts (not used by the app)
 frontend/src/lib/api/index.ts
 frontend/src/lib/api/schemas/
+kubb-lock.json
 
 docs/superpowers/plans
 

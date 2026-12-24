@@ -15,7 +15,7 @@
     "start": "vite",
     "analyze": "ANALYZE=true vite build",
     "gen:openapi": "tsp compile api",
-    "gen:api": "kubb generate && oxfmt --write frontend/src/lib/api/types-generated.ts frontend/src/lib/api/generated frontend/src/lib/api/.kubb frontend/src/mocks/generated kubb-lock.json && oxfmt --write frontend/src/lib/api/.kubb",
+    "gen:api": "kubb generate && oxfmt --write frontend/src/lib/api/types-generated.ts frontend/src/lib/api/generated frontend/src/lib/api/.kubb frontend/src/mocks/generated && oxfmt --write frontend/src/lib/api/.kubb",
     "gen:api-types": "npm run gen:api",
     "check:codegen": "npm run gen:api && git diff --exit-code -- frontend/src/lib/api frontend/src/mocks/generated",
     "test": "vitest run",
