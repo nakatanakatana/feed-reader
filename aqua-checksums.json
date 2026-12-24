@@ -141,28 +141,28 @@
       "algorithm": "sha256"
     },
     {
-      "id": "http/downloads.sqlc.dev/sqlc_1.31.1_darwin_amd64.tar.gz",
-      "checksum": "C5AF76772E3785D21663A62697056B383F07629979B1BD25B93872E73DBD519B",
+      "id": "http/downloads.sqlc.dev/sqlc_1.32.0_darwin_amd64.tar.gz",
+      "checksum": "55161761D83DE672A0AB072073C0957747DCC17ED69D6E9F696AB2C42A93D597",
       "algorithm": "sha256"
     },
     {
-      "id": "http/downloads.sqlc.dev/sqlc_1.31.1_darwin_arm64.tar.gz",
-      "checksum": "21602158C99EB1F2BAE197A66ABFB1941D1E9E50B23125BB193349C6B1ACC71E",
+      "id": "http/downloads.sqlc.dev/sqlc_1.32.0_darwin_arm64.tar.gz",
+      "checksum": "24AADDC2FC89F51D041D124B2A11941B88B66DDEC31360D616B2B8112C1F2F88",
       "algorithm": "sha256"
     },
     {
-      "id": "http/downloads.sqlc.dev/sqlc_1.31.1_linux_amd64.tar.gz",
-      "checksum": "497AE4FCDFA64C5B0C311FFE4C2BD991E43991E82E5367792ED78BC2DCA27354",
+      "id": "http/downloads.sqlc.dev/sqlc_1.32.0_linux_amd64.tar.gz",
+      "checksum": "5E7D5D0B13627B92B57F742A7FFEEC3BCBF55FFBD99D7DF3B70DB4A38546FD91",
       "algorithm": "sha256"
     },
     {
-      "id": "http/downloads.sqlc.dev/sqlc_1.31.1_linux_arm64.tar.gz",
-      "checksum": "B7CAE247740D0C51A1E657479E5B2D21E6FEF428F596682A01BC55BF4AB8A23D",
+      "id": "http/downloads.sqlc.dev/sqlc_1.32.0_linux_arm64.tar.gz",
+      "checksum": "EE7D51E5C61FE5DC8A55D86B783C5BC4A9A9F6537C0222380221FB9C51825C5B",
       "algorithm": "sha256"
     },
     {
-      "id": "http/downloads.sqlc.dev/sqlc_1.31.1_windows_amd64.tar.gz",
-      "checksum": "40D138EC18B1CC80D2BE7305917FD4DECEDA4E0C32D78BA5D8FAA4BFA3BC0FC0",
+      "id": "http/downloads.sqlc.dev/sqlc_1.32.0_windows_amd64.tar.gz",
+      "checksum": "A40783859C4841481B200640A29694DA1D3DBA5D98F4026E16674F50F6CF9B14",
       "algorithm": "sha256"
     },
     {
