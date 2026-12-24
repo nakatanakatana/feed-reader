@@ -13,7 +13,7 @@ require (
 	github.com/nakatanakatana/mytools v0.18.7
 	github.com/ncruces/go-sqlite3 v0.39.0
 	github.com/oapi-codegen/runtime v1.10.0
-	github.com/sqldef/sqldef/v3 v3.11.31
+	github.com/sqldef/sqldef/v3 v3.12.0
 	github.com/stretchr/testify v1.12.1
 	github.com/superfly/ltx v0.5.3
 	go.opentelemetry.io/otel v1.48.0
