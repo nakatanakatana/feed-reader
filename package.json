@@ -34,7 +34,7 @@
     "@opentelemetry/semantic-conventions": "1.43.0",
     "@solidjs/web": "2.0.6",
     "@tanstack/router-plugin": "1.170.1",
-    "@tanstack/solid-query": "6.0.0-rc.6",
+    "@tanstack/solid-query": "6.0.0-rc.7",
     "@tanstack/solid-router": "2.0.0-rc.12",
     "markdown-it": "15.2.0",
     "postcss": "8.5.35",
