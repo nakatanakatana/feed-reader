@@ -106,7 +106,7 @@ describe("FeedList Sorting", () => {
     // Default sorting should be Title A-Z (implemented in FeedList.tsx as default)
     await expect
       .poll(() => {
-        const feedItems = document.querySelectorAll("li");
+        const feedItems = document.querySelectorAll("ul:not([popover]) > li");
         return (
           feedItems.length === 3 &&
           feedItems[0].textContent?.includes("A Feed") &&
@@ -121,7 +121,7 @@ describe("FeedList Sorting", () => {
 
     await expect
       .poll(() => {
-        const feedItems = document.querySelectorAll("li");
+        const feedItems = document.querySelectorAll("ul:not([popover]) > li");
         return (
           feedItems.length === 3 &&
           feedItems[0].textContent?.includes("C Feed") &&
@@ -136,7 +136,7 @@ describe("FeedList Sorting", () => {
 
     await expect
       .poll(() => {
-        const feedItems = document.querySelectorAll("li");
+        const feedItems = document.querySelectorAll("ul:not([popover]) > li");
         return (
           feedItems.length === 3 &&
           feedItems[0].textContent?.includes("A Feed") &&
@@ -234,7 +234,7 @@ describe("FeedList Sorting", () => {
 
     await expect
       .poll(() => {
-        const feedItems = document.querySelectorAll("li");
+        const feedItems = document.querySelectorAll("ul:not([popover]) > li");
         if (feedItems.length !== 5) return false;
 
         return (

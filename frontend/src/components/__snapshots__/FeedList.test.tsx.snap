@@ -5,49 +5,101 @@ exports[`FeedList > displays a list of feeds 1`] = `
   <header
     class="px_4 py_2 d_flex ai_center bd-b-w_1px border-bottom-style_solid bd-b-c_border.subtle gap_6 fs_md bg-c_bg.surface pos_sticky top_0 z_10 ov-x_auto white-space_nowrap scr-bar-w_none [&::-webkit-scrollbar]:d_none"
   >
-    <a
-      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
-      href="/"
+    <nav
+      aria-label="Primary"
+      class="d_flex ai_center gap_6"
     >
-      Home
-    </a>
-    <!---->
-    <a
-      aria-current="page"
-      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default fw_semibold c_accent.fgStrong! bg-c_accent.subtle! bd-b-w_2px border-bottom-style_solid bd-b-c_accent.solid bdr-b_0"
-      data-status="active"
-      href="/feeds"
-    >
-      Feeds
-    </a>
-    <!---->
-    <a
-      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
-      href="/tags"
-    >
-      Tags
-    </a>
-    <!---->
-    <a
-      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
-      href="/url-rules"
-    >
-      URL Rules
-    </a>
-    <!---->
-    <a
-      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
-      href="/block-rules"
-    >
-      Block Rules
-    </a>
-    <!---->
-    <a
-      class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
-      href="/ignore-windows"
-    >
-      Ignore Windows
-    </a>
+      <a
+        class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
+        href="/"
+      >
+        Home
+      </a>
+      <!---->
+      <a
+        aria-current="page"
+        class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default fw_semibold c_accent.fgStrong! bg-c_accent.subtle! bd-b-w_2px border-bottom-style_solid bd-b-c_accent.solid bdr-b_0"
+        data-status="active"
+        href="/feeds"
+      >
+        Feeds
+      </a>
+      <!---->
+      <a
+        class="pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
+        href="/tags"
+      >
+        Tags
+      </a>
+      <!---->
+      <div
+        class="d_inline-flex ai_center flex-sh_0"
+      >
+        <button
+          aria-controls="rules-nav-menu"
+          aria-expanded="false"
+          class="d_inline-flex ai_center gap_1 cursor_pointer bg-c_transparent bd_none focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_1px pos_relative px_3 py_1.5 bdr_md c_fg.subtle trs_all_0.2s fw_medium fs_sm hover:bg-c_bg.subtle hover:c_fg.default"
+          popovertarget="rules-nav-menu"
+          popovertargetaction="toggle"
+          type="button"
+        >
+          <span>
+            Rules
+          </span>
+          <span
+            class="d_inline-flex ai_center trs_transform_0.15s_ease"
+          >
+            <svg
+              aria-hidden="true"
+              data-icon="chevron-down"
+              fill="none"
+              height="14"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="14"
+            >
+              <path
+                d="m6 9 6 6 6-6"
+              />
+            </svg>
+          </span>
+        </button>
+        <ul
+          class="nav-dropdown-popover"
+          id="rules-nav-menu"
+          popover="auto"
+        >
+          <li>
+            <a
+              class="d_block px_3 py_2 bdr_sm c_fg.subtle fs_sm fw_medium td_none white-space_nowrap trs_background-color_0.15s,_color_0.15s hover:bg-c_bg.subtle hover:c_fg.default focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_-2px"
+              href="/url-rules"
+            >
+              URL Rules
+            </a>
+          </li>
+          <li>
+            <a
+              class="d_block px_3 py_2 bdr_sm c_fg.subtle fs_sm fw_medium td_none white-space_nowrap trs_background-color_0.15s,_color_0.15s hover:bg-c_bg.subtle hover:c_fg.default focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_-2px"
+              href="/block-rules"
+            >
+              Block Rules
+            </a>
+          </li>
+          <li>
+            <a
+              class="d_block px_3 py_2 bdr_sm c_fg.subtle fs_sm fw_medium td_none white-space_nowrap trs_background-color_0.15s,_color_0.15s hover:bg-c_bg.subtle hover:c_fg.default focusVisible:ring_2px_solid focusVisible:ring-c_accent.solid focusVisible:ring-o_-2px"
+              href="/ignore-windows"
+            >
+              Ignore Windows
+            </a>
+          </li>
+        </ul>
+      </div>
+      <!---->
+    </nav>
     <div
       class="ml_auto flex-sh_0"
     >

@@ -46,6 +46,7 @@ const jsdomUnitTests = [
   "src/components/MarkdownRenderer.test.tsx",
   "src/components/PwaBadge.test.tsx",
   "src/components/TagManagement.IgnoreWindows.test.tsx",
+  "src/components/ui/NavDropdown.test.tsx",
   "src/lib/feed-store-persistence.test.ts",
   "src/lib/ignore-window-db.test.ts",
   "src/lib/item-db.test.ts",
