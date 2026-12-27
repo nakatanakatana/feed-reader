@@ -26,7 +26,7 @@ describe("Block Management Navigation", () => {
     queryClient.clear();
   });
 
-  it("should have navigation links for URL Rules and Block Rules", async () => {
+  it("should have navigation links for URL Rules, Block Rules, and Ignore Windows inside the Rules dropdown", async () => {
     worker.use(
       http.get("*/api/v2/url-rules", () => HttpResponse.json({ rules: [] })),
       http.get("*/api/v2/block-rules", () => HttpResponse.json({ rules: [] })),
@@ -44,11 +44,25 @@ describe("Block Management Navigation", () => {
       document.body,
     );
 
+    const rulesTrigger = page.getByRole("button", { name: "Rules" });
+    await expect.element(rulesTrigger).toBeInTheDocument();
+    await expect
+      .element(rulesTrigger)
+      .toHaveAttribute("aria-expanded", "false");
+
+    // Open Rules dropdown
+    await rulesTrigger.click();
+    await expect.element(rulesTrigger).toHaveAttribute("aria-expanded", "true");
+
     const urlRulesLink = page.getByRole("link", { name: "URL Rules" });
     const blockRulesLink = page.getByRole("link", { name: "Block Rules" });
+    const ignoreWindowsLink = page.getByRole("link", {
+      name: "Ignore Windows",
+    });
 
-    await expect.element(urlRulesLink).toBeInTheDocument();
-    await expect.element(blockRulesLink).toBeInTheDocument();
+    await expect.element(urlRulesLink).toBeVisible();
+    await expect.element(blockRulesLink).toBeVisible();
+    await expect.element(ignoreWindowsLink).toBeVisible();
 
     // Test navigation to URL Rules
     await urlRulesLink.click();
@@ -59,7 +73,8 @@ describe("Block Management Navigation", () => {
       .element(page.getByText("Pattern", { exact: true }))
       .toBeInTheDocument();
 
-    // Test navigation to Block Rules
+    // Reopen Rules dropdown and navigate to Block Rules
+    await rulesTrigger.click();
     await blockRulesLink.click();
     await expect
       .element(page.getByText("Value", { exact: true }).first())

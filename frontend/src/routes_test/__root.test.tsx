@@ -169,4 +169,39 @@ describe("RootComponent Navigation", () => {
     // Fallback loading indicator is displayed
     await expect.element(page.getByText("Loading page...")).toBeInTheDocument();
   });
+
+  it("highlights the Rules dropdown trigger when a grouped rules route is active", async () => {
+    const UrlRulesComponent = () => <div>URL Rules Content</div>;
+    const urlRulesRoute = createRoute({
+      getParentRoute: () => RootRoute,
+      path: "/url-rules",
+      component: UrlRulesComponent,
+    });
+    const routeTree = RootRoute.addChildren([urlRulesRoute]);
+    const history = createMemoryHistory({ initialEntries: ["/url-rules"] });
+    const router = createRouter({ routeTree, history });
+
+    dispose = render(
+      () => (
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} />
+        </QueryClientProvider>
+      ),
+      document.body,
+    );
+
+    await expect
+      .element(page.getByText("URL Rules Content"))
+      .toBeInTheDocument();
+
+    const rulesTrigger = page.getByRole("button", { name: "Rules" });
+    await expect.element(rulesTrigger).toBeInTheDocument();
+    await expect.element(rulesTrigger).toHaveStyle({
+      borderBottomWidth: "2px",
+      borderBottomStyle: "solid",
+      borderBottomColor: "oklch(0.546 0.245 262.881)",
+      color: "oklch(0.488 0.243 264.376)",
+      backgroundColor: "oklch(0.97 0.014 254.604)",
+    });
+  });
 });
