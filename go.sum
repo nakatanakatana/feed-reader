@@ -93,10 +93,10 @@ github.com/cncf/xds/go v0.0.0-20260202195803-dba9d589def2/go.mod h1:qwXFYgsP6T7X
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
 github.com/dustin/go-humanize v1.1.0/go.mod h1:hc1CvRkJMsgxqjmjMQF3QNRAZBwY8AXBAzKYoSX9sFI=
-github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261226123228-795a7e3a95c6 h1:uyp2gazRdqE45Hq2YAPBt1+qf3+YZ9H2Gnd5nYoal2c=
-github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261226123228-795a7e3a95c6/go.mod h1:Ry422sNtnuokUdBKOuR0LmBu2JT9X4A6lyc5PxZo9Bw=
-github.com/envoyproxy/protoc-gen-validate v1.3.3 h1:MVQghNeW+LZcmXe7SY1V36Z+WFMDjpqGAGacLe2T0ds=
-github.com/envoyproxy/protoc-gen-validate v1.3.3/go.mod h1:TsndJ/ngyIdQRhMcVVGDDHINPLWB7C82oDArY51KfB0=
+github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261227202828-30133907b1a5 h1:J4cu5DKLRPD4HG48y8ZWHlVtoZ5ZC4zFz0WKRtLfxcU=
+github.com/envoyproxy/go-control-plane/envoy v1.40.1-0.20261227202828-30133907b1a5/go.mod h1:8aJjXHCyom83gER8bUW7Sm7hcjkyVWyyvy7NGq8yhK8=
+github.com/envoyproxy/protoc-gen-validate v1.3.4 h1:pLBI0bZPgzMexIMvBvC72LGf2pN+6Ws4P0GHw49NnxA=
+github.com/envoyproxy/protoc-gen-validate v1.3.4/go.mod h1:TsndJ/ngyIdQRhMcVVGDDHINPLWB7C82oDArY51KfB0=
 github.com/fatih/color v1.16.0 h1:zmkK9Ngbjj+K0yRhTVONQh1p/HknKYSlNT+vZCzyokM=
 github.com/fatih/color v1.16.0/go.mod h1:fL2Sau1YI5c0pdGEVCbKQbLXB6edEj1ZgiY4NijnWvE=
 github.com/felixge/httpsnoop v1.0.4 h1:NFTV2Zj1bL4mc9sqWACXbQFVBBg2W3GPvqp8/ESS2Wg=
@@ -163,8 +163,8 @@ github.com/mmcdole/gofeed/v2 v2.0.1 h1:meDLCpiuwo3Y/NPyRIHcwmynJ7xBT8w9XpzpIttCk
 github.com/mmcdole/gofeed/v2 v2.0.1/go.mod h1:50OR4bwSWl4S9vn4uNdGGx8hhCnCax72cI7NxYBScEM=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq1c1nUAm88MOHcQC9l5mIlSMApZMrHA=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
-github.com/nakatanakatana/mytools v0.19.3 h1:nhjsgdxTGME5HT0ki4EtsTjQFmFu2TC8F2JLh2oAEQ0=
-github.com/nakatanakatana/mytools v0.19.3/go.mod h1:4AX5KNlFXN4nGVyCtmx9tGYST4QUV6KGsdZYyokrclk=
+github.com/nakatanakatana/mytools v0.20.4 h1:/31wUNERV0OGZ0hNGCTFIxnteqjydmag+mS4vLMRlbQ=
+github.com/nakatanakatana/mytools v0.20.4/go.mod h1:CQRbhyaiRXPq2AWY6qa697UepdJ2MJ5QqBJJ/2Ntxzc=
 github.com/nats-io/nats.go v1.44.0 h1:ECKVrDLdh/kDPV1g0gAQ+2+m2KprqZK5O/eJAyAnH2M=
 github.com/nats-io/nats.go v1.44.0/go.mod h1:iRWIPokVIFbVijxuMQq4y9ttaBTMe0SFdlZfMDd+33g=
 github.com/nats-io/nkeys v0.4.11 h1:q44qGV008kYd9W1b1nEBkNzvnWxtRSQ7A8BoqRrcfa0=
