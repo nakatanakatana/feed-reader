@@ -111,33 +111,33 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/k1LoW/octocov/v0.83.5/octocov_v0.83.5_darwin_amd64.zip",
-      "checksum": "F9AB2B5C6996DE5005BEA809046E479ED47FA6B6A7C957E41AEB40DC12E1D0EC",
+      "id": "github_release/github.com/k1LoW/octocov/v0.83.6/octocov_v0.83.6_darwin_amd64.zip",
+      "checksum": "8416F6F74FB1467F64746E2B559EBDEF8103752421926ABDCF6DB9C08D5915DB",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/k1LoW/octocov/v0.83.5/octocov_v0.83.5_darwin_arm64.zip",
-      "checksum": "31CEE98C5C21F5C4E07A30DF13456DAA6BBA73CC666875831F9207A73BBDC20B",
+      "id": "github_release/github.com/k1LoW/octocov/v0.83.6/octocov_v0.83.6_darwin_arm64.zip",
+      "checksum": "93F1348AE37B8150CEFB4C1BC8E812A79D71C17134DC54E52B7FABC8B140D0E5",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/k1LoW/octocov/v0.83.5/octocov_v0.83.5_linux_amd64.tar.gz",
-      "checksum": "3AA6973A8E68036B640DAC6EF0C5456DDA12289C7ABBDAF7B919A036555D8E9C",
+      "id": "github_release/github.com/k1LoW/octocov/v0.83.6/octocov_v0.83.6_linux_amd64.tar.gz",
+      "checksum": "F3EC6B45A94D9CE3D9FBFD27FC62FC1D1B9366E19E99E44F015542AB4A99CF8B",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/k1LoW/octocov/v0.83.5/octocov_v0.83.5_linux_arm64.tar.gz",
-      "checksum": "FCE0C42AF4BFBCB2FDB8F5961E2A3992BC4FBF46051E89835C3ED4C440C2EC03",
+      "id": "github_release/github.com/k1LoW/octocov/v0.83.6/octocov_v0.83.6_linux_arm64.tar.gz",
+      "checksum": "DA231ED3038B99B208B6DF2DC0510173C95832FCD8A63D41AD241DE0F81E2E82",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/k1LoW/octocov/v0.83.5/octocov_v0.83.5_windows_amd64.zip",
-      "checksum": "B971A865539C4EC08D79BCA098E56DDB9E48A192C023619A50DA6267ED2ADDF1",
+      "id": "github_release/github.com/k1LoW/octocov/v0.83.6/octocov_v0.83.6_windows_amd64.zip",
+      "checksum": "08B1D324DA854D02581856F31141DF3839B022550DBCF77DB426A7381855FB5A",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/k1LoW/octocov/v0.83.5/octocov_v0.83.5_windows_arm64.zip",
-      "checksum": "46E946C64B3F966F38714EEA73B183E154EB2A46EED971F47CE40ED491F08E37",
+      "id": "github_release/github.com/k1LoW/octocov/v0.83.6/octocov_v0.83.6_windows_arm64.zip",
+      "checksum": "C7B4ACB221B89258412B0D66A7CB3BA32FC735682CDAFF32C500F0BFC34A7CBD",
       "algorithm": "sha256"
     },
     {
