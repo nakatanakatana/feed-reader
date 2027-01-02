@@ -3,6 +3,9 @@ import { css } from "../../styled-system/css";
 import type { ItemEmbed } from "../lib/item-db";
 
 const SPEAKERDECK_PLAYER_PATH_RE = /^\/player\/[a-zA-Z0-9_-]+$/;
+const DOCSWELL_EMBED_PATH_RE = /^\/slide\/[a-zA-Z0-9_-]+\/embed$/;
+const GOOGLE_SLIDES_EMBED_PATH_RE =
+  /^\/presentation\/d\/(?:e\/[a-zA-Z0-9_-]+|(?!e\/)[a-zA-Z0-9_-]+)\/embed$/;
 
 /**
  * Validates that an embed URL belongs to an explicitly allowed provider and origin.
@@ -30,6 +33,24 @@ export function getSafeEmbedUrl(embed?: ItemEmbed): string | null {
         return null;
       }
       return `https://speakerdeck.com${parsed.pathname}`;
+    }
+    case "docswell": {
+      if (host !== "docswell.com" && host !== "www.docswell.com") {
+        return null;
+      }
+      if (!DOCSWELL_EMBED_PATH_RE.test(parsed.pathname)) {
+        return null;
+      }
+      return `https://www.docswell.com${parsed.pathname}`;
+    }
+    case "google_slides": {
+      if (host !== "docs.google.com") {
+        return null;
+      }
+      if (!GOOGLE_SLIDES_EMBED_PATH_RE.test(parsed.pathname)) {
+        return null;
+      }
+      return `https://docs.google.com${parsed.pathname}`;
     }
     default:
       return null;

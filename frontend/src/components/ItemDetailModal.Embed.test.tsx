@@ -85,6 +85,101 @@ describe("ItemDetailModal Embed", () => {
     expect(heroImg).toBeNull();
   });
 
+  it("renders a Docswell iframe embed", async () => {
+    worker.use(
+      http.get("*/api/v2/items/:id", () =>
+        HttpResponse.json({
+          item: {
+            id: "docswell-item-1",
+            title: "Hello Docswell",
+            description: "Docswell slide description",
+            publishedAt: "2026-03-01T00:00:00Z",
+            createdAt: "2026-03-01T00:00:00Z",
+            author: "Alice",
+            url: "https://www.docswell.com/s/ku-suke/LK7J5V-hello-docswell",
+            feedId: "feed-1",
+            isRead: false,
+            imageUrl: "",
+            categories: "",
+            embed: {
+              provider: "docswell",
+              embedUrl: "https://www.docswell.com/slide/LK7J5V/embed",
+              width: 620,
+              height: 349,
+            },
+          },
+        }),
+      ),
+    );
+
+    dispose = render(
+      () => (
+        <Wrapper>
+          <ItemDetailModal itemId="docswell-item-1" onClose={() => {}} />
+        </Wrapper>
+      ),
+      document.body,
+    );
+
+    await expect.element(page.getByText("Hello Docswell")).toBeInTheDocument();
+
+    const iframe = document.querySelector<HTMLIFrameElement>(
+      'iframe[data-testid="item-embed-iframe"]',
+    );
+    expect(iframe).not.toBeNull();
+    expect(iframe?.getAttribute("src")).toBe(
+      "https://www.docswell.com/slide/LK7J5V/embed",
+    );
+  });
+
+  it("renders a Google Slides iframe embed", async () => {
+    worker.use(
+      http.get("*/api/v2/items/:id", () =>
+        HttpResponse.json({
+          item: {
+            id: "gslides-item-1",
+            title: "Architecture Deck",
+            description: "Google Slides description",
+            publishedAt: "2026-03-01T00:00:00Z",
+            createdAt: "2026-03-01T00:00:00Z",
+            author: "Bob",
+            url: "https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOp/edit",
+            feedId: "feed-1",
+            isRead: false,
+            imageUrl: "",
+            categories: "",
+            embed: {
+              provider: "google_slides",
+              embedUrl:
+                "https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOp/embed",
+            },
+          },
+        }),
+      ),
+    );
+
+    dispose = render(
+      () => (
+        <Wrapper>
+          <ItemDetailModal itemId="gslides-item-1" onClose={() => {}} />
+        </Wrapper>
+      ),
+      document.body,
+    );
+
+    await expect
+      .element(page.getByText("Architecture Deck"))
+      .toBeInTheDocument();
+
+    const iframe = document.querySelector<HTMLIFrameElement>(
+      'iframe[data-testid="item-embed-iframe"]',
+    );
+    expect(iframe).not.toBeNull();
+    expect(iframe?.getAttribute("src")).toBe(
+      "https://docs.google.com/presentation/d/1AbCdEfGhIjKlMnOp/embed",
+    );
+  });
+
   it("ignores unsafe or untrusted embed URLs and falls back to normal content", async () => {
     worker.use(
       http.get("*/api/v2/items/:id", () =>
