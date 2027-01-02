@@ -1,5 +1,11 @@
 # Changelog
 
+## [v0.32.3](https://github.com/nakatanakatana/feed-reader/compare/v0.32.2...v0.32.3) - 2027-01-02
+
+### Maintenance & Others
+- chore(deps): update kubb to v5.45.6 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1512
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.20 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1513
+
 ## [v0.32.2](https://github.com/nakatanakatana/feed-reader/compare/v0.32.1...v0.32.2) - 2027-01-02
 
 ### Maintenance & Others
