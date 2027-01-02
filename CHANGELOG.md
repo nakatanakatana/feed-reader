@@ -1,5 +1,41 @@
 # Changelog
 
+## [v0.32.2](https://github.com/nakatanakatana/feed-reader/compare/v0.32.1...v0.32.2) - 2027-01-02
+
+### Maintenance & Others
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.20.4 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1480
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.1 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1482
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.2 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1483
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.6 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1484
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.7 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1485
+- chore(deps): update kubb to v5.44.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1486
+- fix(deps): update dependency markdown-it to v15.2.2 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1487
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.11 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1488
+- fix(deps): update module github.com/oapi-codegen/runtime to v1.11.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1490
+- chore(deps): update dependency moznion/cccc to v1.12.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1489
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.12 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1491
+- fix(deps): update module github.com/johanneskaufmann/html-to-markdown/v2 to v2.6.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1492
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.13 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1493
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.14 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1494
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.17 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1495
+- chore(deps): update dependency oxfmt to ^0.85.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1496
+- chore(deps): update dependency oxlint to v1.100.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1497
+- fix(deps): update module github.com/benbjohnson/litestream to v0.5.22 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1498
+- chore(deps): update kubb to v5.45.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1500
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.18 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1499
+- chore(deps): update kubb by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1501
+- chore(deps): update kubb to v5.45.3 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1502
+- fix(deps): update module github.com/oapi-codegen/runtime to v1.11.1 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1503
+- fix(deps): update dependency markdown-it to v15.3.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1504
+- chore(deps): update dependency moznion/cccc to v1.13.0 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1506
+- chore(deps): update dependency k1low/octocov to v0.83.6 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1505
+- feat(embed): support Docswell and Google Slides embeds by @nakatanakatana in https://github.com/nakatanakatana/feed-reader/pull/1507
+- chore(deps): update kubb to v5.45.4 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1508
+- fix(deps): update module github.com/nakatanakatana/mytools to v0.21.19 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1510
+- test(frontend): await fc.assert calls for fast-check v5 compatibility by @nakatanakatana in https://github.com/nakatanakatana/feed-reader/pull/1509
+- chore(deps): update dependency fast-check to v5 by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1449
+- chore(deps): update kubb by @renovate[bot] in https://github.com/nakatanakatana/feed-reader/pull/1511
+
 ## [v0.32.1](https://github.com/nakatanakatana/feed-reader/compare/v0.32.0...v0.32.1) - 2026-12-28
 
 ### Maintenance & Others
