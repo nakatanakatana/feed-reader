@@ -78,7 +78,7 @@ describe("item-utils", () => {
       vi.useRealTimers();
     });
 
-    it("should match preset offsets", () => {
+    it("should match preset offsets", async () => {
       vi.useFakeTimers();
       const presets = [
         { value: "24h", ms: 24 * 60 * 60 * 1000 },
@@ -88,7 +88,7 @@ describe("item-utils", () => {
         { value: "365d", ms: 365 * 24 * 60 * 60 * 1000 },
       ] as const;
       try {
-        fc.assert(
+        await fc.assert(
           fc.property(
             fc.date({
               min: new Date("2000-01-01T00:00:00Z"),
@@ -127,8 +127,8 @@ describe("item-utils", () => {
       expect(formatUnreadCount(10000)).toBe("999+");
     });
 
-    it("should satisfy basic output invariants", () => {
-      fc.assert(
+    it("should satisfy basic output invariants", async () => {
+      await fc.assert(
         fc.property(fc.integer({ min: 0, max: 5000 }), (count) => {
           const result = formatUnreadCount(count);
           if (count < 1000) {
@@ -202,12 +202,12 @@ describe("item-utils", () => {
       expect(complexInputs.map(normalizeCategories)).toMatchSnapshot();
     });
 
-    it("should return trimmed, non-empty values", () => {
+    it("should return trimmed, non-empty values", async () => {
       const jsonArray = fc.array(
         fc.oneof(fc.string(), fc.integer(), fc.boolean(), fc.constant(null)),
       );
       const csvArray = fc.array(fc.string());
-      fc.assert(
+      await fc.assert(
         fc.property(
           fc.oneof(
             fc.string(),
@@ -225,8 +225,8 @@ describe("item-utils", () => {
       );
     });
 
-    it("should return empty array for blank input", () => {
-      fc.assert(
+    it("should return empty array for blank input", async () => {
+      await fc.assert(
         fc.property(fc.string(), (value) => {
           if (value.trim().length !== 0) return true;
           return normalizeCategories(value).length === 0;
